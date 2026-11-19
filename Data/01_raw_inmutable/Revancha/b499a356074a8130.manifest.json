@@ -1,0 +1,22 @@
+{
+  "juego": "Revancha",
+  "archivo_origen": "Revancha.csv",
+  "sha256_csv": "b499a356074a813096455002060bbf79a248b4b90f90ae76a8f38ee294b7417d",
+  "ruta_raw": "Data\\01_raw_inmutable\\Revancha\\b499a356074a8130.parquet",
+  "sha256_raw": "c93d00cb477eb143fe99a3ec26481a3ca8942c7fca5c831a043bf9447d5cecc0",
+  "filas": 3284,
+  "columnas": [
+    "NPRODUCTO",
+    "CONCURSO",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "BOLSA",
+    "FECHA"
+  ],
+  "fecha_descarga": "2026-11-16T23:15:10",
+  "formato": "parquet"
+}

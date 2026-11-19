@@ -1,0 +1,19 @@
+{
+  "juego": "Chispazo",
+  "archivo_origen": "Chispazo.csv",
+  "sha256_csv": "637ac2601b13a98fcfb9849cce0d03a437cab1c8b6e23cf5098b9a872d007612",
+  "ruta_raw": "Data\\01_raw_inmutable\\Chispazo\\637ac2601b13a98f.parquet",
+  "sha256_raw": "a1f488929b8a956057eca4e142a8149b4f808223710345da0ab0479f00cace5f",
+  "filas": 12376,
+  "columnas": [
+    "CONCURSO",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "FECHA"
+  ],
+  "fecha_descarga": "2026-11-16T20:39:02",
+  "formato": "parquet"
+}

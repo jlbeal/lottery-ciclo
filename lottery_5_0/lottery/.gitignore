@@ -1,0 +1,15 @@
+# Entorno y basura
+.venv/
+__pycache__/
+*.pyc
+# Corridas pesadas y salidas que NO se suben
+logs_todo/
+logs_ciclo/
+tesis_output/
+_archivo/
+# Modelos: solo se sube lo de produccion (los modelos del ciclo diario)
+modelos_entrenados/*
+!modelos_entrenados/produccion/
+# Resultados: solo el informe del ciclo sellado
+resultados/*
+!resultados/ciclo_sellado/

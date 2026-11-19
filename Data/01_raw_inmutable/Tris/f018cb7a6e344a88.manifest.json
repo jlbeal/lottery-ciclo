@@ -1,0 +1,21 @@
+{
+  "juego": "Tris",
+  "archivo_origen": "Tris.csv",
+  "sha256_csv": "f018cb7a6e344a88fccf1497c1415780989fbddb769633829f77144f111b751b",
+  "ruta_raw": "Data\\01_raw_inmutable\\Tris\\f018cb7a6e344a88.parquet",
+  "sha256_raw": "8371153c380ac94a78f2e98e7f51f631917f7075a994f5f332d7a5ddf6060451",
+  "filas": 34034,
+  "columnas": [
+    "NPRODUCTO",
+    "CONCURSO",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "FECHA",
+    "Multiplicador"
+  ],
+  "fecha_descarga": "2026-11-16T23:15:10",
+  "formato": "parquet"
+}

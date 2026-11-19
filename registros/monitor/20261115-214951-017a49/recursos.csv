@@ -1,0 +1,8 @@
+ts,t_s,cpu_pct,ram_pct,ram_usada_gb,swap_pct,proc_rss_gb,proc_hilos,proc_cpu_pct,gpu_uso_pct,vram_usada_mb,vram_total_mb,vram_pct,gpu_temp_c,gpu_potencia_w,gpu_limitacion,disco_libre_gb,sesion_streamlit,etapa,avance_pct
+2026-11-15T21:49:51,0.0,0.0,56.4,17.58,0.7,1.072,45,0.0,11.0,1299.0,16380.0,7.9,42.0,12.37,,127.8,True,,
+2026-11-15T21:50:22,30.6,0.0,57.3,17.86,0.7,1.332,57,0.0,0.0,1284.0,16380.0,7.8,41.0,12.29,,127.8,True,Melate: evaluar_pendientes,0.7
+2026-11-15T21:50:52,60.8,38.7,57.7,17.97,0.7,1.332,54,0.0,0.0,1284.0,16380.0,7.8,41.0,12.27,,127.8,True,Melate: evaluar_pendientes,0.7
+2026-11-15T21:51:22,90.9,23.0,57.8,18.01,0.7,1.332,54,0.0,0.0,1284.0,16380.0,7.8,41.0,12.2,,127.8,True,Melate: evaluar_pendientes,0.7
+2026-11-15T21:51:52,121.0,24.2,58.3,18.16,0.7,1.389,53,0.0,13.0,1303.0,16380.0,8.0,40.0,12.42,,127.8,True,Melate: modelo Analogos_kNN#s0 listo,8.2
+2026-11-15T21:52:22,151.1,27.4,58.7,18.3,0.7,1.387,56,0.0,2.0,1262.0,16380.0,7.7,40.0,12.35,,127.8,True,Melate: modelo RandomForest_Calibrated#s0 (27%),8.5
+2026-11-15T21:52:52,181.2,33.2,59.0,18.39,0.7,1.394,51,0.0,2.0,1264.0,16380.0,7.7,40.0,12.24,,127.8,True,Melate: modelo RandomForest_Calibrated#s1 (78%),8.6

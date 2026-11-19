@@ -1,0 +1,24 @@
+# Opcionales: cada uno activa un detector/modelo adicional. Si falta, el sistema lo informa y continúa.
+pyod>=1.1                # ECOD/COPOD/AutoEncoder "oficiales" de PyOD (sin él se usa implementación propia)
+hdbscan>=0.8             # HDBSCAN de la librería dedicada (sin él se usa sklearn.cluster.HDBSCAN)
+stumpy>=1.12             # matrix profile exacto (sin él: implementación numpy sobre las últimas 900 observaciones)
+statsmodels>=0.14        # habilita STL robusto y el modelo SARIMAX_Session
+xgboost>=2.0             # modelo XGBoost
+plotly>=5.18             # gráficas interactivas de la pestaña Auditoría Profunda (si falta, usa gráficos nativos)
+numba>=0.59              # aceleración de stumpy
+# Redes neuronales (LSTM, GRU, Transformer, CNN1D): requieren TensorFlow, que no soporta Python 3.13;
+# usar Python 3.10-3.12 en un entorno aparte:
+# tensorflow>=2.15
+# GPU: ver requirements-gpu.txt (torch con CUDA: Torch_MLP, Torch_GRU, VAE+PatchTST, Monte Carlo y wheeling en VRAM)
+psutil>=5.9             # caja negra: CPU/RAM/disco del sistema y del proceso (sin él se registran solo GPU y eventos)
+# --- LOTTERY 3.0 (todos opcionales; sin ellos se usan implementaciones nativas y el sistema lo informa) ---
+ruptures>=1.1.9         # KernelCPD (RBF) oficial; sin él: cambios_kernel.py usa su DP nativa con el mismo coste
+river>=0.21             # ADWIN / Page-Hinkley en streaming; sin él: online_conformal.py usa versiones nativas
+mapie>=0.8              # conformal; sin él se usa split-conformal nativo (cobertura marginal 1-alpha)
+pymc>=5.10              # Bayes jerárquico NUTS (bayes_jerarquico.ajustar_pymc); sin él: Beta-Binomial nativo exacto
+arviz>=0.17             # R-hat, ESS, PPC y PSIS-LOO del modelo PyMC
+ripser>=0.6.8           # homología persistente rápida y única vía a H2 (tda_avanzado.py)
+persim>=0.3.5           # distancias Wasserstein/Bottleneck (sin él: implementación nativa con scipy)
+pandera>=0.18           # validación de esquema de la capa 02_validated (sin él: validador nativo equivalente)
+pyarrow>=15             # Parquet para el data lake (sin él: CSV.gz)
+# pennylane>=0.35       # solo experimental_lab.py (comparativa cuántica académica); no afecta al flujo principal

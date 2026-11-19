@@ -1,0 +1,23 @@
+{
+  "juego": "Melate",
+  "archivo_origen": "Melate.csv",
+  "sha256_csv": "fa42b95f8fba28034e879b7f9f255cb79838ff178a6332f4050c35a3dc07c582",
+  "ruta_raw": "Data\\01_raw_inmutable\\Melate\\fa42b95f8fba2803.parquet",
+  "sha256_raw": "75bc75220144a5e6f0e97c75e4e3a9bf8841b85407e016b89fc0c76dfb30ff24",
+  "filas": 4292,
+  "columnas": [
+    "NPRODUCTO",
+    "CONCURSO",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "BOLSA",
+    "FECHA"
+  ],
+  "fecha_descarga": "2026-11-16T20:31:46",
+  "formato": "parquet"
+}

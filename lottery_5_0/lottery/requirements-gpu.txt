@@ -1,0 +1,8 @@
+# GPU (opcional): PyTorch + CUDA en Windows nativo (sin WSL2), probado como objetivo con RTX 4060 Ti 16 GB.
+# 1) Con el .venv activo, instala PyTorch con CUDA (elige el índice cuXXX que coincida con tu driver):
+#      pip install torch --index-url https://download.pytorch.org/whl/cu126
+# 2) Verifica:
+#      python -c "import torch; print('CUDA:', torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+#      python lottery_master.py --info_gpu
+# 3) Gráficas interactivas de la pestaña "Auditoría Profunda":
+plotly>=5.18

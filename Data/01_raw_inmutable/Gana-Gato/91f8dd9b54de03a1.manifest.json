@@ -1,0 +1,24 @@
+{
+  "juego": "Gana-Gato",
+  "archivo_origen": "Gana-Gato.csv",
+  "sha256_csv": "91f8dd9b54de03a15f435d39b839b9a51bfd4bb94adf8da50a64b86f60cd3c09",
+  "ruta_raw": "Data\\01_raw_inmutable\\Gana-Gato\\91f8dd9b54de03a1.parquet",
+  "sha256_raw": "22ee9fad9adf2d0e87306e75ecd308c092268c3151718fabd8cec742820ecd28",
+  "filas": 3088,
+  "columnas": [
+    "NPRODUCTO",
+    "CONCURSO",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "BOLSA",
+    "FECHA"
+  ],
+  "fecha_descarga": "2026-11-16T23:15:10",
+  "formato": "parquet"
+}

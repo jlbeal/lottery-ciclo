@@ -1,0 +1,48 @@
+# LOTTERY 5.0 — Cambios
+
+Reversión: `lottery_4_1.zip` (línea base). Todos los cambios son retrocompatibles: `config.yaml` y `config_forensic.yaml` previos siguen funcionando.
+
+## Fase 1 · Núcleo científico
+`mc_adaptativo.py` (p bilateral exacto, secuencial Besag-Clifford, calibración empírica), `multiplicidad.py` (familias explícitas, dependencia, condiciones de validez), `clasificacion_forense.py` (nivel estadístico separado de la recomendación operativa, veredicto maestro), `atribucion_sesgo.py` (atribución por hallazgo).
+
+## Fase 2 · `false_positive_lab.py`
+FPR/FWER/FDR/potencia/especificidad/ECE/retardo con IC Clopper-Pearson. Distingue detector ANTICONSERVADOR de SIN_RESOLUCION (p mínimo ≥ α).
+
+## Fase 3 · `forensic_hypothesis_lab.py`
+Modelos alternativos por hallazgo (azar, sesgo individual, máquina, conjunto, reglas, procedimiento), pesos BIC, validación fuera de muestra, estabilidad bootstrap, matriz de confusión simulada, N necesario, confusión por Cramér V. Tabla `hipotesis_alternativas`.
+
+## Fase 4 · `deteccion_temporal.py`
+Detectores de salto (persistente), tendencia (gradual) y burbuja (transitoria, ventana vs resto), maxT sobre bolas + Bonferroni entre 3 familias; tríos condicionados en márgenes (curveball); `validar_deteccion` con escenarios de verdad conocida. Informa `sin_resolucion` cuando 3/(B+1) ≥ α.
+
+## Fase 5 · `forense_operativo.py`
+Contratos de datos con procedencia (medido/simulado/declarado), unidades e incertidumbre; atípicas con incertidumbre; asociación ponderada; eventos operativos vs cambios detectados; diseño experimental (n sorteos / n bolas); resumen de trayectorias medidas; contratos de interfaz para CFD/DEM/video (sin ejecutarlos).
+
+## Fase 6 · Centro de Control
+`config_unificada.py` (mapa de parámetros canónicos, conflictos, huella `config_hash`), `control_center.py` (config_runs, caché por SHA-256+config, segundo plano con progreso en SQLite, Lock & Seal ex-ante, Health Check, modo sintético), pestaña «🎛️ Centro de Control 5.0» en `app_ui.py`, tablas nuevas `config_runs`, `cache_resultados`, `progreso_runs`, `sellos`; la CLI registra la misma huella (método, semilla, config, SHA-256 de CSV, concurso de corte).
+
+## Paralelismo multinúcleo (`--nucleos N`)
+- Nuevo `paralelo.py` (ProcessPoolExecutor, contexto spawn, BLAS=1 hilo por proceso). Defecto 1 = comportamiento anterior.
+- `--nucleos N` acelera `--deteccion_temporal` (réplicas nulas repartidas) y `--false_positive_lab` (un juego por proceso).
+- Resultados idénticos con cualquier número de núcleos (semilla por réplica/juego); verificado serial vs spawn×2.
+- `correr_todo.ps1 -Nucleos 5`. No aplica a GPU: estos pasos son NumPy/CPU.
+- `--nucleos` ahora también reparte **un juego por proceso** en `--forense_tesis`, `--signal_discovery` y `--forense_4_0` (`paralelo_juegos.py`).
+  Un fallo en un juego se informa y no detiene a los demás (el proceso termina con código 1 si hubo fallos). Dentro de cada proceso se evita
+  abrir procesos propios (sklearn `n_jobs`, MCMC `cores`) para no sobresuscribir la CPU. Timeout SQLite 30→120 s por escrituras concurrentes.
+- Verificado: CSV idénticos entre serie y paralelo (forense_tesis, signal_discovery).
+
+## Revisión de la corrida completa (17-nov-2026)
+- `nulo_fisico.p_extremo`: la GPD ya no extrapola cuando lo observado cae fuera del extremo finito de la cola (xi<0) ni con estadísticos discretos;
+  antes producía p=1e-300 (artefacto) en NIST/Dieharder con B=200 (p empírico real ≈ 1/201). Esos eran los únicos "rechazos" BH del paso 5.
+- `validacion_negativa`: escenario `8_cambio_reglas` en juegos posicionales (Gana-Gato, V=5) generaba valores fuera de rango (FALLO del paso 11).
+- `info_teoria.te_entre_juegos`: devuelve [] si no hay calendario común (numeración de concursos distinta) en vez de lanzar ValueError.
+- `paralelo_juegos.ordenar_por_carga`: en modo paralelo se lanzan primero los juegos con más sorteos (el paso 8 tardó 9.9 h porque Tris arrancó 3.6 h tarde).
+- `latex_tesis`: IC95 y números largos en texto se redondean a 3 cifras; el método menciona las salvaguardas de la GPD. `forense_tesis`: ya no duplica el prefijo `TE_TE_`.
+- `--economia` (CLI) ahora aplica `Data/pesos_popularidad.json` si existe (antes solo la UI lo hacía).
+
+## Ciclo de predicciones selladas (`ciclo_sellado.py`)
+- `--ciclo_sellado`: evalua sellos vencidos y sella, para cada juego AL DIA, un boleto por metodo (modelos del protocolo + control_uniforme determinista) para el siguiente concurso. Idempotente; el protocolo queda fijado por hash (`config_hash`).
+- `--informe_sellos`: aciertos vs esperado (Hipergeometrica/Binomial), p Monte Carlo exacto sobre la suma, BH entre modelos, sorteos necesarios para detectar +10 %. Escribe `informe_sellos.csv/.md`.
+- `ciclo_sellado.ps1` y `instalar_tarea_ciclo.ps1` (tarea diaria, por defecto 07:30). Lectura: "sin evidencia de ventaja" no prueba ausencia de ventaja; no es una prueba de fraude.
+- Protocolo del ciclo sellado v2 (fijado 2026-11-19): Shrink_Frec#s0, Frec_EWM#s0, Markov#s0, Ridge#s0, Hawkes_Point#s0 + control_uniforme. Se quita Ensamble_LBFGS (--pronostico no lo produce). No modificar durante el periodo de evaluacion.
+- `instalar_tarea_ciclo.ps1` usa Register-ScheduledTask con WakeToRun y StartWhenAvailable.
+- GitHub Actions: `.github/workflows/ciclo_sellado.yml` (cron 13:00 UTC), `.gitignore` (excluye .venv, logs, modelos no de produccion), `requirements-ciclo.txt`. El estado (registros/, Data/, modelos_entrenados/produccion) se guarda con commit en cada corrida.

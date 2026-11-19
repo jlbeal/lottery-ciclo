@@ -1,0 +1,180 @@
+# config.yaml - parámetros de lottery_master.py / app_ui.py
+juegos: [Melate, Revancha, Revanchita, Melate-Retro, Chispazo, Tris, Gana-Gato]
+data_dir: Data
+db: registros/auditoria_ejecuciones.db
+salida_dir: resultados
+tesis_dir: tesis_output
+auto_actualizar: true          # verificar_y_actualizar_datos al arrancar
+seed: 20260101
+alpha: 0.05
+
+version: "2.0-thesis"
+significancia:
+  alpha_global: 0.05
+  multiple_testing: Benjamini-Hochberg   # se reportan además Benjamini-Yekutieli y FDR jerárquico
+  fdr_q: 0.05
+nulo_fisico:
+  dispositivo: auto            # auto | cuda | numpy (el simulador exacto corre en CUDA float32 si hay torch+GPU)
+forense:
+  B: 100                       # simulaciones Monte Carlo por detector (pesados usan B/5, mínimo 19)
+  incluir_pesados: true        # matrix profile, RQA, MMD, CTW, Berlekamp-Massey...
+  bootstrap: {B: 10000}        # permutaciones de MI y TE (batería 2.0)
+  entropia:
+    renyi: [0.5, 2, 3]
+    permutacional: [3, 4, 5, 6]
+  dependencia:
+    mi_lags: [1, 2, 3, 5, 10, 20, 50]
+    te_lags: [1, 2, 3, 5]
+    cuantiles: 4               # discretización de las series para MI/TE
+  change_detection:
+    tolerancia_sorteos: 150    # CUSUM y BCPD/PELT deben coincidir a menos de esto para confirmar cambio
+nist_sp800_22:
+  activar: true
+  codificacion: paridad        # bit bajo de cada valor extraído (ver nist_sp800_22.py)
+  B_mc: 200                    # simulaciones del nulo físico para calibrar cada p
+  bloques: [128, 256, 512]
+  plantillas: 4
+dieharder:                     # equivalentes ESCALADOS, calibrados contra el nulo físico
+  activar: true
+  codificacion: paridad
+  B_mc: 200
+fisica_estadistica:
+  activar: true
+  B: 100
+  trios: true
+regimenes:
+  B_ms: 20                     # simulaciones para el p del Markov-Switching (costoso)
+  B_hsmm: 0                    # 0 = HSMM solo descriptivo (sin p)
+  garch_B: 50
+persistir_payload: true        # guarda el payload completo de cada auditoría (la interfaz lo recarga)
+capa3:
+  activar: true                # IsolationForest conforme, e-values, red de co-ocurrencia, TDA H0
+  B: 100
+  n_cal: 20000
+ensemble:                      # Capa 4: modelos de conjunto + walk-forward anidado
+  K_externo: 5
+  min_train: 0.4
+  B_boot: 1000
+  modelos: null                # null = todos los disponibles (SetTransformer solo con torch)
+metricas:
+  ganancia_informacion: true
+  reality_check: true
+  spa: true
+  estabilidad_binomial: true
+economia:                      # Capa 5 (supuestos, no mediciones)
+  bolsa: 51600000
+  otros_boletos: 3000000       # boletos de los demás jugadores: AJUSTAR a las ventas reales del sorteo
+  beta: null                   # null = games_spec.BETA_POPULARIDAD
+  impuesto: 0.0
+  n_boletos: 5
+  ancho_rejilla: 7             # SUPUESTO: columnas de la rejilla del volante (patrón geométrico del Índice Anti-Crowding)
+validacion:                    # validación negativa y curvas de potencia
+  N: 1000
+  reps: 20
+  B: 40
+  alfa: 0.05
+  curvas: {reps: 30, tipos: [sesgo, deriva, repeticion]}
+outliers:
+  n_calibracion: 100000        # sorteos justos simulados para calibrar PyOD/IForest/etc.
+  alpha_extremo: 0.01
+econometria:
+  B: 40
+modelos:
+  conjunto: rapidos            # rapidos | todos | lista de nombres
+  backtest: 600                # sorteos fuera de muestra (walk-forward)
+  refit_cada: 100
+  ventana: 1500
+  eta_hedge: 5.0
+  piso_hedge: 0.05
+  lambda_ensamble: 5.0         # penalización a la uniforme en el ensamble L-BFGS-B
+  semillas: 1                  # >1 solo para modelos estocásticos; la guarda corrige por todos los ensayos
+  backtest_auto: false         # true = 1000 sorteos si N>=3000, 600 si no (lo activa --reentrenar)
+persistir_modelos: false       # true = guarda modelos finales en modelos_dir (lo activa --reentrenar)
+modelos_dir: modelos_entrenados
+produccion:                     # pronóstico diario con modelos guardados; periodo 0 = usar modelos.refit_cada
+  periodo_sorteos: 0            # sorteos nuevos antes de reentrenar (global)
+  por_juego: {}                 # ej. {Tris: 150}
+  por_modelo: {}                # ej. {Torch_LSTM: 300}
+tesis:
+  n_sim_placebo: 200
+  potencia: 0.8
+pruebas_extra:                  # rachas WW, cortes por época, calibración/lift/bootstrap por bloques
+  activar: true
+  B_cortes: 200
+caja_negra:                     # registro de recursos y causa de fin de cada corrida (carpeta vacía = junto a la BD)
+  activar: true
+  carpeta: ''
+  intervalo_s: 30
+  umbral_ram_pct: 92
+  umbral_vram_pct: 95
+  umbral_temp_gpu: 83
+  quickedit_off: true
+gpu_y_avanzado:                # PyTorch + CUDA (opcional; sin torch todo cae a NumPy en CPU)
+  dispositivo: auto            # auto | cuda | cpu | numpy
+  precision: auto              # auto (float16 si hay CUDA >= 7.0) | float16 | float32
+  fraccion_vram: 0.6           # fracción de VRAM libre que pueden usar los lotes
+  features_avanzadas: false    # true = bloque EWMA/gaps/rachas/KL-Wasserstein/CUSUM para Torch_MLP (sin fuga)
+  monte_carlo:
+    activar: false
+    n_sorteos: 2000000         # sorteos simulados por pasada (1e6..1e7 en GPU)
+    n_posterior: 200000        # muestras del posterior Dirichlet-Multinomial jerárquico
+  auditoria_profunda:          # VAE + PatchTST entrenado SOLO con sorteos sintéticos CSPRNG
+    activar: false
+    modelo: auto               # auto | vae_patchtst | estadistico
+    ventana: 64                # sorteos por ventana (no solapadas); múltiplo de `parche`
+    parche: 8
+    d_model: 64
+    cabezas: 4
+    capas: 2
+    zdim: 16
+    dropout: 0.0
+    beta: 1.0
+    lr: 0.001
+    lote: 1024
+    epocas: 12
+    paciencia: 3
+    n_sorteos_sinteticos: 20000000
+    n_calibracion: 5000        # ventanas nulas para los p-valores empíricos
+    n_placebo: 20              # historiales CSPRNG para medir la tasa de falsos positivos
+    n_potencia: 400            # ventanas por δ para la curva de potencia / MDE
+    n_val: 2048
+    deltas: [0.25, 0.5, 1.0, 2.0, 3.0, 5.0]
+  wheeling:
+    boletos: 10
+    k_candidatos: 20
+    escenarios: 200000
+    escenarios_validacion: 400000
+    iteraciones: 3000
+    cadenas: 32
+    lam_popularidad: 0.5
+    pesos_nivel: {3: 1.0, 4: 3.0, 5: 10.0, 6: 30.0}
+    T0: 0.002
+    T1: 0.00002
+
+# --- LOTTERY 3.0 ---
+signal_discovery:
+  activar: true
+  en_auditoria: false          # true = corre también dentro de la auditoría completa (añade ~40 s por juego)
+  B: 300                       # réplicas del nulo físico para el motor de hipótesis y el scan (modo tesis: 700)
+  B_modulos: 300               # réplicas por módulo (EVT, Ising, TDA, wavelets, Fisher-Rao, KernelCPD)
+  alpha: 0.05
+  ventanas: [15, 30, 60, 100]  # scan statistics (Kulldorff) sobre ventanas móviles
+  evt: true
+  bayes: true                  # Beta-Binomial jerárquico nativo (PyMC/ArviZ opcional: bayes_jerarquico.ajustar_pymc)
+  ising: true
+  tda: true                    # H0/H1 nativo (H2 solo con ripser)
+  wavelet: true
+  geometria: true
+  kernel_cpd: true             # usa ruptures.KernelCPD si está instalado
+  gnn: false                   # GNN GraphSAGE en la ventaja OOS (opt-in)
+  online: true                 # monitor ADWIN + Page-Hinkley (river si está instalado)
+  conformal: true
+  hipotesis: true
+  ventaja_oos: true
+  K_externo: 3
+  estabilidad: true
+data_engineering:
+  activar: true
+  base: Data                   # raíz de las 6 capas (01_raw_inmutable ... 06_observed_outcomes)
+  estricto: false              # true = aborta si el esquema encuentra filas inválidas
+  version_reglas: reglas-2.x-games_spec

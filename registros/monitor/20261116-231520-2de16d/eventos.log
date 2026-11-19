@@ -1,0 +1,1690 @@
+2026-11-16T23:15:20 [INICIO] pid=23412 python=3.13.17 Windows-11-10.0.26200-SP0 streamlit=False hilo_principal=True
+2026-11-16T23:15:20 [INFO] Modo de edición rápida de la consola desactivado (un clic ya no pausa el proceso)
+2026-11-16T23:15:21 [ETAPA] Melate: carga (0.3%)
+2026-11-16T23:15:21 [ETAPA] Melate: evaluar_pendientes (0.7%)
+2026-11-16T23:15:51 [ETAPA] Melate: forense (3.6%)
+2026-11-16T23:15:55 [ETAPA] Melate: outliers (6.4%)
+2026-11-16T23:15:59 [ETAPA] Melate: econometria (7.9%)
+2026-11-16T23:16:00 [MODELO] Melate [1/76] Uniforme#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [1/76] Uniforme#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:16:00 [ETAPA] Melate: modelo Uniforme#s0 listo (7.9%)
+2026-11-16T23:16:00 [MODELO] Melate [2/76] Frecuencia#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [2/76] Frecuencia#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-16T23:16:00 [ETAPA] Melate: modelo Frecuencia#s0 listo (8.0%)
+2026-11-16T23:16:00 [MODELO] Melate [3/76] Frec_EWM#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [3/76] Frec_EWM#s0 FIN ok 0.0s delta_ll=-0.0015
+2026-11-16T23:16:00 [ETAPA] Melate: modelo Frec_EWM#s0 listo (8.0%)
+2026-11-16T23:16:00 [MODELO] Melate [4/76] Markov#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [4/76] Markov#s0 FIN ok 0.0s delta_ll=-0.0002
+2026-11-16T23:16:00 [ETAPA] Melate: modelo Markov#s0 listo (8.0%)
+2026-11-16T23:16:00 [MODELO] Melate [5/76] NaiveBayes_Forensic#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [5/76] NaiveBayes_Forensic#s0 FIN ok 0.0s delta_ll=-0.0171
+2026-11-16T23:16:00 [ETAPA] Melate: modelo NaiveBayes_Forensic#s0 listo (8.1%)
+2026-11-16T23:16:00 [MODELO] Melate [6/76] Shrink_Frec#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [6/76] Shrink_Frec#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:16:00 [ETAPA] Melate: modelo Shrink_Frec#s0 listo (8.1%)
+2026-11-16T23:16:00 [MODELO] Melate [7/76] Hazard_Atraso#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [7/76] Hazard_Atraso#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-16T23:16:00 [ETAPA] Melate: modelo Hazard_Atraso#s0 listo (8.2%)
+2026-11-16T23:16:00 [MODELO] Melate [8/76] Analogos_kNN#s0 INICIO
+2026-11-16T23:16:00 [MODELO] Melate [8/76] Analogos_kNN#s0 FIN ok 0.2s delta_ll=-0.0050
+2026-11-16T23:16:00 [ETAPA] Melate: modelo Analogos_kNN#s0 listo (8.2%)
+2026-11-16T23:16:00 [MODELO] Melate [9/76] LogReg#s0 INICIO
+2026-11-16T23:16:10 [MODELO] Melate [9/76] LogReg#s0 FIN ok 9.8s delta_ll=-0.0394
+2026-11-16T23:16:10 [ETAPA] Melate: modelo LogReg#s0 listo (8.3%)
+2026-11-16T23:16:10 [MODELO] Melate [10/76] LogReg_L1#s0 INICIO
+2026-11-16T23:16:14 [MODELO] Melate [10/76] LogReg_L1#s0 FIN ok 4.6s delta_ll=-0.0012
+2026-11-16T23:16:14 [ETAPA] Melate: modelo LogReg_L1#s0 listo (8.3%)
+2026-11-16T23:16:14 [MODELO] Melate [11/76] Ridge#s0 INICIO
+2026-11-16T23:16:15 [MODELO] Melate [11/76] Ridge#s0 FIN ok 0.1s delta_ll=-0.0135
+2026-11-16T23:16:15 [ETAPA] Melate: modelo Ridge#s0 listo (8.4%)
+2026-11-16T23:16:15 [MODELO] Melate [12/76] Lasso#s0 INICIO
+2026-11-16T23:16:15 [MODELO] Melate [12/76] Lasso#s0 FIN ok 0.3s delta_ll=-0.0048
+2026-11-16T23:16:15 [ETAPA] Melate: modelo Lasso#s0 listo (8.4%)
+2026-11-16T23:16:15 [MODELO] Melate [13/76] Poly_Drift#s0 INICIO
+2026-11-16T23:16:15 [MODELO] Melate [13/76] Poly_Drift#s0 FIN ok 0.0s delta_ll=-0.0010
+2026-11-16T23:16:15 [ETAPA] Melate: modelo Poly_Drift#s0 listo (8.5%)
+2026-11-16T23:16:15 [MODELO] Melate [14/76] DecisionTree_Rules#s0 INICIO
+2026-11-16T23:16:15 [MODELO] Melate [14/76] DecisionTree_Rules#s0 FIN ok 0.3s delta_ll=-0.0044
+2026-11-16T23:16:15 [ETAPA] Melate: modelo DecisionTree_Rules#s0 listo (8.5%)
+2026-11-16T23:16:15 [MODELO] Melate [15/76] RandomForest_Calibrated#s0 INICIO
+2026-11-16T23:16:28 [MODELO] Melate [15/76] RandomForest_Calibrated#s0 FIN ok 12.8s delta_ll=-0.0000
+2026-11-16T23:16:28 [ETAPA] Melate: modelo RandomForest_Calibrated#s0 listo (8.6%)
+2026-11-16T23:16:28 [MODELO] Melate [16/76] RandomForest_Calibrated#s1 INICIO
+2026-11-16T23:16:41 [MODELO] Melate [16/76] RandomForest_Calibrated#s1 FIN ok 12.8s delta_ll=-0.0000
+2026-11-16T23:16:41 [ETAPA] Melate: modelo RandomForest_Calibrated#s1 listo (8.6%)
+2026-11-16T23:16:41 [MODELO] Melate [17/76] RandomForest_Calibrated#s2 INICIO
+2026-11-16T23:16:54 [MODELO] Melate [17/76] RandomForest_Calibrated#s2 FIN ok 13.2s delta_ll=-0.0000
+2026-11-16T23:16:54 [ETAPA] Melate: modelo RandomForest_Calibrated#s2 listo (8.7%)
+2026-11-16T23:16:54 [MODELO] Melate [18/76] ExtraTrees_Calibrated#s0 INICIO
+2026-11-16T23:17:05 [MODELO] Melate [18/76] ExtraTrees_Calibrated#s0 FIN ok 11.2s delta_ll=0.0000
+2026-11-16T23:17:05 [ETAPA] Melate: modelo ExtraTrees_Calibrated#s0 listo (8.7%)
+2026-11-16T23:17:05 [MODELO] Melate [19/76] ExtraTrees_Calibrated#s1 INICIO
+2026-11-16T23:17:16 [MODELO] Melate [19/76] ExtraTrees_Calibrated#s1 FIN ok 11.2s delta_ll=-0.0000
+2026-11-16T23:17:16 [ETAPA] Melate: modelo ExtraTrees_Calibrated#s1 listo (8.8%)
+2026-11-16T23:17:16 [MODELO] Melate [20/76] ExtraTrees_Calibrated#s2 INICIO
+2026-11-16T23:17:28 [MODELO] Melate [20/76] ExtraTrees_Calibrated#s2 FIN ok 11.3s delta_ll=0.0000
+2026-11-16T23:17:28 [ETAPA] Melate: modelo ExtraTrees_Calibrated#s2 listo (8.8%)
+2026-11-16T23:17:28 [MODELO] Melate [21/76] GradBoost#s0 INICIO
+2026-11-16T23:18:00 [MODELO] Melate [21/76] GradBoost#s0 FIN ok 32.2s delta_ll=-0.0018
+2026-11-16T23:18:00 [ETAPA] Melate: modelo GradBoost#s0 listo (8.8%)
+2026-11-16T23:18:00 [MODELO] Melate [22/76] GradBoost#s1 INICIO
+2026-11-16T23:18:32 [MODELO] Melate [22/76] GradBoost#s1 FIN ok 32.2s delta_ll=-0.0018
+2026-11-16T23:18:32 [ETAPA] Melate: modelo GradBoost#s1 listo (8.9%)
+2026-11-16T23:18:32 [MODELO] Melate [23/76] GradBoost#s2 INICIO
+2026-11-16T23:19:05 [MODELO] Melate [23/76] GradBoost#s2 FIN ok 32.4s delta_ll=-0.0018
+2026-11-16T23:19:05 [ETAPA] Melate: modelo GradBoost#s2 listo (8.9%)
+2026-11-16T23:19:05 [MODELO] Melate [24/76] XGBoost#s0 INICIO
+2026-11-16T23:19:18 [MODELO] Melate [24/76] XGBoost#s0 FIN ok 13.6s delta_ll=-0.0029
+2026-11-16T23:19:18 [ETAPA] Melate: modelo XGBoost#s0 listo (9.0%)
+2026-11-16T23:19:18 [MODELO] Melate [25/76] XGBoost#s1 INICIO
+2026-11-16T23:19:32 [MODELO] Melate [25/76] XGBoost#s1 FIN ok 13.6s delta_ll=-0.0027
+2026-11-16T23:19:32 [ETAPA] Melate: modelo XGBoost#s1 listo (9.0%)
+2026-11-16T23:19:32 [MODELO] Melate [26/76] XGBoost#s2 INICIO
+2026-11-16T23:19:45 [MODELO] Melate [26/76] XGBoost#s2 FIN ok 13.5s delta_ll=-0.0031
+2026-11-16T23:19:45 [ETAPA] Melate: modelo XGBoost#s2 listo (9.1%)
+2026-11-16T23:19:45 [MODELO] Melate [27/76] KMeans_regimen#s0 INICIO
+2026-11-16T23:19:45 [MODELO] Melate [27/76] KMeans_regimen#s0 FIN ok 0.1s delta_ll=-0.0011
+2026-11-16T23:19:45 [ETAPA] Melate: modelo KMeans_regimen#s0 listo (9.1%)
+2026-11-16T23:19:45 [MODELO] Melate [28/76] KMeans_regimen#s1 INICIO
+2026-11-16T23:19:45 [MODELO] Melate [28/76] KMeans_regimen#s1 FIN ok 0.1s delta_ll=-0.0012
+2026-11-16T23:19:45 [ETAPA] Melate: modelo KMeans_regimen#s1 listo (9.2%)
+2026-11-16T23:19:45 [MODELO] Melate [29/76] KMeans_regimen#s2 INICIO
+2026-11-16T23:19:46 [MODELO] Melate [29/76] KMeans_regimen#s2 FIN ok 0.1s delta_ll=-0.0012
+2026-11-16T23:19:46 [ETAPA] Melate: modelo KMeans_regimen#s2 listo (9.2%)
+2026-11-16T23:19:46 [MODELO] Melate [30/76] GMM_Regime#s0 INICIO
+2026-11-16T23:19:46 [MODELO] Melate [30/76] GMM_Regime#s0 FIN ok 0.2s delta_ll=-0.0007
+2026-11-16T23:19:46 [ETAPA] Melate: modelo GMM_Regime#s0 listo (9.3%)
+2026-11-16T23:19:46 [MODELO] Melate [31/76] GMM_Regime#s1 INICIO
+2026-11-16T23:19:46 [MODELO] Melate [31/76] GMM_Regime#s1 FIN ok 0.2s delta_ll=-0.0003
+2026-11-16T23:19:46 [ETAPA] Melate: modelo GMM_Regime#s1 listo (9.3%)
+2026-11-16T23:19:46 [MODELO] Melate [32/76] GMM_Regime#s2 INICIO
+2026-11-16T23:19:46 [MODELO] Melate [32/76] GMM_Regime#s2 FIN ok 0.2s delta_ll=-0.0004
+2026-11-16T23:19:46 [ETAPA] Melate: modelo GMM_Regime#s2 listo (9.4%)
+2026-11-16T23:19:46 [MODELO] Melate [33/76] Agglomerative_Regime#s0 INICIO
+2026-11-16T23:19:47 [MODELO] Melate [33/76] Agglomerative_Regime#s0 FIN ok 0.3s delta_ll=-0.0013
+2026-11-16T23:19:47 [ETAPA] Melate: modelo Agglomerative_Regime#s0 listo (9.4%)
+2026-11-16T23:19:47 [MODELO] Melate [34/76] Agglomerative_Regime#s1 INICIO
+2026-11-16T23:19:47 [MODELO] Melate [34/76] Agglomerative_Regime#s1 FIN ok 0.3s delta_ll=-0.0013
+2026-11-16T23:19:47 [ETAPA] Melate: modelo Agglomerative_Regime#s1 listo (9.5%)
+2026-11-16T23:19:47 [MODELO] Melate [35/76] Agglomerative_Regime#s2 INICIO
+2026-11-16T23:19:47 [MODELO] Melate [35/76] Agglomerative_Regime#s2 FIN ok 0.3s delta_ll=-0.0013
+2026-11-16T23:19:47 [ETAPA] Melate: modelo Agglomerative_Regime#s2 listo (9.5%)
+2026-11-16T23:19:47 [MODELO] Melate [36/76] AR_lags#s0 INICIO
+2026-11-16T23:19:47 [MODELO] Melate [36/76] AR_lags#s0 FIN ok 0.2s delta_ll=-0.0005
+2026-11-16T23:19:47 [ETAPA] Melate: modelo AR_lags#s0 listo (9.5%)
+2026-11-16T23:19:47 [MODELO] Melate [37/76] VAR_Chambers#s0 INICIO
+2026-11-16T23:19:47 [MODELO] Melate [37/76] VAR_Chambers#s0 FIN ok 0.0s delta_ll=-0.0002
+2026-11-16T23:19:47 [ETAPA] Melate: modelo VAR_Chambers#s0 listo (9.6%)
+2026-11-16T23:19:47 [MODELO] Melate [38/76] HoltWinters_Drift#s0 INICIO
+2026-11-16T23:19:47 [MODELO] Melate [38/76] HoltWinters_Drift#s0 FIN ok 0.0s delta_ll=-0.0057
+2026-11-16T23:19:47 [ETAPA] Melate: modelo HoltWinters_Drift#s0 listo (9.6%)
+2026-11-16T23:19:47 [MODELO] Melate [39/76] SARIMAX_Session#s0 INICIO
+2026-11-16T23:19:48 [MODELO] Melate [39/76] SARIMAX_Session#s0 FIN ok 0.2s delta_ll=-0.0001
+2026-11-16T23:19:48 [ETAPA] Melate: modelo SARIMAX_Session#s0 listo (9.7%)
+2026-11-16T23:19:48 [MODELO] Melate [40/76] MLP#s0 INICIO
+2026-11-16T23:19:50 [MODELO] Melate [40/76] MLP#s0 FIN ok 2.3s delta_ll=-0.0143
+2026-11-16T23:19:50 [ETAPA] Melate: modelo MLP#s0 listo (9.7%)
+2026-11-16T23:19:50 [MODELO] Melate [41/76] MLP#s1 INICIO
+2026-11-16T23:19:52 [MODELO] Melate [41/76] MLP#s1 FIN ok 2.4s delta_ll=-0.0167
+2026-11-16T23:19:52 [ETAPA] Melate: modelo MLP#s1 listo (9.8%)
+2026-11-16T23:19:52 [MODELO] Melate [42/76] MLP#s2 INICIO
+2026-11-16T23:19:55 [MODELO] Melate [42/76] MLP#s2 FIN ok 2.4s delta_ll=-0.0186
+2026-11-16T23:19:55 [ETAPA] Melate: modelo MLP#s2 listo (9.8%)
+2026-11-16T23:19:55 [MODELO] Melate [43/76] LSTM#s0 INICIO
+2026-11-16T23:20:21 [MODELO] Melate [43/76] LSTM#s0 FIN ok 26.1s delta_ll=-0.0011
+2026-11-16T23:20:21 [ETAPA] Melate: modelo LSTM#s0 listo (9.9%)
+2026-11-16T23:20:21 [MODELO] Melate [44/76] LSTM#s1 INICIO
+2026-11-16T23:20:47 [MODELO] Melate [44/76] LSTM#s1 FIN ok 26.2s delta_ll=-0.0007
+2026-11-16T23:20:47 [ETAPA] Melate: modelo LSTM#s1 listo (9.9%)
+2026-11-16T23:20:47 [MODELO] Melate [45/76] LSTM#s2 INICIO
+2026-11-16T23:21:13 [MODELO] Melate [45/76] LSTM#s2 FIN ok 26.3s delta_ll=-0.0008
+2026-11-16T23:21:13 [ETAPA] Melate: modelo LSTM#s2 listo (10.0%)
+2026-11-16T23:21:13 [MODELO] Melate [46/76] GRU#s0 INICIO
+2026-11-16T23:21:40 [MODELO] Melate [46/76] GRU#s0 FIN ok 26.8s delta_ll=-0.0009
+2026-11-16T23:21:40 [ETAPA] Melate: modelo GRU#s0 listo (10.0%)
+2026-11-16T23:21:40 [MODELO] Melate [47/76] GRU#s1 INICIO
+2026-11-16T23:22:08 [MODELO] Melate [47/76] GRU#s1 FIN ok 27.7s delta_ll=-0.0006
+2026-11-16T23:22:08 [ETAPA] Melate: modelo GRU#s1 listo (10.1%)
+2026-11-16T23:22:08 [MODELO] Melate [48/76] GRU#s2 INICIO
+2026-11-16T23:22:35 [MODELO] Melate [48/76] GRU#s2 FIN ok 27.1s delta_ll=-0.0006
+2026-11-16T23:22:35 [ETAPA] Melate: modelo GRU#s2 listo (10.1%)
+2026-11-16T23:22:35 [MODELO] Melate [49/76] Transformer#s0 INICIO
+2026-11-16T23:23:02 [MODELO] Melate [49/76] Transformer#s0 FIN ok 27.3s delta_ll=-0.0025
+2026-11-16T23:23:02 [ETAPA] Melate: modelo Transformer#s0 listo (10.2%)
+2026-11-16T23:23:02 [MODELO] Melate [50/76] Transformer#s1 INICIO
+2026-11-16T23:23:29 [MODELO] Melate [50/76] Transformer#s1 FIN ok 26.8s delta_ll=-0.0026
+2026-11-16T23:23:29 [ETAPA] Melate: modelo Transformer#s1 listo (10.2%)
+2026-11-16T23:23:29 [MODELO] Melate [51/76] Transformer#s2 INICIO
+2026-11-16T23:23:57 [MODELO] Melate [51/76] Transformer#s2 FIN ok 27.6s delta_ll=-0.0027
+2026-11-16T23:23:57 [ETAPA] Melate: modelo Transformer#s2 listo (10.3%)
+2026-11-16T23:23:57 [MODELO] Melate [52/76] CNN1D#s0 INICIO
+2026-11-16T23:24:20 [MODELO] Melate [52/76] CNN1D#s0 FIN ok 23.4s delta_ll=-0.0011
+2026-11-16T23:24:20 [ETAPA] Melate: modelo CNN1D#s0 listo (10.3%)
+2026-11-16T23:24:20 [MODELO] Melate [53/76] CNN1D#s1 INICIO
+2026-11-16T23:24:44 [MODELO] Melate [53/76] CNN1D#s1 FIN ok 23.4s delta_ll=-0.0004
+2026-11-16T23:24:44 [ETAPA] Melate: modelo CNN1D#s1 listo (10.3%)
+2026-11-16T23:24:44 [MODELO] Melate [54/76] CNN1D#s2 INICIO
+2026-11-16T23:25:07 [MODELO] Melate [54/76] CNN1D#s2 FIN ok 23.5s delta_ll=-0.0005
+2026-11-16T23:25:07 [ETAPA] Melate: modelo CNN1D#s2 listo (10.4%)
+2026-11-16T23:25:07 [MODELO] Melate [55/76] Kalman_Drift#s0 INICIO
+2026-11-16T23:25:07 [MODELO] Melate [55/76] Kalman_Drift#s0 FIN ok 0.0s delta_ll=-0.0025
+2026-11-16T23:25:07 [ETAPA] Melate: modelo Kalman_Drift#s0 listo (10.4%)
+2026-11-16T23:25:07 [MODELO] Melate [56/76] HMM_Regime#s0 INICIO
+2026-11-16T23:25:08 [MODELO] Melate [56/76] HMM_Regime#s0 FIN ok 0.8s delta_ll=-0.0009
+2026-11-16T23:25:08 [ETAPA] Melate: modelo HMM_Regime#s0 listo (10.5%)
+2026-11-16T23:25:08 [MODELO] Melate [57/76] HMM_Regime#s1 INICIO
+2026-11-16T23:25:09 [MODELO] Melate [57/76] HMM_Regime#s1 FIN ok 0.8s delta_ll=-0.0007
+2026-11-16T23:25:09 [ETAPA] Melate: modelo HMM_Regime#s1 listo (10.5%)
+2026-11-16T23:25:09 [MODELO] Melate [58/76] HMM_Regime#s2 INICIO
+2026-11-16T23:25:10 [MODELO] Melate [58/76] HMM_Regime#s2 FIN ok 0.8s delta_ll=-0.0009
+2026-11-16T23:25:10 [ETAPA] Melate: modelo HMM_Regime#s2 listo (10.6%)
+2026-11-16T23:25:10 [MODELO] Melate [59/76] Hawkes_Point#s0 INICIO
+2026-11-16T23:25:10 [MODELO] Melate [59/76] Hawkes_Point#s0 FIN ok 0.2s delta_ll=-0.0001
+2026-11-16T23:25:10 [ETAPA] Melate: modelo Hawkes_Point#s0 listo (10.6%)
+2026-11-16T23:25:10 [MODELO] Melate [60/76] HierBayes_Session#s0 INICIO
+2026-11-16T23:25:10 [MODELO] Melate [60/76] HierBayes_Session#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-16T23:25:10 [ETAPA] Melate: modelo HierBayes_Session#s0 listo (10.7%)
+2026-11-16T23:25:10 [MODELO] Melate [61/76] Tensor_CP#s0 INICIO
+2026-11-16T23:25:10 [MODELO] Melate [61/76] Tensor_CP#s0 FIN ok 0.0s delta_ll=-0.0009
+2026-11-16T23:25:10 [ETAPA] Melate: modelo Tensor_CP#s0 listo (10.7%)
+2026-11-16T23:25:10 [MODELO] Melate [62/76] Tensor_CP#s1 INICIO
+2026-11-16T23:25:10 [MODELO] Melate [62/76] Tensor_CP#s1 FIN ok 0.0s delta_ll=-0.0004
+2026-11-16T23:25:10 [ETAPA] Melate: modelo Tensor_CP#s1 listo (10.8%)
+2026-11-16T23:25:10 [MODELO] Melate [63/76] Tensor_CP#s2 INICIO
+2026-11-16T23:25:10 [MODELO] Melate [63/76] Tensor_CP#s2 FIN ok 0.0s delta_ll=-0.0015
+2026-11-16T23:25:10 [ETAPA] Melate: modelo Tensor_CP#s2 listo (10.8%)
+2026-11-16T23:25:10 [MODELO] Melate [64/76] Torch_MLP#s0 INICIO
+2026-11-16T23:25:12 [MODELO] Melate [64/76] Torch_MLP#s0 FIN ok 2.4s delta_ll=-0.0002
+2026-11-16T23:25:12 [ETAPA] Melate: modelo Torch_MLP#s0 listo (10.9%)
+2026-11-16T23:25:12 [MODELO] Melate [65/76] Torch_MLP#s1 INICIO
+2026-11-16T23:25:13 [MODELO] Melate [65/76] Torch_MLP#s1 FIN ok 0.5s delta_ll=-0.0003
+2026-11-16T23:25:13 [ETAPA] Melate: modelo Torch_MLP#s1 listo (10.9%)
+2026-11-16T23:25:13 [MODELO] Melate [66/76] Torch_MLP#s2 INICIO
+2026-11-16T23:25:13 [MODELO] Melate [66/76] Torch_MLP#s2 FIN ok 0.5s delta_ll=-0.0004
+2026-11-16T23:25:13 [ETAPA] Melate: modelo Torch_MLP#s2 listo (11.0%)
+2026-11-16T23:25:13 [MODELO] Melate [67/76] Torch_GRU#s0 INICIO
+2026-11-16T23:25:14 [MODELO] Melate [67/76] Torch_GRU#s0 FIN ok 0.8s delta_ll=-0.0018
+2026-11-16T23:25:14 [ETAPA] Melate: modelo Torch_GRU#s0 listo (11.0%)
+2026-11-16T23:25:14 [MODELO] Melate [68/76] Torch_GRU#s1 INICIO
+2026-11-16T23:25:15 [MODELO] Melate [68/76] Torch_GRU#s1 FIN ok 0.7s delta_ll=-0.0014
+2026-11-16T23:25:15 [ETAPA] Melate: modelo Torch_GRU#s1 listo (11.1%)
+2026-11-16T23:25:15 [MODELO] Melate [69/76] Torch_GRU#s2 INICIO
+2026-11-16T23:25:16 [MODELO] Melate [69/76] Torch_GRU#s2 FIN ok 0.9s delta_ll=-0.0013
+2026-11-16T23:25:16 [ETAPA] Melate: modelo Torch_GRU#s2 listo (11.1%)
+2026-11-16T23:25:16 [MODELO] Melate [70/76] Torch_LSTM#s0 INICIO
+2026-11-16T23:25:17 [MODELO] Melate [70/76] Torch_LSTM#s0 FIN ok 0.7s delta_ll=-0.0001
+2026-11-16T23:25:17 [ETAPA] Melate: modelo Torch_LSTM#s0 listo (11.1%)
+2026-11-16T23:25:17 [MODELO] Melate [71/76] Torch_LSTM#s1 INICIO
+2026-11-16T23:25:17 [MODELO] Melate [71/76] Torch_LSTM#s1 FIN ok 0.7s delta_ll=-0.0003
+2026-11-16T23:25:17 [ETAPA] Melate: modelo Torch_LSTM#s1 listo (11.2%)
+2026-11-16T23:25:17 [MODELO] Melate [72/76] Torch_LSTM#s2 INICIO
+2026-11-16T23:25:18 [MODELO] Melate [72/76] Torch_LSTM#s2 FIN ok 0.6s delta_ll=-0.0005
+2026-11-16T23:25:18 [ETAPA] Melate: modelo Torch_LSTM#s2 listo (11.2%)
+2026-11-16T23:25:18 [MODELO] Melate [73/76] Torch_LSTMCRF#s0 INICIO
+2026-11-16T23:25:45 [MODELO] Melate [73/76] Torch_LSTMCRF#s0 FIN ok 27.0s delta_ll=-0.0001
+2026-11-16T23:25:45 [ETAPA] Melate: modelo Torch_LSTMCRF#s0 listo (11.3%)
+2026-11-16T23:25:45 [MODELO] Melate [74/76] Torch_LSTMCRF#s1 INICIO
+2026-11-16T23:26:12 [MODELO] Melate [74/76] Torch_LSTMCRF#s1 FIN ok 27.6s delta_ll=-0.0003
+2026-11-16T23:26:12 [ETAPA] Melate: modelo Torch_LSTMCRF#s1 listo (11.3%)
+2026-11-16T23:26:12 [MODELO] Melate [75/76] Torch_LSTMCRF#s2 INICIO
+2026-11-16T23:26:39 [MODELO] Melate [75/76] Torch_LSTMCRF#s2 FIN ok 26.6s delta_ll=-0.0005
+2026-11-16T23:26:39 [ETAPA] Melate: modelo Torch_LSTMCRF#s2 listo (11.4%)
+2026-11-16T23:26:39 [MODELO] Melate [76/76] ElasticNet#s0 INICIO
+2026-11-16T23:26:40 [MODELO] Melate [76/76] ElasticNet#s0 FIN ok 0.5s delta_ll=-0.0223
+2026-11-16T23:26:40 [ETAPA] Melate: modelo ElasticNet#s0 listo (11.4%)
+2026-11-16T23:26:40 [ETAPA] Melate: backtest (11.4%)
+2026-11-16T23:26:40 [ETAPA] Melate: registro_N+1 (12.1%)
+2026-11-16T23:27:27 [ETAPA] Melate: guardar_modelos (12.6%)
+2026-11-16T23:27:28 [ETAPA] Melate: meta_reporte (12.9%)
+2026-11-16T23:27:31 [ETAPA] Melate: auditoria_profunda (13.3%)
+2026-11-16T23:27:31 [ETAPA] Melate: pruebas_extra (13.1%)
+2026-11-16T23:27:32 [ETAPA] Melate: graficas (13.6%)
+2026-11-16T23:27:33 [ETAPA] Melate: listo (14.3%)
+2026-11-16T23:27:33 [ETAPA] Revancha: carga (14.6%)
+2026-11-16T23:27:33 [ETAPA] Revancha: evaluar_pendientes (15.0%)
+2026-11-16T23:27:48 [ETAPA] Revancha: forense (17.9%)
+2026-11-16T23:27:53 [ETAPA] Revancha: outliers (20.7%)
+2026-11-16T23:27:56 [ETAPA] Revancha: econometria (22.1%)
+2026-11-16T23:27:57 [MODELO] Revancha [1/76] Uniforme#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [1/76] Uniforme#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo Uniforme#s0 listo (22.2%)
+2026-11-16T23:27:57 [MODELO] Revancha [2/76] Frecuencia#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [2/76] Frecuencia#s0 FIN ok 0.0s delta_ll=-0.0004
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo Frecuencia#s0 listo (22.2%)
+2026-11-16T23:27:57 [MODELO] Revancha [3/76] Frec_EWM#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [3/76] Frec_EWM#s0 FIN ok 0.0s delta_ll=-0.0018
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo Frec_EWM#s0 listo (22.3%)
+2026-11-16T23:27:57 [MODELO] Revancha [4/76] Markov#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [4/76] Markov#s0 FIN ok 0.0s delta_ll=-0.0008
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo Markov#s0 listo (22.3%)
+2026-11-16T23:27:57 [MODELO] Revancha [5/76] NaiveBayes_Forensic#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [5/76] NaiveBayes_Forensic#s0 FIN ok 0.0s delta_ll=-0.0199
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo NaiveBayes_Forensic#s0 listo (22.4%)
+2026-11-16T23:27:57 [MODELO] Revancha [6/76] Shrink_Frec#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [6/76] Shrink_Frec#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo Shrink_Frec#s0 listo (22.4%)
+2026-11-16T23:27:57 [MODELO] Revancha [7/76] Hazard_Atraso#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [7/76] Hazard_Atraso#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo Hazard_Atraso#s0 listo (22.5%)
+2026-11-16T23:27:57 [MODELO] Revancha [8/76] Analogos_kNN#s0 INICIO
+2026-11-16T23:27:57 [MODELO] Revancha [8/76] Analogos_kNN#s0 FIN ok 0.1s delta_ll=-0.0054
+2026-11-16T23:27:57 [ETAPA] Revancha: modelo Analogos_kNN#s0 listo (22.5%)
+2026-11-16T23:27:57 [MODELO] Revancha [9/76] LogReg#s0 INICIO
+2026-11-16T23:28:07 [MODELO] Revancha [9/76] LogReg#s0 FIN ok 9.8s delta_ll=-0.0432
+2026-11-16T23:28:07 [ETAPA] Revancha: modelo LogReg#s0 listo (22.6%)
+2026-11-16T23:28:07 [MODELO] Revancha [10/76] LogReg_L1#s0 INICIO
+2026-11-16T23:28:12 [MODELO] Revancha [10/76] LogReg_L1#s0 FIN ok 4.7s delta_ll=-0.0016
+2026-11-16T23:28:12 [ETAPA] Revancha: modelo LogReg_L1#s0 listo (22.6%)
+2026-11-16T23:28:12 [MODELO] Revancha [11/76] Ridge#s0 INICIO
+2026-11-16T23:28:12 [MODELO] Revancha [11/76] Ridge#s0 FIN ok 0.1s delta_ll=-0.0161
+2026-11-16T23:28:12 [ETAPA] Revancha: modelo Ridge#s0 listo (22.7%)
+2026-11-16T23:28:12 [MODELO] Revancha [12/76] Lasso#s0 INICIO
+2026-11-16T23:28:12 [MODELO] Revancha [12/76] Lasso#s0 FIN ok 0.3s delta_ll=-0.0059
+2026-11-16T23:28:12 [ETAPA] Revancha: modelo Lasso#s0 listo (22.7%)
+2026-11-16T23:28:12 [MODELO] Revancha [13/76] Poly_Drift#s0 INICIO
+2026-11-16T23:28:12 [MODELO] Revancha [13/76] Poly_Drift#s0 FIN ok 0.0s delta_ll=-0.0014
+2026-11-16T23:28:12 [ETAPA] Revancha: modelo Poly_Drift#s0 listo (22.8%)
+2026-11-16T23:28:12 [MODELO] Revancha [14/76] DecisionTree_Rules#s0 INICIO
+2026-11-16T23:28:12 [MODELO] Revancha [14/76] DecisionTree_Rules#s0 FIN ok 0.3s delta_ll=-0.0032
+2026-11-16T23:28:12 [ETAPA] Revancha: modelo DecisionTree_Rules#s0 listo (22.8%)
+2026-11-16T23:28:12 [MODELO] Revancha [15/76] RandomForest_Calibrated#s0 INICIO
+2026-11-16T23:28:25 [MODELO] Revancha [15/76] RandomForest_Calibrated#s0 FIN ok 12.9s delta_ll=-0.0000
+2026-11-16T23:28:25 [ETAPA] Revancha: modelo RandomForest_Calibrated#s0 listo (22.8%)
+2026-11-16T23:28:25 [MODELO] Revancha [16/76] RandomForest_Calibrated#s1 INICIO
+2026-11-16T23:28:38 [MODELO] Revancha [16/76] RandomForest_Calibrated#s1 FIN ok 12.9s delta_ll=-0.0000
+2026-11-16T23:28:38 [ETAPA] Revancha: modelo RandomForest_Calibrated#s1 listo (22.9%)
+2026-11-16T23:28:38 [MODELO] Revancha [17/76] RandomForest_Calibrated#s2 INICIO
+2026-11-16T23:28:51 [MODELO] Revancha [17/76] RandomForest_Calibrated#s2 FIN ok 12.8s delta_ll=-0.0000
+2026-11-16T23:28:51 [ETAPA] Revancha: modelo RandomForest_Calibrated#s2 listo (22.9%)
+2026-11-16T23:28:51 [MODELO] Revancha [18/76] ExtraTrees_Calibrated#s0 INICIO
+2026-11-16T23:29:02 [MODELO] Revancha [18/76] ExtraTrees_Calibrated#s0 FIN ok 11.3s delta_ll=-0.0000
+2026-11-16T23:29:02 [ETAPA] Revancha: modelo ExtraTrees_Calibrated#s0 listo (23.0%)
+2026-11-16T23:29:02 [MODELO] Revancha [19/76] ExtraTrees_Calibrated#s1 INICIO
+2026-11-16T23:29:13 [MODELO] Revancha [19/76] ExtraTrees_Calibrated#s1 FIN ok 11.2s delta_ll=-0.0000
+2026-11-16T23:29:13 [ETAPA] Revancha: modelo ExtraTrees_Calibrated#s1 listo (23.0%)
+2026-11-16T23:29:13 [MODELO] Revancha [20/76] ExtraTrees_Calibrated#s2 INICIO
+2026-11-16T23:29:25 [MODELO] Revancha [20/76] ExtraTrees_Calibrated#s2 FIN ok 11.4s delta_ll=-0.0000
+2026-11-16T23:29:25 [ETAPA] Revancha: modelo ExtraTrees_Calibrated#s2 listo (23.1%)
+2026-11-16T23:29:25 [MODELO] Revancha [21/76] GradBoost#s0 INICIO
+2026-11-16T23:29:57 [MODELO] Revancha [21/76] GradBoost#s0 FIN ok 32.3s delta_ll=-0.0023
+2026-11-16T23:29:57 [ETAPA] Revancha: modelo GradBoost#s0 listo (23.1%)
+2026-11-16T23:29:57 [MODELO] Revancha [22/76] GradBoost#s1 INICIO
+2026-11-16T23:30:30 [MODELO] Revancha [22/76] GradBoost#s1 FIN ok 32.8s delta_ll=-0.0023
+2026-11-16T23:30:30 [ETAPA] Revancha: modelo GradBoost#s1 listo (23.2%)
+2026-11-16T23:30:30 [MODELO] Revancha [23/76] GradBoost#s2 INICIO
+2026-11-16T23:31:03 [MODELO] Revancha [23/76] GradBoost#s2 FIN ok 33.0s delta_ll=-0.0023
+2026-11-16T23:31:03 [ETAPA] Revancha: modelo GradBoost#s2 listo (23.2%)
+2026-11-16T23:31:03 [MODELO] Revancha [24/76] XGBoost#s0 INICIO
+2026-11-16T23:31:17 [MODELO] Revancha [24/76] XGBoost#s0 FIN ok 13.6s delta_ll=-0.0035
+2026-11-16T23:31:17 [ETAPA] Revancha: modelo XGBoost#s0 listo (23.3%)
+2026-11-16T23:31:17 [MODELO] Revancha [25/76] XGBoost#s1 INICIO
+2026-11-16T23:31:30 [MODELO] Revancha [25/76] XGBoost#s1 FIN ok 13.7s delta_ll=-0.0031
+2026-11-16T23:31:30 [ETAPA] Revancha: modelo XGBoost#s1 listo (23.3%)
+2026-11-16T23:31:30 [MODELO] Revancha [26/76] XGBoost#s2 INICIO
+2026-11-16T23:31:44 [MODELO] Revancha [26/76] XGBoost#s2 FIN ok 13.6s delta_ll=-0.0032
+2026-11-16T23:31:44 [ETAPA] Revancha: modelo XGBoost#s2 listo (23.4%)
+2026-11-16T23:31:44 [MODELO] Revancha [27/76] KMeans_regimen#s0 INICIO
+2026-11-16T23:31:44 [MODELO] Revancha [27/76] KMeans_regimen#s0 FIN ok 0.1s delta_ll=-0.0013
+2026-11-16T23:31:44 [ETAPA] Revancha: modelo KMeans_regimen#s0 listo (23.4%)
+2026-11-16T23:31:44 [MODELO] Revancha [28/76] KMeans_regimen#s1 INICIO
+2026-11-16T23:31:44 [MODELO] Revancha [28/76] KMeans_regimen#s1 FIN ok 0.1s delta_ll=-0.0009
+2026-11-16T23:31:44 [ETAPA] Revancha: modelo KMeans_regimen#s1 listo (23.5%)
+2026-11-16T23:31:44 [MODELO] Revancha [29/76] KMeans_regimen#s2 INICIO
+2026-11-16T23:31:44 [MODELO] Revancha [29/76] KMeans_regimen#s2 FIN ok 0.1s delta_ll=-0.0010
+2026-11-16T23:31:44 [ETAPA] Revancha: modelo KMeans_regimen#s2 listo (23.5%)
+2026-11-16T23:31:44 [MODELO] Revancha [30/76] GMM_Regime#s0 INICIO
+2026-11-16T23:31:44 [MODELO] Revancha [30/76] GMM_Regime#s0 FIN ok 0.2s delta_ll=-0.0009
+2026-11-16T23:31:44 [ETAPA] Revancha: modelo GMM_Regime#s0 listo (23.6%)
+2026-11-16T23:31:44 [MODELO] Revancha [31/76] GMM_Regime#s1 INICIO
+2026-11-16T23:31:45 [MODELO] Revancha [31/76] GMM_Regime#s1 FIN ok 0.2s delta_ll=-0.0010
+2026-11-16T23:31:45 [ETAPA] Revancha: modelo GMM_Regime#s1 listo (23.6%)
+2026-11-16T23:31:45 [MODELO] Revancha [32/76] GMM_Regime#s2 INICIO
+2026-11-16T23:31:45 [MODELO] Revancha [32/76] GMM_Regime#s2 FIN ok 0.2s delta_ll=-0.0009
+2026-11-16T23:31:45 [ETAPA] Revancha: modelo GMM_Regime#s2 listo (23.6%)
+2026-11-16T23:31:45 [MODELO] Revancha [33/76] Agglomerative_Regime#s0 INICIO
+2026-11-16T23:31:45 [MODELO] Revancha [33/76] Agglomerative_Regime#s0 FIN ok 0.3s delta_ll=-0.0008
+2026-11-16T23:31:45 [ETAPA] Revancha: modelo Agglomerative_Regime#s0 listo (23.7%)
+2026-11-16T23:31:45 [MODELO] Revancha [34/76] Agglomerative_Regime#s1 INICIO
+2026-11-16T23:31:45 [MODELO] Revancha [34/76] Agglomerative_Regime#s1 FIN ok 0.3s delta_ll=-0.0008
+2026-11-16T23:31:45 [ETAPA] Revancha: modelo Agglomerative_Regime#s1 listo (23.7%)
+2026-11-16T23:31:45 [MODELO] Revancha [35/76] Agglomerative_Regime#s2 INICIO
+2026-11-16T23:31:46 [MODELO] Revancha [35/76] Agglomerative_Regime#s2 FIN ok 0.3s delta_ll=-0.0008
+2026-11-16T23:31:46 [ETAPA] Revancha: modelo Agglomerative_Regime#s2 listo (23.8%)
+2026-11-16T23:31:46 [MODELO] Revancha [36/76] AR_lags#s0 INICIO
+2026-11-16T23:31:46 [MODELO] Revancha [36/76] AR_lags#s0 FIN ok 0.2s delta_ll=-0.0005
+2026-11-16T23:31:46 [ETAPA] Revancha: modelo AR_lags#s0 listo (23.8%)
+2026-11-16T23:31:46 [MODELO] Revancha [37/76] VAR_Chambers#s0 INICIO
+2026-11-16T23:31:46 [MODELO] Revancha [37/76] VAR_Chambers#s0 FIN ok 0.0s delta_ll=-0.0004
+2026-11-16T23:31:46 [ETAPA] Revancha: modelo VAR_Chambers#s0 listo (23.9%)
+2026-11-16T23:31:46 [MODELO] Revancha [38/76] HoltWinters_Drift#s0 INICIO
+2026-11-16T23:31:46 [MODELO] Revancha [38/76] HoltWinters_Drift#s0 FIN ok 0.0s delta_ll=-0.0059
+2026-11-16T23:31:46 [ETAPA] Revancha: modelo HoltWinters_Drift#s0 listo (23.9%)
+2026-11-16T23:31:46 [MODELO] Revancha [39/76] SARIMAX_Session#s0 INICIO
+2026-11-16T23:31:46 [MODELO] Revancha [39/76] SARIMAX_Session#s0 FIN ok 0.3s delta_ll=-0.0005
+2026-11-16T23:31:46 [ETAPA] Revancha: modelo SARIMAX_Session#s0 listo (24.0%)
+2026-11-16T23:31:46 [MODELO] Revancha [40/76] MLP#s0 INICIO
+2026-11-16T23:31:49 [MODELO] Revancha [40/76] MLP#s0 FIN ok 2.3s delta_ll=-0.0174
+2026-11-16T23:31:49 [ETAPA] Revancha: modelo MLP#s0 listo (24.0%)
+2026-11-16T23:31:49 [MODELO] Revancha [41/76] MLP#s1 INICIO
+2026-11-16T23:31:51 [MODELO] Revancha [41/76] MLP#s1 FIN ok 2.3s delta_ll=-0.0206
+2026-11-16T23:31:51 [ETAPA] Revancha: modelo MLP#s1 listo (24.1%)
+2026-11-16T23:31:51 [MODELO] Revancha [42/76] MLP#s2 INICIO
+2026-11-16T23:31:53 [MODELO] Revancha [42/76] MLP#s2 FIN ok 2.3s delta_ll=-0.0176
+2026-11-16T23:31:53 [ETAPA] Revancha: modelo MLP#s2 listo (24.1%)
+2026-11-16T23:31:53 [MODELO] Revancha [43/76] LSTM#s0 INICIO
+2026-11-16T23:32:20 [MODELO] Revancha [43/76] LSTM#s0 FIN ok 26.8s delta_ll=-0.0010
+2026-11-16T23:32:20 [ETAPA] Revancha: modelo LSTM#s0 listo (24.2%)
+2026-11-16T23:32:20 [MODELO] Revancha [44/76] LSTM#s1 INICIO
+2026-11-16T23:32:46 [MODELO] Revancha [44/76] LSTM#s1 FIN ok 25.9s delta_ll=-0.0010
+2026-11-16T23:32:46 [ETAPA] Revancha: modelo LSTM#s1 listo (24.2%)
+2026-11-16T23:32:46 [MODELO] Revancha [45/76] LSTM#s2 INICIO
+2026-11-16T23:33:12 [MODELO] Revancha [45/76] LSTM#s2 FIN ok 26.0s delta_ll=-0.0013
+2026-11-16T23:33:12 [ETAPA] Revancha: modelo LSTM#s2 listo (24.3%)
+2026-11-16T23:33:12 [MODELO] Revancha [46/76] GRU#s0 INICIO
+2026-11-16T23:33:39 [MODELO] Revancha [46/76] GRU#s0 FIN ok 26.6s delta_ll=-0.0010
+2026-11-16T23:33:39 [ETAPA] Revancha: modelo GRU#s0 listo (24.3%)
+2026-11-16T23:33:39 [MODELO] Revancha [47/76] GRU#s1 INICIO
+2026-11-16T23:34:07 [MODELO] Revancha [47/76] GRU#s1 FIN ok 28.1s delta_ll=-0.0011
+2026-11-16T23:34:07 [ETAPA] Revancha: modelo GRU#s1 listo (24.4%)
+2026-11-16T23:34:07 [MODELO] Revancha [48/76] GRU#s2 INICIO
+2026-11-16T23:34:33 [MODELO] Revancha [48/76] GRU#s2 FIN ok 26.8s delta_ll=-0.0009
+2026-11-16T23:34:33 [ETAPA] Revancha: modelo GRU#s2 listo (24.4%)
+2026-11-16T23:34:33 [MODELO] Revancha [49/76] Transformer#s0 INICIO
+2026-11-16T23:35:00 [MODELO] Revancha [49/76] Transformer#s0 FIN ok 26.6s delta_ll=-0.0020
+2026-11-16T23:35:00 [ETAPA] Revancha: modelo Transformer#s0 listo (24.4%)
+2026-11-16T23:35:00 [MODELO] Revancha [50/76] Transformer#s1 INICIO
+2026-11-16T23:35:27 [MODELO] Revancha [50/76] Transformer#s1 FIN ok 26.9s delta_ll=-0.0026
+2026-11-16T23:35:27 [ETAPA] Revancha: modelo Transformer#s1 listo (24.5%)
+2026-11-16T23:35:27 [MODELO] Revancha [51/76] Transformer#s2 INICIO
+2026-11-16T23:35:56 [MODELO] Revancha [51/76] Transformer#s2 FIN ok 28.6s delta_ll=-0.0026
+2026-11-16T23:35:56 [ETAPA] Revancha: modelo Transformer#s2 listo (24.5%)
+2026-11-16T23:35:56 [MODELO] Revancha [52/76] CNN1D#s0 INICIO
+2026-11-16T23:36:19 [MODELO] Revancha [52/76] CNN1D#s0 FIN ok 23.8s delta_ll=-0.0014
+2026-11-16T23:36:19 [ETAPA] Revancha: modelo CNN1D#s0 listo (24.6%)
+2026-11-16T23:36:19 [MODELO] Revancha [53/76] CNN1D#s1 INICIO
+2026-11-16T23:36:43 [MODELO] Revancha [53/76] CNN1D#s1 FIN ok 23.7s delta_ll=-0.0004
+2026-11-16T23:36:43 [ETAPA] Revancha: modelo CNN1D#s1 listo (24.6%)
+2026-11-16T23:36:43 [MODELO] Revancha [54/76] CNN1D#s2 INICIO
+2026-11-16T23:37:07 [MODELO] Revancha [54/76] CNN1D#s2 FIN ok 23.6s delta_ll=-0.0008
+2026-11-16T23:37:07 [ETAPA] Revancha: modelo CNN1D#s2 listo (24.7%)
+2026-11-16T23:37:07 [MODELO] Revancha [55/76] Kalman_Drift#s0 INICIO
+2026-11-16T23:37:07 [MODELO] Revancha [55/76] Kalman_Drift#s0 FIN ok 0.0s delta_ll=-0.0028
+2026-11-16T23:37:07 [ETAPA] Revancha: modelo Kalman_Drift#s0 listo (24.7%)
+2026-11-16T23:37:07 [MODELO] Revancha [56/76] HMM_Regime#s0 INICIO
+2026-11-16T23:37:08 [MODELO] Revancha [56/76] HMM_Regime#s0 FIN ok 0.8s delta_ll=-0.0015
+2026-11-16T23:37:08 [ETAPA] Revancha: modelo HMM_Regime#s0 listo (24.8%)
+2026-11-16T23:37:08 [MODELO] Revancha [57/76] HMM_Regime#s1 INICIO
+2026-11-16T23:37:08 [MODELO] Revancha [57/76] HMM_Regime#s1 FIN ok 0.8s delta_ll=-0.0013
+2026-11-16T23:37:08 [ETAPA] Revancha: modelo HMM_Regime#s1 listo (24.8%)
+2026-11-16T23:37:08 [MODELO] Revancha [58/76] HMM_Regime#s2 INICIO
+2026-11-16T23:37:09 [MODELO] Revancha [58/76] HMM_Regime#s2 FIN ok 0.8s delta_ll=-0.0014
+2026-11-16T23:37:09 [ETAPA] Revancha: modelo HMM_Regime#s2 listo (24.9%)
+2026-11-16T23:37:09 [MODELO] Revancha [59/76] Hawkes_Point#s0 INICIO
+2026-11-16T23:37:09 [MODELO] Revancha [59/76] Hawkes_Point#s0 FIN ok 0.2s delta_ll=-0.0004
+2026-11-16T23:37:09 [ETAPA] Revancha: modelo Hawkes_Point#s0 listo (24.9%)
+2026-11-16T23:37:09 [MODELO] Revancha [60/76] HierBayes_Session#s0 INICIO
+2026-11-16T23:37:09 [MODELO] Revancha [60/76] HierBayes_Session#s0 FIN ok 0.0s delta_ll=-0.0004
+2026-11-16T23:37:09 [ETAPA] Revancha: modelo HierBayes_Session#s0 listo (25.0%)
+2026-11-16T23:37:09 [MODELO] Revancha [61/76] Tensor_CP#s0 INICIO
+2026-11-16T23:37:09 [MODELO] Revancha [61/76] Tensor_CP#s0 FIN ok 0.0s delta_ll=-0.0035
+2026-11-16T23:37:09 [ETAPA] Revancha: modelo Tensor_CP#s0 listo (25.0%)
+2026-11-16T23:37:09 [MODELO] Revancha [62/76] Tensor_CP#s1 INICIO
+2026-11-16T23:37:09 [MODELO] Revancha [62/76] Tensor_CP#s1 FIN ok 0.0s delta_ll=-0.0024
+2026-11-16T23:37:09 [ETAPA] Revancha: modelo Tensor_CP#s1 listo (25.1%)
+2026-11-16T23:37:09 [MODELO] Revancha [63/76] Tensor_CP#s2 INICIO
+2026-11-16T23:37:09 [MODELO] Revancha [63/76] Tensor_CP#s2 FIN ok 0.0s delta_ll=-0.0018
+2026-11-16T23:37:09 [ETAPA] Revancha: modelo Tensor_CP#s2 listo (25.1%)
+2026-11-16T23:37:09 [MODELO] Revancha [64/76] Torch_MLP#s0 INICIO
+2026-11-16T23:37:10 [MODELO] Revancha [64/76] Torch_MLP#s0 FIN ok 0.5s delta_ll=-0.0003
+2026-11-16T23:37:10 [ETAPA] Revancha: modelo Torch_MLP#s0 listo (25.2%)
+2026-11-16T23:37:10 [MODELO] Revancha [65/76] Torch_MLP#s1 INICIO
+2026-11-16T23:37:10 [MODELO] Revancha [65/76] Torch_MLP#s1 FIN ok 0.4s delta_ll=-0.0002
+2026-11-16T23:37:10 [ETAPA] Revancha: modelo Torch_MLP#s1 listo (25.2%)
+2026-11-16T23:37:10 [MODELO] Revancha [66/76] Torch_MLP#s2 INICIO
+2026-11-16T23:37:11 [MODELO] Revancha [66/76] Torch_MLP#s2 FIN ok 0.4s delta_ll=-0.0002
+2026-11-16T23:37:11 [ETAPA] Revancha: modelo Torch_MLP#s2 listo (25.2%)
+2026-11-16T23:37:11 [MODELO] Revancha [67/76] Torch_GRU#s0 INICIO
+2026-11-16T23:37:11 [MODELO] Revancha [67/76] Torch_GRU#s0 FIN ok 0.7s delta_ll=-0.0011
+2026-11-16T23:37:11 [ETAPA] Revancha: modelo Torch_GRU#s0 listo (25.3%)
+2026-11-16T23:37:11 [MODELO] Revancha [68/76] Torch_GRU#s1 INICIO
+2026-11-16T23:37:12 [MODELO] Revancha [68/76] Torch_GRU#s1 FIN ok 0.7s delta_ll=-0.0016
+2026-11-16T23:37:12 [ETAPA] Revancha: modelo Torch_GRU#s1 listo (25.3%)
+2026-11-16T23:37:12 [MODELO] Revancha [69/76] Torch_GRU#s2 INICIO
+2026-11-16T23:37:13 [MODELO] Revancha [69/76] Torch_GRU#s2 FIN ok 0.7s delta_ll=-0.0014
+2026-11-16T23:37:13 [ETAPA] Revancha: modelo Torch_GRU#s2 listo (25.4%)
+2026-11-16T23:37:13 [MODELO] Revancha [70/76] Torch_LSTM#s0 INICIO
+2026-11-16T23:37:13 [MODELO] Revancha [70/76] Torch_LSTM#s0 FIN ok 0.6s delta_ll=-0.0001
+2026-11-16T23:37:13 [ETAPA] Revancha: modelo Torch_LSTM#s0 listo (25.4%)
+2026-11-16T23:37:13 [MODELO] Revancha [71/76] Torch_LSTM#s1 INICIO
+2026-11-16T23:37:14 [MODELO] Revancha [71/76] Torch_LSTM#s1 FIN ok 0.6s delta_ll=-0.0005
+2026-11-16T23:37:14 [ETAPA] Revancha: modelo Torch_LSTM#s1 listo (25.5%)
+2026-11-16T23:37:14 [MODELO] Revancha [72/76] Torch_LSTM#s2 INICIO
+2026-11-16T23:37:15 [MODELO] Revancha [72/76] Torch_LSTM#s2 FIN ok 0.6s delta_ll=-0.0004
+2026-11-16T23:37:15 [ETAPA] Revancha: modelo Torch_LSTM#s2 listo (25.5%)
+2026-11-16T23:37:15 [MODELO] Revancha [73/76] Torch_LSTMCRF#s0 INICIO
+2026-11-16T23:37:40 [MODELO] Revancha [73/76] Torch_LSTMCRF#s0 FIN ok 24.9s delta_ll=-0.0002
+2026-11-16T23:37:40 [ETAPA] Revancha: modelo Torch_LSTMCRF#s0 listo (25.6%)
+2026-11-16T23:37:40 [MODELO] Revancha [74/76] Torch_LSTMCRF#s1 INICIO
+2026-11-16T23:38:05 [MODELO] Revancha [74/76] Torch_LSTMCRF#s1 FIN ok 25.5s delta_ll=-0.0005
+2026-11-16T23:38:05 [ETAPA] Revancha: modelo Torch_LSTMCRF#s1 listo (25.6%)
+2026-11-16T23:38:05 [MODELO] Revancha [75/76] Torch_LSTMCRF#s2 INICIO
+2026-11-16T23:38:28 [MODELO] Revancha [75/76] Torch_LSTMCRF#s2 FIN ok 23.5s delta_ll=-0.0005
+2026-11-16T23:38:28 [ETAPA] Revancha: modelo Torch_LSTMCRF#s2 listo (25.7%)
+2026-11-16T23:38:28 [MODELO] Revancha [76/76] ElasticNet#s0 INICIO
+2026-11-16T23:38:29 [MODELO] Revancha [76/76] ElasticNet#s0 FIN ok 0.5s delta_ll=-0.0242
+2026-11-16T23:38:29 [ETAPA] Revancha: modelo ElasticNet#s0 listo (25.7%)
+2026-11-16T23:38:30 [ETAPA] Revancha: backtest (25.7%)
+2026-11-16T23:38:30 [ETAPA] Revancha: registro_N+1 (26.4%)
+2026-11-16T23:39:17 [ETAPA] Revancha: guardar_modelos (26.9%)
+2026-11-16T23:39:17 [ETAPA] Revancha: meta_reporte (27.1%)
+2026-11-16T23:39:20 [ETAPA] Revancha: auditoria_profunda (27.6%)
+2026-11-16T23:39:20 [ETAPA] Revancha: pruebas_extra (27.4%)
+2026-11-16T23:39:21 [ETAPA] Revancha: graficas (27.9%)
+2026-11-16T23:39:22 [ETAPA] Revancha: listo (28.6%)
+2026-11-16T23:39:22 [ETAPA] Revanchita: carga (28.9%)
+2026-11-16T23:39:22 [ETAPA] Revanchita: evaluar_pendientes (29.3%)
+2026-11-16T23:39:36 [ETAPA] Revanchita: forense (32.1%)
+2026-11-16T23:39:40 [ETAPA] Revanchita: outliers (35.0%)
+2026-11-16T23:39:44 [ETAPA] Revanchita: econometria (36.4%)
+2026-11-16T23:39:45 [MODELO] Revanchita [1/76] Uniforme#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [1/76] Uniforme#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo Uniforme#s0 listo (36.5%)
+2026-11-16T23:39:45 [MODELO] Revanchita [2/76] Frecuencia#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [2/76] Frecuencia#s0 FIN ok 0.0s delta_ll=-0.0004
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo Frecuencia#s0 listo (36.5%)
+2026-11-16T23:39:45 [MODELO] Revanchita [3/76] Frec_EWM#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [3/76] Frec_EWM#s0 FIN ok 0.0s delta_ll=-0.0016
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo Frec_EWM#s0 listo (36.6%)
+2026-11-16T23:39:45 [MODELO] Revanchita [4/76] Markov#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [4/76] Markov#s0 FIN ok 0.0s delta_ll=-0.0007
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo Markov#s0 listo (36.6%)
+2026-11-16T23:39:45 [MODELO] Revanchita [5/76] NaiveBayes_Forensic#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [5/76] NaiveBayes_Forensic#s0 FIN ok 0.0s delta_ll=-0.0193
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo NaiveBayes_Forensic#s0 listo (36.7%)
+2026-11-16T23:39:45 [MODELO] Revanchita [6/76] Shrink_Frec#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [6/76] Shrink_Frec#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo Shrink_Frec#s0 listo (36.7%)
+2026-11-16T23:39:45 [MODELO] Revanchita [7/76] Hazard_Atraso#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [7/76] Hazard_Atraso#s0 FIN ok 0.0s delta_ll=0.0000
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo Hazard_Atraso#s0 listo (36.8%)
+2026-11-16T23:39:45 [MODELO] Revanchita [8/76] Analogos_kNN#s0 INICIO
+2026-11-16T23:39:45 [MODELO] Revanchita [8/76] Analogos_kNN#s0 FIN ok 0.1s delta_ll=-0.0060
+2026-11-16T23:39:45 [ETAPA] Revanchita: modelo Analogos_kNN#s0 listo (36.8%)
+2026-11-16T23:39:45 [MODELO] Revanchita [9/76] LogReg#s0 INICIO
+2026-11-16T23:39:55 [MODELO] Revanchita [9/76] LogReg#s0 FIN ok 9.6s delta_ll=-0.0395
+2026-11-16T23:39:55 [ETAPA] Revanchita: modelo LogReg#s0 listo (36.9%)
+2026-11-16T23:39:55 [MODELO] Revanchita [10/76] LogReg_L1#s0 INICIO
+2026-11-16T23:39:59 [MODELO] Revanchita [10/76] LogReg_L1#s0 FIN ok 4.6s delta_ll=-0.0019
+2026-11-16T23:39:59 [ETAPA] Revanchita: modelo LogReg_L1#s0 listo (36.9%)
+2026-11-16T23:39:59 [MODELO] Revanchita [11/76] Ridge#s0 INICIO
+2026-11-16T23:39:59 [MODELO] Revanchita [11/76] Ridge#s0 FIN ok 0.1s delta_ll=-0.0143
+2026-11-16T23:39:59 [ETAPA] Revanchita: modelo Ridge#s0 listo (36.9%)
+2026-11-16T23:39:59 [MODELO] Revanchita [12/76] Lasso#s0 INICIO
+2026-11-16T23:39:59 [MODELO] Revanchita [12/76] Lasso#s0 FIN ok 0.3s delta_ll=-0.0066
+2026-11-16T23:39:59 [ETAPA] Revanchita: modelo Lasso#s0 listo (37.0%)
+2026-11-16T23:39:59 [MODELO] Revanchita [13/76] Poly_Drift#s0 INICIO
+2026-11-16T23:40:00 [MODELO] Revanchita [13/76] Poly_Drift#s0 FIN ok 0.0s delta_ll=-0.0014
+2026-11-16T23:40:00 [ETAPA] Revanchita: modelo Poly_Drift#s0 listo (37.0%)
+2026-11-16T23:40:00 [MODELO] Revanchita [14/76] DecisionTree_Rules#s0 INICIO
+2026-11-16T23:40:00 [MODELO] Revanchita [14/76] DecisionTree_Rules#s0 FIN ok 0.3s delta_ll=-0.0049
+2026-11-16T23:40:00 [ETAPA] Revanchita: modelo DecisionTree_Rules#s0 listo (37.1%)
+2026-11-16T23:40:00 [MODELO] Revanchita [15/76] RandomForest_Calibrated#s0 INICIO
+2026-11-16T23:40:13 [MODELO] Revanchita [15/76] RandomForest_Calibrated#s0 FIN ok 12.9s delta_ll=-0.0000
+2026-11-16T23:40:13 [ETAPA] Revanchita: modelo RandomForest_Calibrated#s0 listo (37.1%)
+2026-11-16T23:40:13 [MODELO] Revanchita [16/76] RandomForest_Calibrated#s1 INICIO
+2026-11-16T23:40:26 [MODELO] Revanchita [16/76] RandomForest_Calibrated#s1 FIN ok 13.0s delta_ll=-0.0000
+2026-11-16T23:40:26 [ETAPA] Revanchita: modelo RandomForest_Calibrated#s1 listo (37.2%)
+2026-11-16T23:40:26 [MODELO] Revanchita [17/76] RandomForest_Calibrated#s2 INICIO
+2026-11-16T23:40:39 [MODELO] Revanchita [17/76] RandomForest_Calibrated#s2 FIN ok 12.9s delta_ll=-0.0000
+2026-11-16T23:40:39 [ETAPA] Revanchita: modelo RandomForest_Calibrated#s2 listo (37.2%)
+2026-11-16T23:40:39 [MODELO] Revanchita [18/76] ExtraTrees_Calibrated#s0 INICIO
+2026-11-16T23:40:50 [MODELO] Revanchita [18/76] ExtraTrees_Calibrated#s0 FIN ok 11.3s delta_ll=-0.0000
+2026-11-16T23:40:50 [ETAPA] Revanchita: modelo ExtraTrees_Calibrated#s0 listo (37.3%)
+2026-11-16T23:40:50 [MODELO] Revanchita [19/76] ExtraTrees_Calibrated#s1 INICIO
+2026-11-16T23:41:01 [MODELO] Revanchita [19/76] ExtraTrees_Calibrated#s1 FIN ok 11.3s delta_ll=-0.0000
+2026-11-16T23:41:01 [ETAPA] Revanchita: modelo ExtraTrees_Calibrated#s1 listo (37.3%)
+2026-11-16T23:41:01 [MODELO] Revanchita [20/76] ExtraTrees_Calibrated#s2 INICIO
+2026-11-16T23:41:12 [MODELO] Revanchita [20/76] ExtraTrees_Calibrated#s2 FIN ok 11.2s delta_ll=-0.0000
+2026-11-16T23:41:12 [ETAPA] Revanchita: modelo ExtraTrees_Calibrated#s2 listo (37.4%)
+2026-11-16T23:41:12 [MODELO] Revanchita [21/76] GradBoost#s0 INICIO
+2026-11-16T23:41:45 [MODELO] Revanchita [21/76] GradBoost#s0 FIN ok 32.4s delta_ll=-0.0027
+2026-11-16T23:41:45 [ETAPA] Revanchita: modelo GradBoost#s0 listo (37.4%)
+2026-11-16T23:41:45 [MODELO] Revanchita [22/76] GradBoost#s1 INICIO
+2026-11-16T23:42:17 [MODELO] Revanchita [22/76] GradBoost#s1 FIN ok 32.4s delta_ll=-0.0027
+2026-11-16T23:42:17 [ETAPA] Revanchita: modelo GradBoost#s1 listo (37.5%)
+2026-11-16T23:42:17 [MODELO] Revanchita [23/76] GradBoost#s2 INICIO
+2026-11-16T23:42:50 [MODELO] Revanchita [23/76] GradBoost#s2 FIN ok 32.3s delta_ll=-0.0027
+2026-11-16T23:42:50 [ETAPA] Revanchita: modelo GradBoost#s2 listo (37.5%)
+2026-11-16T23:42:50 [MODELO] Revanchita [24/76] XGBoost#s0 INICIO
+2026-11-16T23:43:03 [MODELO] Revanchita [24/76] XGBoost#s0 FIN ok 13.9s delta_ll=-0.0030
+2026-11-16T23:43:03 [ETAPA] Revanchita: modelo XGBoost#s0 listo (37.6%)
+2026-11-16T23:43:03 [MODELO] Revanchita [25/76] XGBoost#s1 INICIO
+2026-11-16T23:43:17 [MODELO] Revanchita [25/76] XGBoost#s1 FIN ok 13.7s delta_ll=-0.0029
+2026-11-16T23:43:17 [ETAPA] Revanchita: modelo XGBoost#s1 listo (37.6%)
+2026-11-16T23:43:17 [MODELO] Revanchita [26/76] XGBoost#s2 INICIO
+2026-11-16T23:43:31 [MODELO] Revanchita [26/76] XGBoost#s2 FIN ok 13.8s delta_ll=-0.0032
+2026-11-16T23:43:31 [ETAPA] Revanchita: modelo XGBoost#s2 listo (37.7%)
+2026-11-16T23:43:31 [MODELO] Revanchita [27/76] KMeans_regimen#s0 INICIO
+2026-11-16T23:43:31 [MODELO] Revanchita [27/76] KMeans_regimen#s0 FIN ok 0.1s delta_ll=-0.0015
+2026-11-16T23:43:31 [ETAPA] Revanchita: modelo KMeans_regimen#s0 listo (37.7%)
+2026-11-16T23:43:31 [MODELO] Revanchita [28/76] KMeans_regimen#s1 INICIO
+2026-11-16T23:43:31 [MODELO] Revanchita [28/76] KMeans_regimen#s1 FIN ok 0.1s delta_ll=-0.0012
+2026-11-16T23:43:31 [ETAPA] Revanchita: modelo KMeans_regimen#s1 listo (37.7%)
+2026-11-16T23:43:31 [MODELO] Revanchita [29/76] KMeans_regimen#s2 INICIO
+2026-11-16T23:43:31 [MODELO] Revanchita [29/76] KMeans_regimen#s2 FIN ok 0.1s delta_ll=-0.0014
+2026-11-16T23:43:31 [ETAPA] Revanchita: modelo KMeans_regimen#s2 listo (37.8%)
+2026-11-16T23:43:31 [MODELO] Revanchita [30/76] GMM_Regime#s0 INICIO
+2026-11-16T23:43:31 [MODELO] Revanchita [30/76] GMM_Regime#s0 FIN ok 0.3s delta_ll=-0.0008
+2026-11-16T23:43:31 [ETAPA] Revanchita: modelo GMM_Regime#s0 listo (37.8%)
+2026-11-16T23:43:31 [MODELO] Revanchita [31/76] GMM_Regime#s1 INICIO
+2026-11-16T23:43:32 [MODELO] Revanchita [31/76] GMM_Regime#s1 FIN ok 0.2s delta_ll=-0.0006
+2026-11-16T23:43:32 [ETAPA] Revanchita: modelo GMM_Regime#s1 listo (37.9%)
+2026-11-16T23:43:32 [MODELO] Revanchita [32/76] GMM_Regime#s2 INICIO
+2026-11-16T23:43:32 [MODELO] Revanchita [32/76] GMM_Regime#s2 FIN ok 0.2s delta_ll=-0.0008
+2026-11-16T23:43:32 [ETAPA] Revanchita: modelo GMM_Regime#s2 listo (37.9%)
+2026-11-16T23:43:32 [MODELO] Revanchita [33/76] Agglomerative_Regime#s0 INICIO
+2026-11-16T23:43:32 [MODELO] Revanchita [33/76] Agglomerative_Regime#s0 FIN ok 0.3s delta_ll=-0.0009
+2026-11-16T23:43:32 [ETAPA] Revanchita: modelo Agglomerative_Regime#s0 listo (38.0%)
+2026-11-16T23:43:32 [MODELO] Revanchita [34/76] Agglomerative_Regime#s1 INICIO
+2026-11-16T23:43:32 [MODELO] Revanchita [34/76] Agglomerative_Regime#s1 FIN ok 0.3s delta_ll=-0.0009
+2026-11-16T23:43:32 [ETAPA] Revanchita: modelo Agglomerative_Regime#s1 listo (38.0%)
+2026-11-16T23:43:32 [MODELO] Revanchita [35/76] Agglomerative_Regime#s2 INICIO
+2026-11-16T23:43:33 [MODELO] Revanchita [35/76] Agglomerative_Regime#s2 FIN ok 0.3s delta_ll=-0.0009
+2026-11-16T23:43:33 [ETAPA] Revanchita: modelo Agglomerative_Regime#s2 listo (38.1%)
+2026-11-16T23:43:33 [MODELO] Revanchita [36/76] AR_lags#s0 INICIO
+2026-11-16T23:43:33 [MODELO] Revanchita [36/76] AR_lags#s0 FIN ok 0.2s delta_ll=-0.0005
+2026-11-16T23:43:33 [ETAPA] Revanchita: modelo AR_lags#s0 listo (38.1%)
+2026-11-16T23:43:33 [MODELO] Revanchita [37/76] VAR_Chambers#s0 INICIO
+2026-11-16T23:43:33 [MODELO] Revanchita [37/76] VAR_Chambers#s0 FIN ok 0.0s delta_ll=-0.0007
+2026-11-16T23:43:33 [ETAPA] Revanchita: modelo VAR_Chambers#s0 listo (38.2%)
+2026-11-16T23:43:33 [MODELO] Revanchita [38/76] HoltWinters_Drift#s0 INICIO
+2026-11-16T23:43:33 [MODELO] Revanchita [38/76] HoltWinters_Drift#s0 FIN ok 0.0s delta_ll=-0.0056
+2026-11-16T23:43:33 [ETAPA] Revanchita: modelo HoltWinters_Drift#s0 listo (38.2%)
+2026-11-16T23:43:33 [MODELO] Revanchita [39/76] SARIMAX_Session#s0 INICIO
+2026-11-16T23:43:33 [MODELO] Revanchita [39/76] SARIMAX_Session#s0 FIN ok 0.3s delta_ll=-0.0005
+2026-11-16T23:43:33 [ETAPA] Revanchita: modelo SARIMAX_Session#s0 listo (38.3%)
+2026-11-16T23:43:33 [MODELO] Revanchita [40/76] MLP#s0 INICIO
+2026-11-16T23:43:36 [MODELO] Revanchita [40/76] MLP#s0 FIN ok 2.3s delta_ll=-0.0187
+2026-11-16T23:43:36 [ETAPA] Revanchita: modelo MLP#s0 listo (38.3%)
+2026-11-16T23:43:36 [MODELO] Revanchita [41/76] MLP#s1 INICIO
+2026-11-16T23:43:38 [MODELO] Revanchita [41/76] MLP#s1 FIN ok 2.3s delta_ll=-0.0181
+2026-11-16T23:43:38 [ETAPA] Revanchita: modelo MLP#s1 listo (38.4%)
+2026-11-16T23:43:38 [MODELO] Revanchita [42/76] MLP#s2 INICIO
+2026-11-16T23:43:40 [MODELO] Revanchita [42/76] MLP#s2 FIN ok 2.4s delta_ll=-0.0207
+2026-11-16T23:43:40 [ETAPA] Revanchita: modelo MLP#s2 listo (38.4%)
+2026-11-16T23:43:40 [MODELO] Revanchita [43/76] LSTM#s0 INICIO
+2026-11-16T23:44:08 [MODELO] Revanchita [43/76] LSTM#s0 FIN ok 27.9s delta_ll=-0.0009
+2026-11-16T23:44:08 [ETAPA] Revanchita: modelo LSTM#s0 listo (38.4%)
+2026-11-16T23:44:08 [MODELO] Revanchita [44/76] LSTM#s1 INICIO
+2026-11-16T23:44:34 [MODELO] Revanchita [44/76] LSTM#s1 FIN ok 26.0s delta_ll=-0.0013
+2026-11-16T23:44:34 [ETAPA] Revanchita: modelo LSTM#s1 listo (38.5%)
+2026-11-16T23:44:34 [MODELO] Revanchita [45/76] LSTM#s2 INICIO
+2026-11-16T23:45:00 [MODELO] Revanchita [45/76] LSTM#s2 FIN ok 25.9s delta_ll=-0.0009
+2026-11-16T23:45:00 [ETAPA] Revanchita: modelo LSTM#s2 listo (38.5%)
+2026-11-16T23:45:00 [MODELO] Revanchita [46/76] GRU#s0 INICIO
+2026-11-16T23:45:27 [MODELO] Revanchita [46/76] GRU#s0 FIN ok 26.8s delta_ll=-0.0008
+2026-11-16T23:45:27 [ETAPA] Revanchita: modelo GRU#s0 listo (38.6%)
+2026-11-16T23:45:27 [MODELO] Revanchita [47/76] GRU#s1 INICIO
+2026-11-16T23:45:53 [MODELO] Revanchita [47/76] GRU#s1 FIN ok 26.6s delta_ll=-0.0007
+2026-11-16T23:45:53 [ETAPA] Revanchita: modelo GRU#s1 listo (38.6%)
+2026-11-16T23:45:53 [MODELO] Revanchita [48/76] GRU#s2 INICIO
+2026-11-16T23:46:20 [MODELO] Revanchita [48/76] GRU#s2 FIN ok 26.6s delta_ll=-0.0012
+2026-11-16T23:46:20 [ETAPA] Revanchita: modelo GRU#s2 listo (38.7%)
+2026-11-16T23:46:20 [MODELO] Revanchita [49/76] Transformer#s0 INICIO
+2026-11-16T23:46:50 [MODELO] Revanchita [49/76] Transformer#s0 FIN ok 29.4s delta_ll=-0.0036
+2026-11-16T23:46:50 [ETAPA] Revanchita: modelo Transformer#s0 listo (38.7%)
+2026-11-16T23:46:50 [MODELO] Revanchita [50/76] Transformer#s1 INICIO
+2026-11-16T23:47:17 [MODELO] Revanchita [50/76] Transformer#s1 FIN ok 27.0s delta_ll=-0.0038
+2026-11-16T23:47:17 [ETAPA] Revanchita: modelo Transformer#s1 listo (38.8%)
+2026-11-16T23:47:17 [MODELO] Revanchita [51/76] Transformer#s2 INICIO
+2026-11-16T23:47:44 [MODELO] Revanchita [51/76] Transformer#s2 FIN ok 27.0s delta_ll=-0.0030
+2026-11-16T23:47:44 [ETAPA] Revanchita: modelo Transformer#s2 listo (38.8%)
+2026-11-16T23:47:44 [MODELO] Revanchita [52/76] CNN1D#s0 INICIO
+2026-11-16T23:48:07 [MODELO] Revanchita [52/76] CNN1D#s0 FIN ok 23.8s delta_ll=-0.0009
+2026-11-16T23:48:07 [ETAPA] Revanchita: modelo CNN1D#s0 listo (38.9%)
+2026-11-16T23:48:07 [MODELO] Revanchita [53/76] CNN1D#s1 INICIO
+2026-11-16T23:48:31 [MODELO] Revanchita [53/76] CNN1D#s1 FIN ok 23.9s delta_ll=-0.0008
+2026-11-16T23:48:31 [ETAPA] Revanchita: modelo CNN1D#s1 listo (38.9%)
+2026-11-16T23:48:31 [MODELO] Revanchita [54/76] CNN1D#s2 INICIO
+2026-11-16T23:48:55 [MODELO] Revanchita [54/76] CNN1D#s2 FIN ok 23.8s delta_ll=-0.0011
+2026-11-16T23:48:55 [ETAPA] Revanchita: modelo CNN1D#s2 listo (39.0%)
+2026-11-16T23:48:55 [MODELO] Revanchita [55/76] Kalman_Drift#s0 INICIO
+2026-11-16T23:48:55 [MODELO] Revanchita [55/76] Kalman_Drift#s0 FIN ok 0.0s delta_ll=-0.0025
+2026-11-16T23:48:55 [ETAPA] Revanchita: modelo Kalman_Drift#s0 listo (39.0%)
+2026-11-16T23:48:55 [MODELO] Revanchita [56/76] HMM_Regime#s0 INICIO
+2026-11-16T23:48:56 [MODELO] Revanchita [56/76] HMM_Regime#s0 FIN ok 0.8s delta_ll=-0.0012
+2026-11-16T23:48:56 [ETAPA] Revanchita: modelo HMM_Regime#s0 listo (39.1%)
+2026-11-16T23:48:56 [MODELO] Revanchita [57/76] HMM_Regime#s1 INICIO
+2026-11-16T23:48:57 [MODELO] Revanchita [57/76] HMM_Regime#s1 FIN ok 0.8s delta_ll=-0.0013
+2026-11-16T23:48:57 [ETAPA] Revanchita: modelo HMM_Regime#s1 listo (39.1%)
+2026-11-16T23:48:57 [MODELO] Revanchita [58/76] HMM_Regime#s2 INICIO
+2026-11-16T23:48:57 [MODELO] Revanchita [58/76] HMM_Regime#s2 FIN ok 0.8s delta_ll=-0.0009
+2026-11-16T23:48:57 [ETAPA] Revanchita: modelo HMM_Regime#s2 listo (39.2%)
+2026-11-16T23:48:57 [MODELO] Revanchita [59/76] Hawkes_Point#s0 INICIO
+2026-11-16T23:48:58 [MODELO] Revanchita [59/76] Hawkes_Point#s0 FIN ok 0.2s delta_ll=-0.0004
+2026-11-16T23:48:58 [ETAPA] Revanchita: modelo Hawkes_Point#s0 listo (39.2%)
+2026-11-16T23:48:58 [MODELO] Revanchita [60/76] HierBayes_Session#s0 INICIO
+2026-11-16T23:48:58 [MODELO] Revanchita [60/76] HierBayes_Session#s0 FIN ok 0.0s delta_ll=-0.0004
+2026-11-16T23:48:58 [ETAPA] Revanchita: modelo HierBayes_Session#s0 listo (39.2%)
+2026-11-16T23:48:58 [MODELO] Revanchita [61/76] Tensor_CP#s0 INICIO
+2026-11-16T23:48:58 [MODELO] Revanchita [61/76] Tensor_CP#s0 FIN ok 0.0s delta_ll=-0.0012
+2026-11-16T23:48:58 [ETAPA] Revanchita: modelo Tensor_CP#s0 listo (39.3%)
+2026-11-16T23:48:58 [MODELO] Revanchita [62/76] Tensor_CP#s1 INICIO
+2026-11-16T23:48:58 [MODELO] Revanchita [62/76] Tensor_CP#s1 FIN ok 0.0s delta_ll=-0.0010
+2026-11-16T23:48:58 [ETAPA] Revanchita: modelo Tensor_CP#s1 listo (39.3%)
+2026-11-16T23:48:58 [MODELO] Revanchita [63/76] Tensor_CP#s2 INICIO
+2026-11-16T23:48:58 [MODELO] Revanchita [63/76] Tensor_CP#s2 FIN ok 0.0s delta_ll=-0.0008
+2026-11-16T23:48:58 [ETAPA] Revanchita: modelo Tensor_CP#s2 listo (39.4%)
+2026-11-16T23:48:58 [MODELO] Revanchita [64/76] Torch_MLP#s0 INICIO
+2026-11-16T23:48:58 [MODELO] Revanchita [64/76] Torch_MLP#s0 FIN ok 0.6s delta_ll=-0.0002
+2026-11-16T23:48:58 [ETAPA] Revanchita: modelo Torch_MLP#s0 listo (39.4%)
+2026-11-16T23:48:58 [MODELO] Revanchita [65/76] Torch_MLP#s1 INICIO
+2026-11-16T23:48:59 [MODELO] Revanchita [65/76] Torch_MLP#s1 FIN ok 0.5s delta_ll=-0.0002
+2026-11-16T23:48:59 [ETAPA] Revanchita: modelo Torch_MLP#s1 listo (39.5%)
+2026-11-16T23:48:59 [MODELO] Revanchita [66/76] Torch_MLP#s2 INICIO
+2026-11-16T23:48:59 [MODELO] Revanchita [66/76] Torch_MLP#s2 FIN ok 0.5s delta_ll=-0.0004
+2026-11-16T23:48:59 [ETAPA] Revanchita: modelo Torch_MLP#s2 listo (39.5%)
+2026-11-16T23:48:59 [MODELO] Revanchita [67/76] Torch_GRU#s0 INICIO
+2026-11-16T23:49:00 [MODELO] Revanchita [67/76] Torch_GRU#s0 FIN ok 0.8s delta_ll=-0.0022
+2026-11-16T23:49:00 [ETAPA] Revanchita: modelo Torch_GRU#s0 listo (39.6%)
+2026-11-16T23:49:00 [MODELO] Revanchita [68/76] Torch_GRU#s1 INICIO
+2026-11-16T23:49:01 [MODELO] Revanchita [68/76] Torch_GRU#s1 FIN ok 0.7s delta_ll=-0.0018
+2026-11-16T23:49:01 [ETAPA] Revanchita: modelo Torch_GRU#s1 listo (39.6%)
+2026-11-16T23:49:01 [MODELO] Revanchita [69/76] Torch_GRU#s2 INICIO
+2026-11-16T23:49:02 [MODELO] Revanchita [69/76] Torch_GRU#s2 FIN ok 0.8s delta_ll=-0.0015
+2026-11-16T23:49:02 [ETAPA] Revanchita: modelo Torch_GRU#s2 listo (39.7%)
+2026-11-16T23:49:02 [MODELO] Revanchita [70/76] Torch_LSTM#s0 INICIO
+2026-11-16T23:49:02 [MODELO] Revanchita [70/76] Torch_LSTM#s0 FIN ok 0.6s delta_ll=-0.0004
+2026-11-16T23:49:02 [ETAPA] Revanchita: modelo Torch_LSTM#s0 listo (39.7%)
+2026-11-16T23:49:02 [MODELO] Revanchita [71/76] Torch_LSTM#s1 INICIO
+2026-11-16T23:49:03 [MODELO] Revanchita [71/76] Torch_LSTM#s1 FIN ok 0.7s delta_ll=-0.0006
+2026-11-16T23:49:03 [ETAPA] Revanchita: modelo Torch_LSTM#s1 listo (39.8%)
+2026-11-16T23:49:03 [MODELO] Revanchita [72/76] Torch_LSTM#s2 INICIO
+2026-11-16T23:49:04 [MODELO] Revanchita [72/76] Torch_LSTM#s2 FIN ok 0.6s delta_ll=-0.0005
+2026-11-16T23:49:04 [ETAPA] Revanchita: modelo Torch_LSTM#s2 listo (39.8%)
+2026-11-16T23:49:04 [MODELO] Revanchita [73/76] Torch_LSTMCRF#s0 INICIO
+2026-11-16T23:49:28 [MODELO] Revanchita [73/76] Torch_LSTMCRF#s0 FIN ok 24.5s delta_ll=-0.0004
+2026-11-16T23:49:28 [ETAPA] Revanchita: modelo Torch_LSTMCRF#s0 listo (39.9%)
+2026-11-16T23:49:28 [MODELO] Revanchita [74/76] Torch_LSTMCRF#s1 INICIO
+2026-11-16T23:49:54 [MODELO] Revanchita [74/76] Torch_LSTMCRF#s1 FIN ok 26.0s delta_ll=-0.0007
+2026-11-16T23:49:54 [ETAPA] Revanchita: modelo Torch_LSTMCRF#s1 listo (39.9%)
+2026-11-16T23:49:54 [MODELO] Revanchita [75/76] Torch_LSTMCRF#s2 INICIO
+2026-11-16T23:50:20 [MODELO] Revanchita [75/76] Torch_LSTMCRF#s2 FIN ok 25.8s delta_ll=-0.0005
+2026-11-16T23:50:20 [ETAPA] Revanchita: modelo Torch_LSTMCRF#s2 listo (40.0%)
+2026-11-16T23:50:20 [MODELO] Revanchita [76/76] ElasticNet#s0 INICIO
+2026-11-16T23:50:21 [MODELO] Revanchita [76/76] ElasticNet#s0 FIN ok 0.5s delta_ll=-0.0248
+2026-11-16T23:50:21 [ETAPA] Revanchita: modelo ElasticNet#s0 listo (40.0%)
+2026-11-16T23:50:21 [ETAPA] Revanchita: backtest (40.0%)
+2026-11-16T23:50:21 [ETAPA] Revanchita: registro_N+1 (40.7%)
+2026-11-16T23:51:06 [ETAPA] Revanchita: guardar_modelos (41.1%)
+2026-11-16T23:51:06 [ETAPA] Revanchita: meta_reporte (41.4%)
+2026-11-16T23:51:09 [ETAPA] Revanchita: auditoria_profunda (41.9%)
+2026-11-16T23:51:10 [ETAPA] Revanchita: pruebas_extra (41.7%)
+2026-11-16T23:51:10 [ETAPA] Revanchita: graficas (42.1%)
+2026-11-16T23:51:11 [ETAPA] Revanchita: listo (42.9%)
+2026-11-16T23:51:11 [ETAPA] Melate-Retro: carga (43.1%)
+2026-11-16T23:51:11 [ETAPA] Melate-Retro: evaluar_pendientes (43.6%)
+2026-11-16T23:51:22 [ETAPA] Melate-Retro: forense (46.4%)
+2026-11-16T23:51:26 [ETAPA] Melate-Retro: outliers (49.3%)
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: econometria (50.7%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [1/76] Uniforme#s0 INICIO
+2026-11-16T23:51:31 [MODELO] Melate-Retro [1/76] Uniforme#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: modelo Uniforme#s0 listo (50.8%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [2/76] Frecuencia#s0 INICIO
+2026-11-16T23:51:31 [MODELO] Melate-Retro [2/76] Frecuencia#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: modelo Frecuencia#s0 listo (50.8%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [3/76] Frec_EWM#s0 INICIO
+2026-11-16T23:51:31 [MODELO] Melate-Retro [3/76] Frec_EWM#s0 FIN ok 0.0s delta_ll=-0.0012
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: modelo Frec_EWM#s0 listo (50.9%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [4/76] Markov#s0 INICIO
+2026-11-16T23:51:31 [MODELO] Melate-Retro [4/76] Markov#s0 FIN ok 0.0s delta_ll=-0.0002
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: modelo Markov#s0 listo (50.9%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [5/76] NaiveBayes_Forensic#s0 INICIO
+2026-11-16T23:51:31 [MODELO] Melate-Retro [5/76] NaiveBayes_Forensic#s0 FIN ok 0.0s delta_ll=-0.0142
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: modelo NaiveBayes_Forensic#s0 listo (50.9%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [6/76] Shrink_Frec#s0 INICIO
+2026-11-16T23:51:31 [MODELO] Melate-Retro [6/76] Shrink_Frec#s0 FIN ok 0.0s delta_ll=0.0001
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: modelo Shrink_Frec#s0 listo (51.0%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [7/76] Hazard_Atraso#s0 INICIO
+2026-11-16T23:51:31 [MODELO] Melate-Retro [7/76] Hazard_Atraso#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-16T23:51:31 [ETAPA] Melate-Retro: modelo Hazard_Atraso#s0 listo (51.0%)
+2026-11-16T23:51:31 [MODELO] Melate-Retro [8/76] Analogos_kNN#s0 INICIO
+2026-11-16T23:51:32 [MODELO] Melate-Retro [8/76] Analogos_kNN#s0 FIN ok 1.2s delta_ll=-0.0046
+2026-11-16T23:51:32 [ETAPA] Melate-Retro: modelo Analogos_kNN#s0 listo (51.1%)
+2026-11-16T23:51:32 [MODELO] Melate-Retro [9/76] LogReg#s0 INICIO
+2026-11-16T23:51:36 [MODELO] Melate-Retro [9/76] LogReg#s0 FIN ok 4.0s delta_ll=-0.0476
+2026-11-16T23:51:36 [ETAPA] Melate-Retro: modelo LogReg#s0 listo (51.1%)
+2026-11-16T23:51:36 [MODELO] Melate-Retro [10/76] LogReg_L1#s0 INICIO
+2026-11-16T23:51:38 [MODELO] Melate-Retro [10/76] LogReg_L1#s0 FIN ok 2.3s delta_ll=-0.0015
+2026-11-16T23:51:38 [ETAPA] Melate-Retro: modelo LogReg_L1#s0 listo (51.2%)
+2026-11-16T23:51:38 [MODELO] Melate-Retro [11/76] Ridge#s0 INICIO
+2026-11-16T23:51:38 [MODELO] Melate-Retro [11/76] Ridge#s0 FIN ok 0.1s delta_ll=-0.0098
+2026-11-16T23:51:38 [ETAPA] Melate-Retro: modelo Ridge#s0 listo (51.2%)
+2026-11-16T23:51:38 [MODELO] Melate-Retro [12/76] Lasso#s0 INICIO
+2026-11-16T23:51:39 [MODELO] Melate-Retro [12/76] Lasso#s0 FIN ok 0.2s delta_ll=-0.0082
+2026-11-16T23:51:39 [ETAPA] Melate-Retro: modelo Lasso#s0 listo (51.3%)
+2026-11-16T23:51:39 [MODELO] Melate-Retro [13/76] Poly_Drift#s0 INICIO
+2026-11-16T23:51:39 [MODELO] Melate-Retro [13/76] Poly_Drift#s0 FIN ok 0.0s delta_ll=-0.0010
+2026-11-16T23:51:39 [ETAPA] Melate-Retro: modelo Poly_Drift#s0 listo (51.3%)
+2026-11-16T23:51:39 [MODELO] Melate-Retro [14/76] DecisionTree_Rules#s0 INICIO
+2026-11-16T23:51:39 [MODELO] Melate-Retro [14/76] DecisionTree_Rules#s0 FIN ok 0.1s delta_ll=-0.0078
+2026-11-16T23:51:39 [ETAPA] Melate-Retro: modelo DecisionTree_Rules#s0 listo (51.4%)
+2026-11-16T23:51:39 [MODELO] Melate-Retro [15/76] RandomForest_Calibrated#s0 INICIO
+2026-11-16T23:51:50 [MODELO] Melate-Retro [15/76] RandomForest_Calibrated#s0 FIN ok 10.9s delta_ll=0.0001
+2026-11-16T23:51:50 [ETAPA] Melate-Retro: modelo RandomForest_Calibrated#s0 listo (51.4%)
+2026-11-16T23:51:50 [MODELO] Melate-Retro [16/76] RandomForest_Calibrated#s1 INICIO
+2026-11-16T23:52:01 [MODELO] Melate-Retro [16/76] RandomForest_Calibrated#s1 FIN ok 10.9s delta_ll=0.0000
+2026-11-16T23:52:01 [ETAPA] Melate-Retro: modelo RandomForest_Calibrated#s1 listo (51.5%)
+2026-11-16T23:52:01 [MODELO] Melate-Retro [17/76] RandomForest_Calibrated#s2 INICIO
+2026-11-16T23:52:12 [MODELO] Melate-Retro [17/76] RandomForest_Calibrated#s2 FIN ok 10.9s delta_ll=0.0000
+2026-11-16T23:52:12 [ETAPA] Melate-Retro: modelo RandomForest_Calibrated#s2 listo (51.5%)
+2026-11-16T23:52:12 [MODELO] Melate-Retro [18/76] ExtraTrees_Calibrated#s0 INICIO
+2026-11-16T23:52:22 [MODELO] Melate-Retro [18/76] ExtraTrees_Calibrated#s0 FIN ok 10.3s delta_ll=0.0001
+2026-11-16T23:52:22 [ETAPA] Melate-Retro: modelo ExtraTrees_Calibrated#s0 listo (51.6%)
+2026-11-16T23:52:22 [MODELO] Melate-Retro [19/76] ExtraTrees_Calibrated#s1 INICIO
+2026-11-16T23:52:32 [MODELO] Melate-Retro [19/76] ExtraTrees_Calibrated#s1 FIN ok 10.3s delta_ll=0.0001
+2026-11-16T23:52:32 [ETAPA] Melate-Retro: modelo ExtraTrees_Calibrated#s1 listo (51.6%)
+2026-11-16T23:52:32 [MODELO] Melate-Retro [20/76] ExtraTrees_Calibrated#s2 INICIO
+2026-11-16T23:52:42 [MODELO] Melate-Retro [20/76] ExtraTrees_Calibrated#s2 FIN ok 10.3s delta_ll=0.0000
+2026-11-16T23:52:42 [ETAPA] Melate-Retro: modelo ExtraTrees_Calibrated#s2 listo (51.7%)
+2026-11-16T23:52:42 [MODELO] Melate-Retro [21/76] GradBoost#s0 INICIO
+2026-11-16T23:52:58 [MODELO] Melate-Retro [21/76] GradBoost#s0 FIN ok 15.2s delta_ll=-0.0018
+2026-11-16T23:52:58 [ETAPA] Melate-Retro: modelo GradBoost#s0 listo (51.7%)
+2026-11-16T23:52:58 [MODELO] Melate-Retro [22/76] GradBoost#s1 INICIO
+2026-11-16T23:53:13 [MODELO] Melate-Retro [22/76] GradBoost#s1 FIN ok 15.3s delta_ll=-0.0018
+2026-11-16T23:53:13 [ETAPA] Melate-Retro: modelo GradBoost#s1 listo (51.7%)
+2026-11-16T23:53:13 [MODELO] Melate-Retro [23/76] GradBoost#s2 INICIO
+2026-11-16T23:53:28 [MODELO] Melate-Retro [23/76] GradBoost#s2 FIN ok 15.2s delta_ll=-0.0018
+2026-11-16T23:53:28 [ETAPA] Melate-Retro: modelo GradBoost#s2 listo (51.8%)
+2026-11-16T23:53:28 [MODELO] Melate-Retro [24/76] XGBoost#s0 INICIO
+2026-11-16T23:53:39 [MODELO] Melate-Retro [24/76] XGBoost#s0 FIN ok 10.4s delta_ll=-0.0025
+2026-11-16T23:53:39 [ETAPA] Melate-Retro: modelo XGBoost#s0 listo (51.8%)
+2026-11-16T23:53:39 [MODELO] Melate-Retro [25/76] XGBoost#s1 INICIO
+2026-11-16T23:53:46 [MODELO] Melate-Retro [25/76] XGBoost#s1 FIN ok 7.9s delta_ll=-0.0026
+2026-11-16T23:53:46 [ETAPA] Melate-Retro: modelo XGBoost#s1 listo (51.9%)
+2026-11-16T23:53:46 [MODELO] Melate-Retro [26/76] XGBoost#s2 INICIO
+2026-11-16T23:53:54 [MODELO] Melate-Retro [26/76] XGBoost#s2 FIN ok 7.9s delta_ll=-0.0028
+2026-11-16T23:53:54 [ETAPA] Melate-Retro: modelo XGBoost#s2 listo (51.9%)
+2026-11-16T23:53:54 [MODELO] Melate-Retro [27/76] KMeans_regimen#s0 INICIO
+2026-11-16T23:53:54 [MODELO] Melate-Retro [27/76] KMeans_regimen#s0 FIN ok 0.1s delta_ll=-0.0006
+2026-11-16T23:53:54 [ETAPA] Melate-Retro: modelo KMeans_regimen#s0 listo (52.0%)
+2026-11-16T23:53:54 [MODELO] Melate-Retro [28/76] KMeans_regimen#s1 INICIO
+2026-11-16T23:53:55 [MODELO] Melate-Retro [28/76] KMeans_regimen#s1 FIN ok 0.1s delta_ll=-0.0009
+2026-11-16T23:53:55 [ETAPA] Melate-Retro: modelo KMeans_regimen#s1 listo (52.0%)
+2026-11-16T23:53:55 [MODELO] Melate-Retro [29/76] KMeans_regimen#s2 INICIO
+2026-11-16T23:53:55 [MODELO] Melate-Retro [29/76] KMeans_regimen#s2 FIN ok 0.1s delta_ll=-0.0011
+2026-11-16T23:53:55 [ETAPA] Melate-Retro: modelo KMeans_regimen#s2 listo (52.1%)
+2026-11-16T23:53:55 [MODELO] Melate-Retro [30/76] GMM_Regime#s0 INICIO
+2026-11-16T23:53:55 [MODELO] Melate-Retro [30/76] GMM_Regime#s0 FIN ok 0.2s delta_ll=-0.0005
+2026-11-16T23:53:55 [ETAPA] Melate-Retro: modelo GMM_Regime#s0 listo (52.1%)
+2026-11-16T23:53:55 [MODELO] Melate-Retro [31/76] GMM_Regime#s1 INICIO
+2026-11-16T23:53:55 [MODELO] Melate-Retro [31/76] GMM_Regime#s1 FIN ok 0.2s delta_ll=-0.0001
+2026-11-16T23:53:55 [ETAPA] Melate-Retro: modelo GMM_Regime#s1 listo (52.2%)
+2026-11-16T23:53:55 [MODELO] Melate-Retro [32/76] GMM_Regime#s2 INICIO
+2026-11-16T23:53:55 [MODELO] Melate-Retro [32/76] GMM_Regime#s2 FIN ok 0.2s delta_ll=-0.0003
+2026-11-16T23:53:55 [ETAPA] Melate-Retro: modelo GMM_Regime#s2 listo (52.2%)
+2026-11-16T23:53:55 [MODELO] Melate-Retro [33/76] Agglomerative_Regime#s0 INICIO
+2026-11-16T23:53:56 [MODELO] Melate-Retro [33/76] Agglomerative_Regime#s0 FIN ok 0.2s delta_ll=-0.0008
+2026-11-16T23:53:56 [ETAPA] Melate-Retro: modelo Agglomerative_Regime#s0 listo (52.3%)
+2026-11-16T23:53:56 [MODELO] Melate-Retro [34/76] Agglomerative_Regime#s1 INICIO
+2026-11-16T23:53:56 [MODELO] Melate-Retro [34/76] Agglomerative_Regime#s1 FIN ok 0.2s delta_ll=-0.0008
+2026-11-16T23:53:56 [ETAPA] Melate-Retro: modelo Agglomerative_Regime#s1 listo (52.3%)
+2026-11-16T23:53:56 [MODELO] Melate-Retro [35/76] Agglomerative_Regime#s2 INICIO
+2026-11-16T23:53:56 [MODELO] Melate-Retro [35/76] Agglomerative_Regime#s2 FIN ok 0.2s delta_ll=-0.0008
+2026-11-16T23:53:56 [ETAPA] Melate-Retro: modelo Agglomerative_Regime#s2 listo (52.4%)
+2026-11-16T23:53:56 [MODELO] Melate-Retro [36/76] AR_lags#s0 INICIO
+2026-11-16T23:53:56 [MODELO] Melate-Retro [36/76] AR_lags#s0 FIN ok 0.1s delta_ll=-0.0005
+2026-11-16T23:53:56 [ETAPA] Melate-Retro: modelo AR_lags#s0 listo (52.4%)
+2026-11-16T23:53:56 [MODELO] Melate-Retro [37/76] VAR_Chambers#s0 INICIO
+2026-11-16T23:53:56 [MODELO] Melate-Retro [37/76] VAR_Chambers#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-16T23:53:56 [ETAPA] Melate-Retro: modelo VAR_Chambers#s0 listo (52.5%)
+2026-11-16T23:53:56 [MODELO] Melate-Retro [38/76] HoltWinters_Drift#s0 INICIO
+2026-11-16T23:53:56 [MODELO] Melate-Retro [38/76] HoltWinters_Drift#s0 FIN ok 0.0s delta_ll=-0.0068
+2026-11-16T23:53:56 [ETAPA] Melate-Retro: modelo HoltWinters_Drift#s0 listo (52.5%)
+2026-11-16T23:53:56 [MODELO] Melate-Retro [39/76] SARIMAX_Session#s0 INICIO
+2026-11-16T23:53:56 [MODELO] Melate-Retro [39/76] SARIMAX_Session#s0 FIN ok 0.2s delta_ll=-0.0002
+2026-11-16T23:53:56 [ETAPA] Melate-Retro: modelo SARIMAX_Session#s0 listo (52.5%)
+2026-11-16T23:53:56 [MODELO] Melate-Retro [40/76] MLP#s0 INICIO
+2026-11-16T23:53:58 [MODELO] Melate-Retro [40/76] MLP#s0 FIN ok 1.8s delta_ll=-0.0172
+2026-11-16T23:53:58 [ETAPA] Melate-Retro: modelo MLP#s0 listo (52.6%)
+2026-11-16T23:53:58 [MODELO] Melate-Retro [41/76] MLP#s1 INICIO
+2026-11-16T23:54:00 [MODELO] Melate-Retro [41/76] MLP#s1 FIN ok 1.8s delta_ll=-0.0176
+2026-11-16T23:54:00 [ETAPA] Melate-Retro: modelo MLP#s1 listo (52.6%)
+2026-11-16T23:54:00 [MODELO] Melate-Retro [42/76] MLP#s2 INICIO
+2026-11-16T23:54:02 [MODELO] Melate-Retro [42/76] MLP#s2 FIN ok 1.8s delta_ll=-0.0143
+2026-11-16T23:54:02 [ETAPA] Melate-Retro: modelo MLP#s2 listo (52.7%)
+2026-11-16T23:54:02 [MODELO] Melate-Retro [43/76] LSTM#s0 INICIO
+2026-11-16T23:54:26 [MODELO] Melate-Retro [43/76] LSTM#s0 FIN ok 24.0s delta_ll=-0.0015
+2026-11-16T23:54:26 [ETAPA] Melate-Retro: modelo LSTM#s0 listo (52.7%)
+2026-11-16T23:54:26 [MODELO] Melate-Retro [44/76] LSTM#s1 INICIO
+2026-11-16T23:54:50 [MODELO] Melate-Retro [44/76] LSTM#s1 FIN ok 24.0s delta_ll=-0.0004
+2026-11-16T23:54:50 [ETAPA] Melate-Retro: modelo LSTM#s1 listo (52.8%)
+2026-11-16T23:54:50 [MODELO] Melate-Retro [45/76] LSTM#s2 INICIO
+2026-11-16T23:55:14 [MODELO] Melate-Retro [45/76] LSTM#s2 FIN ok 23.9s delta_ll=-0.0005
+2026-11-16T23:55:14 [ETAPA] Melate-Retro: modelo LSTM#s2 listo (52.8%)
+2026-11-16T23:55:14 [MODELO] Melate-Retro [46/76] GRU#s0 INICIO
+2026-11-16T23:55:38 [MODELO] Melate-Retro [46/76] GRU#s0 FIN ok 24.3s delta_ll=-0.0009
+2026-11-16T23:55:38 [ETAPA] Melate-Retro: modelo GRU#s0 listo (52.9%)
+2026-11-16T23:55:38 [MODELO] Melate-Retro [47/76] GRU#s1 INICIO
+2026-11-16T23:56:02 [MODELO] Melate-Retro [47/76] GRU#s1 FIN ok 24.3s delta_ll=-0.0007
+2026-11-16T23:56:02 [ETAPA] Melate-Retro: modelo GRU#s1 listo (52.9%)
+2026-11-16T23:56:02 [MODELO] Melate-Retro [48/76] GRU#s2 INICIO
+2026-11-16T23:56:27 [MODELO] Melate-Retro [48/76] GRU#s2 FIN ok 24.3s delta_ll=-0.0005
+2026-11-16T23:56:27 [ETAPA] Melate-Retro: modelo GRU#s2 listo (53.0%)
+2026-11-16T23:56:27 [MODELO] Melate-Retro [49/76] Transformer#s0 INICIO
+2026-11-16T23:56:51 [MODELO] Melate-Retro [49/76] Transformer#s0 FIN ok 24.4s delta_ll=-0.0044
+2026-11-16T23:56:51 [ETAPA] Melate-Retro: modelo Transformer#s0 listo (53.0%)
+2026-11-16T23:56:51 [MODELO] Melate-Retro [50/76] Transformer#s1 INICIO
+2026-11-16T23:57:15 [MODELO] Melate-Retro [50/76] Transformer#s1 FIN ok 24.4s delta_ll=-0.0040
+2026-11-16T23:57:15 [ETAPA] Melate-Retro: modelo Transformer#s1 listo (53.1%)
+2026-11-16T23:57:15 [MODELO] Melate-Retro [51/76] Transformer#s2 INICIO
+2026-11-16T23:57:40 [MODELO] Melate-Retro [51/76] Transformer#s2 FIN ok 24.4s delta_ll=-0.0039
+2026-11-16T23:57:40 [ETAPA] Melate-Retro: modelo Transformer#s2 listo (53.1%)
+2026-11-16T23:57:40 [MODELO] Melate-Retro [52/76] CNN1D#s0 INICIO
+2026-11-16T23:58:01 [MODELO] Melate-Retro [52/76] CNN1D#s0 FIN ok 21.6s delta_ll=-0.0013
+2026-11-16T23:58:01 [ETAPA] Melate-Retro: modelo CNN1D#s0 listo (53.2%)
+2026-11-16T23:58:01 [MODELO] Melate-Retro [53/76] CNN1D#s1 INICIO
+2026-11-16T23:58:27 [MODELO] Melate-Retro [53/76] CNN1D#s1 FIN ok 25.3s delta_ll=-0.0007
+2026-11-16T23:58:27 [ETAPA] Melate-Retro: modelo CNN1D#s1 listo (53.2%)
+2026-11-16T23:58:27 [MODELO] Melate-Retro [54/76] CNN1D#s2 INICIO
+2026-11-16T23:58:49 [MODELO] Melate-Retro [54/76] CNN1D#s2 FIN ok 22.0s delta_ll=-0.0007
+2026-11-16T23:58:49 [ETAPA] Melate-Retro: modelo CNN1D#s2 listo (53.3%)
+2026-11-16T23:58:49 [MODELO] Melate-Retro [55/76] Kalman_Drift#s0 INICIO
+2026-11-16T23:58:49 [MODELO] Melate-Retro [55/76] Kalman_Drift#s0 FIN ok 0.0s delta_ll=-0.0019
+2026-11-16T23:58:49 [ETAPA] Melate-Retro: modelo Kalman_Drift#s0 listo (53.3%)
+2026-11-16T23:58:49 [MODELO] Melate-Retro [56/76] HMM_Regime#s0 INICIO
+2026-11-16T23:58:50 [MODELO] Melate-Retro [56/76] HMM_Regime#s0 FIN ok 0.7s delta_ll=-0.0011
+2026-11-16T23:58:50 [ETAPA] Melate-Retro: modelo HMM_Regime#s0 listo (53.3%)
+2026-11-16T23:58:50 [MODELO] Melate-Retro [57/76] HMM_Regime#s1 INICIO
+2026-11-16T23:58:50 [MODELO] Melate-Retro [57/76] HMM_Regime#s1 FIN ok 0.7s delta_ll=-0.0027
+2026-11-16T23:58:50 [ETAPA] Melate-Retro: modelo HMM_Regime#s1 listo (53.4%)
+2026-11-16T23:58:50 [MODELO] Melate-Retro [58/76] HMM_Regime#s2 INICIO
+2026-11-16T23:58:51 [MODELO] Melate-Retro [58/76] HMM_Regime#s2 FIN ok 0.7s delta_ll=-0.0018
+2026-11-16T23:58:51 [ETAPA] Melate-Retro: modelo HMM_Regime#s2 listo (53.4%)
+2026-11-16T23:58:51 [MODELO] Melate-Retro [59/76] Hawkes_Point#s0 INICIO
+2026-11-16T23:58:51 [MODELO] Melate-Retro [59/76] Hawkes_Point#s0 FIN ok 0.1s delta_ll=-0.0001
+2026-11-16T23:58:51 [ETAPA] Melate-Retro: modelo Hawkes_Point#s0 listo (53.5%)
+2026-11-16T23:58:51 [MODELO] Melate-Retro [60/76] HierBayes_Session#s0 INICIO
+2026-11-16T23:58:51 [MODELO] Melate-Retro [60/76] HierBayes_Session#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-16T23:58:51 [ETAPA] Melate-Retro: modelo HierBayes_Session#s0 listo (53.5%)
+2026-11-16T23:58:51 [MODELO] Melate-Retro [61/76] Tensor_CP#s0 INICIO
+2026-11-16T23:58:51 [MODELO] Melate-Retro [61/76] Tensor_CP#s0 FIN ok 0.0s delta_ll=-0.0022
+2026-11-16T23:58:51 [ETAPA] Melate-Retro: modelo Tensor_CP#s0 listo (53.6%)
+2026-11-16T23:58:51 [MODELO] Melate-Retro [62/76] Tensor_CP#s1 INICIO
+2026-11-16T23:58:51 [MODELO] Melate-Retro [62/76] Tensor_CP#s1 FIN ok 0.0s delta_ll=-0.0025
+2026-11-16T23:58:51 [ETAPA] Melate-Retro: modelo Tensor_CP#s1 listo (53.6%)
+2026-11-16T23:58:51 [MODELO] Melate-Retro [63/76] Tensor_CP#s2 INICIO
+2026-11-16T23:58:51 [MODELO] Melate-Retro [63/76] Tensor_CP#s2 FIN ok 0.0s delta_ll=-0.0013
+2026-11-16T23:58:51 [ETAPA] Melate-Retro: modelo Tensor_CP#s2 listo (53.7%)
+2026-11-16T23:58:51 [MODELO] Melate-Retro [64/76] Torch_MLP#s0 INICIO
+2026-11-16T23:58:52 [MODELO] Melate-Retro [64/76] Torch_MLP#s0 FIN ok 0.6s delta_ll=-0.0004
+2026-11-16T23:58:52 [ETAPA] Melate-Retro: modelo Torch_MLP#s0 listo (53.7%)
+2026-11-16T23:58:52 [MODELO] Melate-Retro [65/76] Torch_MLP#s1 INICIO
+2026-11-16T23:58:52 [MODELO] Melate-Retro [65/76] Torch_MLP#s1 FIN ok 0.5s delta_ll=-0.0001
+2026-11-16T23:58:52 [ETAPA] Melate-Retro: modelo Torch_MLP#s1 listo (53.8%)
+2026-11-16T23:58:52 [MODELO] Melate-Retro [66/76] Torch_MLP#s2 INICIO
+2026-11-16T23:58:53 [MODELO] Melate-Retro [66/76] Torch_MLP#s2 FIN ok 0.5s delta_ll=-0.0003
+2026-11-16T23:58:53 [ETAPA] Melate-Retro: modelo Torch_MLP#s2 listo (53.8%)
+2026-11-16T23:58:53 [MODELO] Melate-Retro [67/76] Torch_GRU#s0 INICIO
+2026-11-16T23:58:53 [MODELO] Melate-Retro [67/76] Torch_GRU#s0 FIN ok 0.7s delta_ll=-0.0011
+2026-11-16T23:58:53 [ETAPA] Melate-Retro: modelo Torch_GRU#s0 listo (53.9%)
+2026-11-16T23:58:53 [MODELO] Melate-Retro [68/76] Torch_GRU#s1 INICIO
+2026-11-16T23:58:54 [MODELO] Melate-Retro [68/76] Torch_GRU#s1 FIN ok 0.8s delta_ll=-0.0020
+2026-11-16T23:58:54 [ETAPA] Melate-Retro: modelo Torch_GRU#s1 listo (53.9%)
+2026-11-16T23:58:54 [MODELO] Melate-Retro [69/76] Torch_GRU#s2 INICIO
+2026-11-16T23:58:55 [MODELO] Melate-Retro [69/76] Torch_GRU#s2 FIN ok 0.7s delta_ll=-0.0020
+2026-11-16T23:58:55 [ETAPA] Melate-Retro: modelo Torch_GRU#s2 listo (54.0%)
+2026-11-16T23:58:55 [MODELO] Melate-Retro [70/76] Torch_LSTM#s0 INICIO
+2026-11-16T23:58:55 [MODELO] Melate-Retro [70/76] Torch_LSTM#s0 FIN ok 0.6s delta_ll=-0.0002
+2026-11-16T23:58:55 [ETAPA] Melate-Retro: modelo Torch_LSTM#s0 listo (54.0%)
+2026-11-16T23:58:55 [MODELO] Melate-Retro [71/76] Torch_LSTM#s1 INICIO
+2026-11-16T23:58:56 [MODELO] Melate-Retro [71/76] Torch_LSTM#s1 FIN ok 0.7s delta_ll=-0.0003
+2026-11-16T23:58:56 [ETAPA] Melate-Retro: modelo Torch_LSTM#s1 listo (54.1%)
+2026-11-16T23:58:56 [MODELO] Melate-Retro [72/76] Torch_LSTM#s2 INICIO
+2026-11-16T23:58:57 [MODELO] Melate-Retro [72/76] Torch_LSTM#s2 FIN ok 0.6s delta_ll=-0.0004
+2026-11-16T23:58:57 [ETAPA] Melate-Retro: modelo Torch_LSTM#s2 listo (54.1%)
+2026-11-16T23:58:57 [MODELO] Melate-Retro [73/76] Torch_LSTMCRF#s0 INICIO
+2026-11-16T23:59:14 [MODELO] Melate-Retro [73/76] Torch_LSTMCRF#s0 FIN ok 17.4s delta_ll=-0.0003
+2026-11-16T23:59:14 [ETAPA] Melate-Retro: modelo Torch_LSTMCRF#s0 listo (54.1%)
+2026-11-16T23:59:14 [MODELO] Melate-Retro [74/76] Torch_LSTMCRF#s1 INICIO
+2026-11-16T23:59:33 [MODELO] Melate-Retro [74/76] Torch_LSTMCRF#s1 FIN ok 18.6s delta_ll=-0.0004
+2026-11-16T23:59:33 [ETAPA] Melate-Retro: modelo Torch_LSTMCRF#s1 listo (54.2%)
+2026-11-16T23:59:33 [MODELO] Melate-Retro [75/76] Torch_LSTMCRF#s2 INICIO
+2026-11-16T23:59:49 [MODELO] Melate-Retro [75/76] Torch_LSTMCRF#s2 FIN ok 16.2s delta_ll=-0.0005
+2026-11-16T23:59:49 [ETAPA] Melate-Retro: modelo Torch_LSTMCRF#s2 listo (54.2%)
+2026-11-16T23:59:49 [MODELO] Melate-Retro [76/76] ElasticNet#s0 INICIO
+2026-11-16T23:59:49 [MODELO] Melate-Retro [76/76] ElasticNet#s0 FIN ok 0.2s delta_ll=-0.0268
+2026-11-16T23:59:49 [ETAPA] Melate-Retro: modelo ElasticNet#s0 listo (54.3%)
+2026-11-16T23:59:50 [ETAPA] Melate-Retro: backtest (54.3%)
+2026-11-16T23:59:50 [ETAPA] Melate-Retro: registro_N+1 (55.0%)
+2026-11-17T00:00:23 [ETAPA] Melate-Retro: guardar_modelos (55.4%)
+2026-11-17T00:00:23 [ETAPA] Melate-Retro: meta_reporte (55.7%)
+2026-11-17T00:00:26 [ETAPA] Melate-Retro: auditoria_profunda (56.1%)
+2026-11-17T00:00:27 [ETAPA] Melate-Retro: pruebas_extra (56.0%)
+2026-11-17T00:00:27 [ETAPA] Melate-Retro: graficas (56.4%)
+2026-11-17T00:00:28 [ETAPA] Melate-Retro: listo (57.1%)
+2026-11-17T00:00:28 [ETAPA] Chispazo: carga (57.4%)
+2026-11-17T00:00:28 [ETAPA] Chispazo: evaluar_pendientes (57.9%)
+2026-11-17T00:01:13 [ETAPA] Chispazo: forense (60.7%)
+2026-11-17T00:01:17 [ETAPA] Chispazo: outliers (63.6%)
+2026-11-17T00:01:22 [ETAPA] Chispazo: econometria (65.0%)
+2026-11-17T00:01:22 [MODELO] Chispazo [1/76] Uniforme#s0 INICIO
+2026-11-17T00:01:22 [MODELO] Chispazo [1/76] Uniforme#s0 FIN ok 0.0s delta_ll=0.0000
+2026-11-17T00:01:22 [ETAPA] Chispazo: modelo Uniforme#s0 listo (65.0%)
+2026-11-17T00:01:22 [MODELO] Chispazo [2/76] Frecuencia#s0 INICIO
+2026-11-17T00:01:22 [MODELO] Chispazo [2/76] Frecuencia#s0 FIN ok 0.0s delta_ll=-0.0003
+2026-11-17T00:01:22 [ETAPA] Chispazo: modelo Frecuencia#s0 listo (65.1%)
+2026-11-17T00:01:22 [MODELO] Chispazo [3/76] Frec_EWM#s0 INICIO
+2026-11-17T00:01:22 [MODELO] Chispazo [3/76] Frec_EWM#s0 FIN ok 0.0s delta_ll=-0.0017
+2026-11-17T00:01:22 [ETAPA] Chispazo: modelo Frec_EWM#s0 listo (65.1%)
+2026-11-17T00:01:22 [MODELO] Chispazo [4/76] Markov#s0 INICIO
+2026-11-17T00:01:22 [MODELO] Chispazo [4/76] Markov#s0 FIN ok 0.0s delta_ll=-0.0004
+2026-11-17T00:01:22 [ETAPA] Chispazo: modelo Markov#s0 listo (65.2%)
+2026-11-17T00:01:22 [MODELO] Chispazo [5/76] NaiveBayes_Forensic#s0 INICIO
+2026-11-17T00:01:22 [MODELO] Chispazo [5/76] NaiveBayes_Forensic#s0 FIN ok 0.0s delta_ll=-0.0097
+2026-11-17T00:01:22 [ETAPA] Chispazo: modelo NaiveBayes_Forensic#s0 listo (65.2%)
+2026-11-17T00:01:22 [MODELO] Chispazo [6/76] Shrink_Frec#s0 INICIO
+2026-11-17T00:01:22 [MODELO] Chispazo [6/76] Shrink_Frec#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-17T00:01:22 [ETAPA] Chispazo: modelo Shrink_Frec#s0 listo (65.3%)
+2026-11-17T00:01:22 [MODELO] Chispazo [7/76] Hazard_Atraso#s0 INICIO
+2026-11-17T00:01:22 [MODELO] Chispazo [7/76] Hazard_Atraso#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-17T00:01:22 [ETAPA] Chispazo: modelo Hazard_Atraso#s0 listo (65.3%)
+2026-11-17T00:01:22 [MODELO] Chispazo [8/76] Analogos_kNN#s0 INICIO
+2026-11-17T00:01:23 [MODELO] Chispazo [8/76] Analogos_kNN#s0 FIN ok 0.2s delta_ll=-0.0048
+2026-11-17T00:01:23 [ETAPA] Chispazo: modelo Analogos_kNN#s0 listo (65.4%)
+2026-11-17T00:01:23 [MODELO] Chispazo [9/76] LogReg#s0 INICIO
+2026-11-17T00:01:27 [MODELO] Chispazo [9/76] LogReg#s0 FIN ok 4.1s delta_ll=-0.0376
+2026-11-17T00:01:27 [ETAPA] Chispazo: modelo LogReg#s0 listo (65.4%)
+2026-11-17T00:01:27 [MODELO] Chispazo [10/76] LogReg_L1#s0 INICIO
+2026-11-17T00:01:30 [MODELO] Chispazo [10/76] LogReg_L1#s0 FIN ok 2.9s delta_ll=-0.0022
+2026-11-17T00:01:30 [ETAPA] Chispazo: modelo LogReg_L1#s0 listo (65.5%)
+2026-11-17T00:01:30 [MODELO] Chispazo [11/76] Ridge#s0 INICIO
+2026-11-17T00:01:30 [MODELO] Chispazo [11/76] Ridge#s0 FIN ok 0.1s delta_ll=-0.0077
+2026-11-17T00:01:30 [ETAPA] Chispazo: modelo Ridge#s0 listo (65.5%)
+2026-11-17T00:01:30 [MODELO] Chispazo [12/76] Lasso#s0 INICIO
+2026-11-17T00:01:30 [MODELO] Chispazo [12/76] Lasso#s0 FIN ok 0.2s delta_ll=-0.0054
+2026-11-17T00:01:30 [ETAPA] Chispazo: modelo Lasso#s0 listo (65.6%)
+2026-11-17T00:01:30 [MODELO] Chispazo [13/76] Poly_Drift#s0 INICIO
+2026-11-17T00:01:30 [MODELO] Chispazo [13/76] Poly_Drift#s0 FIN ok 0.0s delta_ll=-0.0010
+2026-11-17T00:01:30 [ETAPA] Chispazo: modelo Poly_Drift#s0 listo (65.6%)
+2026-11-17T00:01:30 [MODELO] Chispazo [14/76] DecisionTree_Rules#s0 INICIO
+2026-11-17T00:01:30 [MODELO] Chispazo [14/76] DecisionTree_Rules#s0 FIN ok 0.2s delta_ll=-0.0056
+2026-11-17T00:01:30 [ETAPA] Chispazo: modelo DecisionTree_Rules#s0 listo (65.7%)
+2026-11-17T00:01:30 [MODELO] Chispazo [15/76] RandomForest_Calibrated#s0 INICIO
+2026-11-17T00:01:49 [MODELO] Chispazo [15/76] RandomForest_Calibrated#s0 FIN ok 18.9s delta_ll=0.0000
+2026-11-17T00:01:49 [ETAPA] Chispazo: modelo RandomForest_Calibrated#s0 listo (65.7%)
+2026-11-17T00:01:49 [MODELO] Chispazo [16/76] RandomForest_Calibrated#s1 INICIO
+2026-11-17T00:02:08 [MODELO] Chispazo [16/76] RandomForest_Calibrated#s1 FIN ok 19.0s delta_ll=-0.0000
+2026-11-17T00:02:08 [ETAPA] Chispazo: modelo RandomForest_Calibrated#s1 listo (65.8%)
+2026-11-17T00:02:08 [MODELO] Chispazo [17/76] RandomForest_Calibrated#s2 INICIO
+2026-11-17T00:02:27 [MODELO] Chispazo [17/76] RandomForest_Calibrated#s2 FIN ok 19.0s delta_ll=-0.0000
+2026-11-17T00:02:27 [ETAPA] Chispazo: modelo RandomForest_Calibrated#s2 listo (65.8%)
+2026-11-17T00:02:27 [MODELO] Chispazo [18/76] ExtraTrees_Calibrated#s0 INICIO
+2026-11-17T00:02:45 [MODELO] Chispazo [18/76] ExtraTrees_Calibrated#s0 FIN ok 18.2s delta_ll=0.0000
+2026-11-17T00:02:45 [ETAPA] Chispazo: modelo ExtraTrees_Calibrated#s0 listo (65.8%)
+2026-11-17T00:02:45 [MODELO] Chispazo [19/76] ExtraTrees_Calibrated#s1 INICIO
+2026-11-17T00:03:04 [MODELO] Chispazo [19/76] ExtraTrees_Calibrated#s1 FIN ok 18.2s delta_ll=-0.0000
+2026-11-17T00:03:04 [ETAPA] Chispazo: modelo ExtraTrees_Calibrated#s1 listo (65.9%)
+2026-11-17T00:03:04 [MODELO] Chispazo [20/76] ExtraTrees_Calibrated#s2 INICIO
+2026-11-17T00:03:22 [MODELO] Chispazo [20/76] ExtraTrees_Calibrated#s2 FIN ok 18.2s delta_ll=-0.0000
+2026-11-17T00:03:22 [ETAPA] Chispazo: modelo ExtraTrees_Calibrated#s2 listo (65.9%)
+2026-11-17T00:03:22 [MODELO] Chispazo [21/76] GradBoost#s0 INICIO
+2026-11-17T00:03:40 [MODELO] Chispazo [21/76] GradBoost#s0 FIN ok 17.9s delta_ll=-0.0022
+2026-11-17T00:03:40 [ETAPA] Chispazo: modelo GradBoost#s0 listo (66.0%)
+2026-11-17T00:03:40 [MODELO] Chispazo [22/76] GradBoost#s1 INICIO
+2026-11-17T00:03:58 [MODELO] Chispazo [22/76] GradBoost#s1 FIN ok 17.9s delta_ll=-0.0022
+2026-11-17T00:03:58 [ETAPA] Chispazo: modelo GradBoost#s1 listo (66.0%)
+2026-11-17T00:03:58 [MODELO] Chispazo [23/76] GradBoost#s2 INICIO
+2026-11-17T00:04:16 [MODELO] Chispazo [23/76] GradBoost#s2 FIN ok 18.2s delta_ll=-0.0022
+2026-11-17T00:04:16 [ETAPA] Chispazo: modelo GradBoost#s2 listo (66.1%)
+2026-11-17T00:04:16 [MODELO] Chispazo [24/76] XGBoost#s0 INICIO
+2026-11-17T00:04:25 [MODELO] Chispazo [24/76] XGBoost#s0 FIN ok 9.5s delta_ll=-0.0036
+2026-11-17T00:04:25 [ETAPA] Chispazo: modelo XGBoost#s0 listo (66.1%)
+2026-11-17T00:04:25 [MODELO] Chispazo [25/76] XGBoost#s1 INICIO
+2026-11-17T00:04:35 [MODELO] Chispazo [25/76] XGBoost#s1 FIN ok 9.6s delta_ll=-0.0028
+2026-11-17T00:04:35 [ETAPA] Chispazo: modelo XGBoost#s1 listo (66.2%)
+2026-11-17T00:04:35 [MODELO] Chispazo [26/76] XGBoost#s2 INICIO
+2026-11-17T00:04:44 [MODELO] Chispazo [26/76] XGBoost#s2 FIN ok 9.5s delta_ll=-0.0034
+2026-11-17T00:04:44 [ETAPA] Chispazo: modelo XGBoost#s2 listo (66.2%)
+2026-11-17T00:04:44 [MODELO] Chispazo [27/76] KMeans_regimen#s0 INICIO
+2026-11-17T00:04:45 [MODELO] Chispazo [27/76] KMeans_regimen#s0 FIN ok 0.2s delta_ll=-0.0016
+2026-11-17T00:04:45 [ETAPA] Chispazo: modelo KMeans_regimen#s0 listo (66.3%)
+2026-11-17T00:04:45 [MODELO] Chispazo [28/76] KMeans_regimen#s1 INICIO
+2026-11-17T00:04:45 [MODELO] Chispazo [28/76] KMeans_regimen#s1 FIN ok 0.2s delta_ll=-0.0011
+2026-11-17T00:04:45 [ETAPA] Chispazo: modelo KMeans_regimen#s1 listo (66.3%)
+2026-11-17T00:04:45 [MODELO] Chispazo [29/76] KMeans_regimen#s2 INICIO
+2026-11-17T00:04:45 [MODELO] Chispazo [29/76] KMeans_regimen#s2 FIN ok 0.2s delta_ll=-0.0012
+2026-11-17T00:04:45 [ETAPA] Chispazo: modelo KMeans_regimen#s2 listo (66.4%)
+2026-11-17T00:04:45 [MODELO] Chispazo [30/76] GMM_Regime#s0 INICIO
+2026-11-17T00:04:45 [MODELO] Chispazo [30/76] GMM_Regime#s0 FIN ok 0.4s delta_ll=-0.0006
+2026-11-17T00:04:45 [ETAPA] Chispazo: modelo GMM_Regime#s0 listo (66.4%)
+2026-11-17T00:04:45 [MODELO] Chispazo [31/76] GMM_Regime#s1 INICIO
+2026-11-17T00:04:46 [MODELO] Chispazo [31/76] GMM_Regime#s1 FIN ok 0.4s delta_ll=-0.0007
+2026-11-17T00:04:46 [ETAPA] Chispazo: modelo GMM_Regime#s1 listo (66.5%)
+2026-11-17T00:04:46 [MODELO] Chispazo [32/76] GMM_Regime#s2 INICIO
+2026-11-17T00:04:46 [MODELO] Chispazo [32/76] GMM_Regime#s2 FIN ok 0.4s delta_ll=-0.0008
+2026-11-17T00:04:46 [ETAPA] Chispazo: modelo GMM_Regime#s2 listo (66.5%)
+2026-11-17T00:04:46 [MODELO] Chispazo [33/76] Agglomerative_Regime#s0 INICIO
+2026-11-17T00:04:47 [MODELO] Chispazo [33/76] Agglomerative_Regime#s0 FIN ok 0.3s delta_ll=-0.0014
+2026-11-17T00:04:47 [ETAPA] Chispazo: modelo Agglomerative_Regime#s0 listo (66.6%)
+2026-11-17T00:04:47 [MODELO] Chispazo [34/76] Agglomerative_Regime#s1 INICIO
+2026-11-17T00:04:47 [MODELO] Chispazo [34/76] Agglomerative_Regime#s1 FIN ok 0.3s delta_ll=-0.0014
+2026-11-17T00:04:47 [ETAPA] Chispazo: modelo Agglomerative_Regime#s1 listo (66.6%)
+2026-11-17T00:04:47 [MODELO] Chispazo [35/76] Agglomerative_Regime#s2 INICIO
+2026-11-17T00:04:47 [MODELO] Chispazo [35/76] Agglomerative_Regime#s2 FIN ok 0.3s delta_ll=-0.0014
+2026-11-17T00:04:47 [ETAPA] Chispazo: modelo Agglomerative_Regime#s2 listo (66.6%)
+2026-11-17T00:04:47 [MODELO] Chispazo [36/76] AR_lags#s0 INICIO
+2026-11-17T00:04:47 [MODELO] Chispazo [36/76] AR_lags#s0 FIN ok 0.1s delta_ll=-0.0003
+2026-11-17T00:04:47 [ETAPA] Chispazo: modelo AR_lags#s0 listo (66.7%)
+2026-11-17T00:04:47 [MODELO] Chispazo [37/76] VAR_Chambers#s0 INICIO
+2026-11-17T00:04:47 [MODELO] Chispazo [37/76] VAR_Chambers#s0 FIN ok 0.0s delta_ll=-0.0005
+2026-11-17T00:04:47 [ETAPA] Chispazo: modelo VAR_Chambers#s0 listo (66.7%)
+2026-11-17T00:04:47 [MODELO] Chispazo [38/76] HoltWinters_Drift#s0 INICIO
+2026-11-17T00:04:47 [MODELO] Chispazo [38/76] HoltWinters_Drift#s0 FIN ok 0.1s delta_ll=-0.0062
+2026-11-17T00:04:47 [ETAPA] Chispazo: modelo HoltWinters_Drift#s0 listo (66.8%)
+2026-11-17T00:04:47 [MODELO] Chispazo [39/76] SARIMAX_Session#s0 INICIO
+2026-11-17T00:04:48 [MODELO] Chispazo [39/76] SARIMAX_Session#s0 FIN ok 0.4s delta_ll=-0.0003
+2026-11-17T00:04:48 [ETAPA] Chispazo: modelo SARIMAX_Session#s0 listo (66.8%)
+2026-11-17T00:04:48 [MODELO] Chispazo [40/76] MLP#s0 INICIO
+2026-11-17T00:04:50 [MODELO] Chispazo [40/76] MLP#s0 FIN ok 2.4s delta_ll=-0.0174
+2026-11-17T00:04:50 [ETAPA] Chispazo: modelo MLP#s0 listo (66.9%)
+2026-11-17T00:04:50 [MODELO] Chispazo [41/76] MLP#s1 INICIO
+2026-11-17T00:04:53 [MODELO] Chispazo [41/76] MLP#s1 FIN ok 2.4s delta_ll=-0.0172
+2026-11-17T00:04:53 [ETAPA] Chispazo: modelo MLP#s1 listo (66.9%)
+2026-11-17T00:04:53 [MODELO] Chispazo [42/76] MLP#s2 INICIO
+2026-11-17T00:04:55 [MODELO] Chispazo [42/76] MLP#s2 FIN ok 2.4s delta_ll=-0.0200
+2026-11-17T00:04:55 [ETAPA] Chispazo: modelo MLP#s2 listo (67.0%)
+2026-11-17T00:04:55 [MODELO] Chispazo [43/76] LSTM#s0 INICIO
+2026-11-17T00:05:39 [MODELO] Chispazo [43/76] LSTM#s0 FIN ok 43.5s delta_ll=-0.0007
+2026-11-17T00:05:39 [ETAPA] Chispazo: modelo LSTM#s0 listo (67.0%)
+2026-11-17T00:05:39 [MODELO] Chispazo [44/76] LSTM#s1 INICIO
+2026-11-17T00:06:22 [MODELO] Chispazo [44/76] LSTM#s1 FIN ok 43.4s delta_ll=-0.0005
+2026-11-17T00:06:22 [ETAPA] Chispazo: modelo LSTM#s1 listo (67.1%)
+2026-11-17T00:06:22 [MODELO] Chispazo [45/76] LSTM#s2 INICIO
+2026-11-17T00:07:05 [MODELO] Chispazo [45/76] LSTM#s2 FIN ok 43.4s delta_ll=-0.0005
+2026-11-17T00:07:05 [ETAPA] Chispazo: modelo LSTM#s2 listo (67.1%)
+2026-11-17T00:07:05 [MODELO] Chispazo [46/76] GRU#s0 INICIO
+2026-11-17T00:07:50 [MODELO] Chispazo [46/76] GRU#s0 FIN ok 44.3s delta_ll=-0.0008
+2026-11-17T00:07:50 [ETAPA] Chispazo: modelo GRU#s0 listo (67.2%)
+2026-11-17T00:07:50 [MODELO] Chispazo [47/76] GRU#s1 INICIO
+2026-11-17T00:08:38 [MODELO] Chispazo [47/76] GRU#s1 FIN ok 48.5s delta_ll=-0.0008
+2026-11-17T00:08:38 [ETAPA] Chispazo: modelo GRU#s1 listo (67.2%)
+2026-11-17T00:08:38 [MODELO] Chispazo [48/76] GRU#s2 INICIO
+2026-11-17T00:09:22 [MODELO] Chispazo [48/76] GRU#s2 FIN ok 44.3s delta_ll=-0.0008
+2026-11-17T00:09:22 [ETAPA] Chispazo: modelo GRU#s2 listo (67.3%)
+2026-11-17T00:09:22 [MODELO] Chispazo [49/76] Transformer#s0 INICIO
+2026-11-17T00:10:07 [MODELO] Chispazo [49/76] Transformer#s0 FIN ok 44.8s delta_ll=-0.0039
+2026-11-17T00:10:07 [ETAPA] Chispazo: modelo Transformer#s0 listo (67.3%)
+2026-11-17T00:10:07 [MODELO] Chispazo [50/76] Transformer#s1 INICIO
+2026-11-17T00:10:51 [MODELO] Chispazo [50/76] Transformer#s1 FIN ok 44.2s delta_ll=-0.0039
+2026-11-17T00:10:51 [ETAPA] Chispazo: modelo Transformer#s1 listo (67.3%)
+2026-11-17T00:10:51 [MODELO] Chispazo [51/76] Transformer#s2 INICIO
+2026-11-17T00:11:36 [MODELO] Chispazo [51/76] Transformer#s2 FIN ok 44.1s delta_ll=-0.0036
+2026-11-17T00:11:36 [ETAPA] Chispazo: modelo Transformer#s2 listo (67.4%)
+2026-11-17T00:11:36 [MODELO] Chispazo [52/76] CNN1D#s0 INICIO
+2026-11-17T00:12:15 [MODELO] Chispazo [52/76] CNN1D#s0 FIN ok 39.1s delta_ll=-0.0016
+2026-11-17T00:12:15 [ETAPA] Chispazo: modelo CNN1D#s0 listo (67.4%)
+2026-11-17T00:12:15 [MODELO] Chispazo [53/76] CNN1D#s1 INICIO
+2026-11-17T00:12:54 [MODELO] Chispazo [53/76] CNN1D#s1 FIN ok 39.2s delta_ll=-0.0018
+2026-11-17T00:12:54 [ETAPA] Chispazo: modelo CNN1D#s1 listo (67.5%)
+2026-11-17T00:12:54 [MODELO] Chispazo [54/76] CNN1D#s2 INICIO
+2026-11-17T00:13:33 [MODELO] Chispazo [54/76] CNN1D#s2 FIN ok 39.3s delta_ll=-0.0015
+2026-11-17T00:13:33 [ETAPA] Chispazo: modelo CNN1D#s2 listo (67.5%)
+2026-11-17T00:13:33 [MODELO] Chispazo [55/76] Kalman_Drift#s0 INICIO
+2026-11-17T00:13:33 [MODELO] Chispazo [55/76] Kalman_Drift#s0 FIN ok 0.1s delta_ll=-0.0021
+2026-11-17T00:13:33 [ETAPA] Chispazo: modelo Kalman_Drift#s0 listo (67.6%)
+2026-11-17T00:13:33 [MODELO] Chispazo [56/76] HMM_Regime#s0 INICIO
+2026-11-17T00:13:35 [MODELO] Chispazo [56/76] HMM_Regime#s0 FIN ok 1.2s delta_ll=-0.0024
+2026-11-17T00:13:35 [ETAPA] Chispazo: modelo HMM_Regime#s0 listo (67.6%)
+2026-11-17T00:13:35 [MODELO] Chispazo [57/76] HMM_Regime#s1 INICIO
+2026-11-17T00:13:36 [MODELO] Chispazo [57/76] HMM_Regime#s1 FIN ok 1.2s delta_ll=-0.0016
+2026-11-17T00:13:36 [ETAPA] Chispazo: modelo HMM_Regime#s1 listo (67.7%)
+2026-11-17T00:13:36 [MODELO] Chispazo [58/76] HMM_Regime#s2 INICIO
+2026-11-17T00:13:37 [MODELO] Chispazo [58/76] HMM_Regime#s2 FIN ok 1.2s delta_ll=-0.0015
+2026-11-17T00:13:37 [ETAPA] Chispazo: modelo HMM_Regime#s2 listo (67.7%)
+2026-11-17T00:13:37 [MODELO] Chispazo [59/76] Hawkes_Point#s0 INICIO
+2026-11-17T00:13:37 [MODELO] Chispazo [59/76] Hawkes_Point#s0 FIN ok 0.2s delta_ll=-0.0003
+2026-11-17T00:13:37 [ETAPA] Chispazo: modelo Hawkes_Point#s0 listo (67.8%)
+2026-11-17T00:13:37 [MODELO] Chispazo [60/76] HierBayes_Session#s0 INICIO
+2026-11-17T00:13:37 [MODELO] Chispazo [60/76] HierBayes_Session#s0 FIN ok 0.0s delta_ll=-0.0004
+2026-11-17T00:13:37 [ETAPA] Chispazo: modelo HierBayes_Session#s0 listo (67.8%)
+2026-11-17T00:13:37 [MODELO] Chispazo [61/76] Tensor_CP#s0 INICIO
+2026-11-17T00:13:37 [MODELO] Chispazo [61/76] Tensor_CP#s0 FIN ok 0.0s delta_ll=-0.0018
+2026-11-17T00:13:37 [ETAPA] Chispazo: modelo Tensor_CP#s0 listo (67.9%)
+2026-11-17T00:13:37 [MODELO] Chispazo [62/76] Tensor_CP#s1 INICIO
+2026-11-17T00:13:37 [MODELO] Chispazo [62/76] Tensor_CP#s1 FIN ok 0.0s delta_ll=-0.0026
+2026-11-17T00:13:37 [ETAPA] Chispazo: modelo Tensor_CP#s1 listo (67.9%)
+2026-11-17T00:13:37 [MODELO] Chispazo [63/76] Tensor_CP#s2 INICIO
+2026-11-17T00:13:37 [MODELO] Chispazo [63/76] Tensor_CP#s2 FIN ok 0.0s delta_ll=-0.0022
+2026-11-17T00:13:37 [ETAPA] Chispazo: modelo Tensor_CP#s2 listo (68.0%)
+2026-11-17T00:13:37 [MODELO] Chispazo [64/76] Torch_MLP#s0 INICIO
+2026-11-17T00:13:38 [MODELO] Chispazo [64/76] Torch_MLP#s0 FIN ok 0.8s delta_ll=-0.0003
+2026-11-17T00:13:38 [ETAPA] Chispazo: modelo Torch_MLP#s0 listo (68.0%)
+2026-11-17T00:13:38 [MODELO] Chispazo [65/76] Torch_MLP#s1 INICIO
+2026-11-17T00:13:39 [MODELO] Chispazo [65/76] Torch_MLP#s1 FIN ok 0.7s delta_ll=-0.0002
+2026-11-17T00:13:39 [ETAPA] Chispazo: modelo Torch_MLP#s1 listo (68.1%)
+2026-11-17T00:13:39 [MODELO] Chispazo [66/76] Torch_MLP#s2 INICIO
+2026-11-17T00:13:40 [MODELO] Chispazo [66/76] Torch_MLP#s2 FIN ok 0.7s delta_ll=-0.0004
+2026-11-17T00:13:40 [ETAPA] Chispazo: modelo Torch_MLP#s2 listo (68.1%)
+2026-11-17T00:13:40 [MODELO] Chispazo [67/76] Torch_GRU#s0 INICIO
+2026-11-17T00:13:41 [MODELO] Chispazo [67/76] Torch_GRU#s0 FIN ok 1.1s delta_ll=-0.0016
+2026-11-17T00:13:41 [ETAPA] Chispazo: modelo Torch_GRU#s0 listo (68.1%)
+2026-11-17T00:13:41 [MODELO] Chispazo [68/76] Torch_GRU#s1 INICIO
+2026-11-17T00:13:42 [MODELO] Chispazo [68/76] Torch_GRU#s1 FIN ok 1.0s delta_ll=-0.0015
+2026-11-17T00:13:42 [ETAPA] Chispazo: modelo Torch_GRU#s1 listo (68.2%)
+2026-11-17T00:13:42 [MODELO] Chispazo [69/76] Torch_GRU#s2 INICIO
+2026-11-17T00:13:43 [MODELO] Chispazo [69/76] Torch_GRU#s2 FIN ok 1.0s delta_ll=-0.0010
+2026-11-17T00:13:43 [ETAPA] Chispazo: modelo Torch_GRU#s2 listo (68.2%)
+2026-11-17T00:13:43 [MODELO] Chispazo [70/76] Torch_LSTM#s0 INICIO
+2026-11-17T00:13:44 [MODELO] Chispazo [70/76] Torch_LSTM#s0 FIN ok 1.0s delta_ll=-0.0002
+2026-11-17T00:13:44 [ETAPA] Chispazo: modelo Torch_LSTM#s0 listo (68.3%)
+2026-11-17T00:13:44 [MODELO] Chispazo [71/76] Torch_LSTM#s1 INICIO
+2026-11-17T00:13:45 [MODELO] Chispazo [71/76] Torch_LSTM#s1 FIN ok 1.0s delta_ll=0.0000
+2026-11-17T00:13:45 [ETAPA] Chispazo: modelo Torch_LSTM#s1 listo (68.3%)
+2026-11-17T00:13:45 [MODELO] Chispazo [72/76] Torch_LSTM#s2 INICIO
+2026-11-17T00:13:46 [MODELO] Chispazo [72/76] Torch_LSTM#s2 FIN ok 1.1s delta_ll=-0.0003
+2026-11-17T00:13:46 [ETAPA] Chispazo: modelo Torch_LSTM#s2 listo (68.4%)
+2026-11-17T00:13:46 [MODELO] Chispazo [73/76] Torch_LSTMCRF#s0 INICIO
+2026-11-17T00:14:08 [MODELO] Chispazo [73/76] Torch_LSTMCRF#s0 FIN ok 22.0s delta_ll=-0.0003
+2026-11-17T00:14:08 [ETAPA] Chispazo: modelo Torch_LSTMCRF#s0 listo (68.4%)
+2026-11-17T00:14:08 [MODELO] Chispazo [74/76] Torch_LSTMCRF#s1 INICIO
+2026-11-17T00:14:30 [MODELO] Chispazo [74/76] Torch_LSTMCRF#s1 FIN ok 21.9s delta_ll=-0.0001
+2026-11-17T00:14:30 [ETAPA] Chispazo: modelo Torch_LSTMCRF#s1 listo (68.5%)
+2026-11-17T00:14:30 [MODELO] Chispazo [75/76] Torch_LSTMCRF#s2 INICIO
+2026-11-17T00:14:50 [MODELO] Chispazo [75/76] Torch_LSTMCRF#s2 FIN ok 20.3s delta_ll=-0.0003
+2026-11-17T00:14:50 [ETAPA] Chispazo: modelo Torch_LSTMCRF#s2 listo (68.5%)
+2026-11-17T00:14:50 [MODELO] Chispazo [76/76] ElasticNet#s0 INICIO
+2026-11-17T00:14:50 [MODELO] Chispazo [76/76] ElasticNet#s0 FIN ok 0.3s delta_ll=-0.0183
+2026-11-17T00:14:50 [ETAPA] Chispazo: modelo ElasticNet#s0 listo (68.6%)
+2026-11-17T00:14:51 [ETAPA] Chispazo: backtest (68.6%)
+2026-11-17T00:14:51 [ETAPA] Chispazo: registro_N+1 (69.3%)
+2026-11-17T00:16:00 [ETAPA] Chispazo: guardar_modelos (69.7%)
+2026-11-17T00:16:00 [ETAPA] Chispazo: meta_reporte (70.0%)
+2026-11-17T00:16:02 [ETAPA] Chispazo: auditoria_profunda (70.4%)
+2026-11-17T00:16:05 [ETAPA] Chispazo: pruebas_extra (70.3%)
+2026-11-17T00:16:05 [ETAPA] Chispazo: graficas (70.7%)
+2026-11-17T00:16:06 [ETAPA] Chispazo: listo (71.4%)
+2026-11-17T00:16:06 [ETAPA] Tris: carga (71.7%)
+2026-11-17T00:16:06 [ETAPA] Tris: evaluar_pendientes (72.1%)
+2026-11-17T00:17:54 [ETAPA] Tris: forense (75.0%)
+2026-11-17T00:18:01 [ETAPA] Tris: outliers (77.9%)
+2026-11-17T00:18:05 [ETAPA] Tris: econometria (79.3%)
+2026-11-17T00:18:08 [MODELO] Tris [1/76] Uniforme#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [1/76] Uniforme#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-17T00:18:08 [ETAPA] Tris: modelo Uniforme#s0 listo (79.3%)
+2026-11-17T00:18:08 [MODELO] Tris [2/76] Frecuencia#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [2/76] Frecuencia#s0 FIN ok 0.0s delta_ll=-0.0002
+2026-11-17T00:18:08 [ETAPA] Tris: modelo Frecuencia#s0 listo (79.4%)
+2026-11-17T00:18:08 [MODELO] Tris [3/76] Frec_EWM#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [3/76] Frec_EWM#s0 FIN ok 0.0s delta_ll=-0.0015
+2026-11-17T00:18:08 [ETAPA] Tris: modelo Frec_EWM#s0 listo (79.4%)
+2026-11-17T00:18:08 [MODELO] Tris [4/76] Markov#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [4/76] Markov#s0 FIN ok 0.0s delta_ll=-0.0007
+2026-11-17T00:18:08 [ETAPA] Tris: modelo Markov#s0 listo (79.5%)
+2026-11-17T00:18:08 [MODELO] Tris [5/76] NaiveBayes_Forensic#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [5/76] NaiveBayes_Forensic#s0 FIN ok 0.0s delta_ll=-0.0183
+2026-11-17T00:18:08 [ETAPA] Tris: modelo NaiveBayes_Forensic#s0 listo (79.5%)
+2026-11-17T00:18:08 [MODELO] Tris [6/76] Shrink_Frec#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [6/76] Shrink_Frec#s0 FIN ok 0.0s delta_ll=0.0000
+2026-11-17T00:18:08 [ETAPA] Tris: modelo Shrink_Frec#s0 listo (79.6%)
+2026-11-17T00:18:08 [MODELO] Tris [7/76] Hazard_Atraso#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [7/76] Hazard_Atraso#s0 FIN ok 0.0s delta_ll=-0.0000
+2026-11-17T00:18:08 [ETAPA] Tris: modelo Hazard_Atraso#s0 listo (79.6%)
+2026-11-17T00:18:08 [MODELO] Tris [8/76] Analogos_kNN#s0 INICIO
+2026-11-17T00:18:08 [MODELO] Tris [8/76] Analogos_kNN#s0 FIN ok 0.2s delta_ll=-0.0060
+2026-11-17T00:18:08 [ETAPA] Tris: modelo Analogos_kNN#s0 listo (79.7%)
+2026-11-17T00:18:08 [MODELO] Tris [9/76] LogReg#s0 INICIO
+2026-11-17T00:18:21 [MODELO] Tris [9/76] LogReg#s0 FIN ok 12.4s delta_ll=-0.0345
+2026-11-17T00:18:21 [ETAPA] Tris: modelo LogReg#s0 listo (79.7%)
+2026-11-17T00:18:21 [MODELO] Tris [10/76] LogReg_L1#s0 INICIO
+2026-11-17T00:18:27 [MODELO] Tris [10/76] LogReg_L1#s0 FIN ok 6.3s delta_ll=-0.0013
+2026-11-17T00:18:27 [ETAPA] Tris: modelo LogReg_L1#s0 listo (79.8%)
+2026-11-17T00:18:27 [MODELO] Tris [11/76] Ridge#s0 INICIO
+2026-11-17T00:18:27 [MODELO] Tris [11/76] Ridge#s0 FIN ok 0.1s delta_ll=-0.0134
+2026-11-17T00:18:27 [ETAPA] Tris: modelo Ridge#s0 listo (79.8%)
+2026-11-17T00:18:27 [MODELO] Tris [12/76] Lasso#s0 INICIO
+2026-11-17T00:18:27 [MODELO] Tris [12/76] Lasso#s0 FIN ok 0.4s delta_ll=-0.0048
+2026-11-17T00:18:27 [ETAPA] Tris: modelo Lasso#s0 listo (79.8%)
+2026-11-17T00:18:27 [MODELO] Tris [13/76] Poly_Drift#s0 INICIO
+2026-11-17T00:18:27 [MODELO] Tris [13/76] Poly_Drift#s0 FIN ok 0.0s delta_ll=-0.0011
+2026-11-17T00:18:27 [ETAPA] Tris: modelo Poly_Drift#s0 listo (79.9%)
+2026-11-17T00:18:27 [MODELO] Tris [14/76] DecisionTree_Rules#s0 INICIO
+2026-11-17T00:18:28 [MODELO] Tris [14/76] DecisionTree_Rules#s0 FIN ok 0.4s delta_ll=-0.0047
+2026-11-17T00:18:28 [ETAPA] Tris: modelo DecisionTree_Rules#s0 listo (79.9%)
+2026-11-17T00:18:28 [MODELO] Tris [15/76] RandomForest_Calibrated#s0 INICIO
+2026-11-17T00:18:49 [MODELO] Tris [15/76] RandomForest_Calibrated#s0 FIN ok 21.0s delta_ll=0.0000
+2026-11-17T00:18:49 [ETAPA] Tris: modelo RandomForest_Calibrated#s0 listo (80.0%)
+2026-11-17T00:18:49 [MODELO] Tris [16/76] RandomForest_Calibrated#s1 INICIO
+2026-11-17T00:19:10 [MODELO] Tris [16/76] RandomForest_Calibrated#s1 FIN ok 21.1s delta_ll=0.0000
+2026-11-17T00:19:10 [ETAPA] Tris: modelo RandomForest_Calibrated#s1 listo (80.0%)
+2026-11-17T00:19:10 [MODELO] Tris [17/76] RandomForest_Calibrated#s2 INICIO
+2026-11-17T00:19:31 [MODELO] Tris [17/76] RandomForest_Calibrated#s2 FIN ok 21.0s delta_ll=0.0000
+2026-11-17T00:19:31 [ETAPA] Tris: modelo RandomForest_Calibrated#s2 listo (80.1%)
+2026-11-17T00:19:31 [MODELO] Tris [18/76] ExtraTrees_Calibrated#s0 INICIO
+2026-11-17T00:19:50 [MODELO] Tris [18/76] ExtraTrees_Calibrated#s0 FIN ok 18.9s delta_ll=-0.0000
+2026-11-17T00:19:50 [ETAPA] Tris: modelo ExtraTrees_Calibrated#s0 listo (80.1%)
+2026-11-17T00:19:50 [MODELO] Tris [19/76] ExtraTrees_Calibrated#s1 INICIO
+2026-11-17T00:20:09 [MODELO] Tris [19/76] ExtraTrees_Calibrated#s1 FIN ok 19.1s delta_ll=-0.0000
+2026-11-17T00:20:09 [ETAPA] Tris: modelo ExtraTrees_Calibrated#s1 listo (80.2%)
+2026-11-17T00:20:09 [MODELO] Tris [20/76] ExtraTrees_Calibrated#s2 INICIO
+2026-11-17T00:20:28 [MODELO] Tris [20/76] ExtraTrees_Calibrated#s2 FIN ok 19.0s delta_ll=-0.0000
+2026-11-17T00:20:28 [ETAPA] Tris: modelo ExtraTrees_Calibrated#s2 listo (80.2%)
+2026-11-17T00:20:28 [MODELO] Tris [21/76] GradBoost#s0 INICIO
+2026-11-17T00:21:14 [MODELO] Tris [21/76] GradBoost#s0 FIN ok 45.8s delta_ll=-0.0022
+2026-11-17T00:21:14 [ETAPA] Tris: modelo GradBoost#s0 listo (80.3%)
+2026-11-17T00:21:14 [MODELO] Tris [22/76] GradBoost#s1 INICIO
+2026-11-17T00:22:00 [MODELO] Tris [22/76] GradBoost#s1 FIN ok 45.8s delta_ll=-0.0022
+2026-11-17T00:22:00 [ETAPA] Tris: modelo GradBoost#s1 listo (80.3%)
+2026-11-17T00:22:00 [MODELO] Tris [23/76] GradBoost#s2 INICIO
+2026-11-17T00:22:46 [MODELO] Tris [23/76] GradBoost#s2 FIN ok 45.9s delta_ll=-0.0022
+2026-11-17T00:22:46 [ETAPA] Tris: modelo GradBoost#s2 listo (80.4%)
+2026-11-17T00:22:46 [MODELO] Tris [24/76] XGBoost#s0 INICIO
+2026-11-17T00:23:06 [MODELO] Tris [24/76] XGBoost#s0 FIN ok 20.9s delta_ll=-0.0030
+2026-11-17T00:23:06 [ETAPA] Tris: modelo XGBoost#s0 listo (80.4%)
+2026-11-17T00:23:06 [MODELO] Tris [25/76] XGBoost#s1 INICIO
+2026-11-17T00:23:27 [MODELO] Tris [25/76] XGBoost#s1 FIN ok 20.8s delta_ll=-0.0030
+2026-11-17T00:23:27 [ETAPA] Tris: modelo XGBoost#s1 listo (80.5%)
+2026-11-17T00:23:27 [MODELO] Tris [26/76] XGBoost#s2 INICIO
+2026-11-17T00:23:48 [MODELO] Tris [26/76] XGBoost#s2 FIN ok 20.9s delta_ll=-0.0030
+2026-11-17T00:23:48 [ETAPA] Tris: modelo XGBoost#s2 listo (80.5%)
+2026-11-17T00:23:48 [MODELO] Tris [27/76] KMeans_regimen#s0 INICIO
+2026-11-17T00:23:48 [MODELO] Tris [27/76] KMeans_regimen#s0 FIN ok 0.2s delta_ll=-0.0012
+2026-11-17T00:23:48 [ETAPA] Tris: modelo KMeans_regimen#s0 listo (80.6%)
+2026-11-17T00:23:48 [MODELO] Tris [28/76] KMeans_regimen#s1 INICIO
+2026-11-17T00:23:49 [MODELO] Tris [28/76] KMeans_regimen#s1 FIN ok 0.2s delta_ll=-0.0012
+2026-11-17T00:23:49 [ETAPA] Tris: modelo KMeans_regimen#s1 listo (80.6%)
+2026-11-17T00:23:49 [MODELO] Tris [29/76] KMeans_regimen#s2 INICIO
+2026-11-17T00:23:49 [MODELO] Tris [29/76] KMeans_regimen#s2 FIN ok 0.2s delta_ll=-0.0013
+2026-11-17T00:23:49 [ETAPA] Tris: modelo KMeans_regimen#s2 listo (80.6%)
+2026-11-17T00:23:49 [MODELO] Tris [30/76] GMM_Regime#s0 INICIO
+2026-11-17T00:23:49 [MODELO] Tris [30/76] GMM_Regime#s0 FIN ok 0.4s delta_ll=-0.0008
+2026-11-17T00:23:49 [ETAPA] Tris: modelo GMM_Regime#s0 listo (80.7%)
+2026-11-17T00:23:49 [MODELO] Tris [31/76] GMM_Regime#s1 INICIO
+2026-11-17T00:23:50 [MODELO] Tris [31/76] GMM_Regime#s1 FIN ok 0.4s delta_ll=-0.0008
+2026-11-17T00:23:50 [ETAPA] Tris: modelo GMM_Regime#s1 listo (80.7%)
+2026-11-17T00:23:50 [MODELO] Tris [32/76] GMM_Regime#s2 INICIO
+2026-11-17T00:23:50 [MODELO] Tris [32/76] GMM_Regime#s2 FIN ok 0.4s delta_ll=-0.0008
+2026-11-17T00:23:50 [ETAPA] Tris: modelo GMM_Regime#s2 listo (80.8%)
+2026-11-17T00:23:50 [MODELO] Tris [33/76] Agglomerative_Regime#s0 INICIO
+2026-11-17T00:23:50 [MODELO] Tris [33/76] Agglomerative_Regime#s0 FIN ok 0.4s delta_ll=-0.0013
+2026-11-17T00:23:50 [ETAPA] Tris: modelo Agglomerative_Regime#s0 listo (80.8%)
+2026-11-17T00:23:50 [MODELO] Tris [34/76] Agglomerative_Regime#s1 INICIO
+2026-11-17T00:23:51 [MODELO] Tris [34/76] Agglomerative_Regime#s1 FIN ok 0.4s delta_ll=-0.0013
+2026-11-17T00:23:51 [ETAPA] Tris: modelo Agglomerative_Regime#s1 listo (80.9%)
+2026-11-17T00:23:51 [MODELO] Tris [35/76] Agglomerative_Regime#s2 INICIO
+2026-11-17T00:23:51 [MODELO] Tris [35/76] Agglomerative_Regime#s2 FIN ok 0.4s delta_ll=-0.0013
+2026-11-17T00:23:51 [ETAPA] Tris: modelo Agglomerative_Regime#s2 listo (80.9%)
+2026-11-17T00:23:51 [MODELO] Tris [36/76] AR_lags#s0 INICIO
+2026-11-17T00:23:51 [MODELO] Tris [36/76] AR_lags#s0 FIN ok 0.3s delta_ll=-0.0004
+2026-11-17T00:23:51 [ETAPA] Tris: modelo AR_lags#s0 listo (81.0%)
+2026-11-17T00:23:51 [MODELO] Tris [37/76] VAR_Chambers#s0 INICIO
+2026-11-17T00:23:51 [MODELO] Tris [37/76] VAR_Chambers#s0 FIN ok 0.1s delta_ll=-0.0004
+2026-11-17T00:23:51 [ETAPA] Tris: modelo VAR_Chambers#s0 listo (81.0%)
+2026-11-17T00:23:51 [MODELO] Tris [38/76] HoltWinters_Drift#s0 INICIO
+2026-11-17T00:23:52 [MODELO] Tris [38/76] HoltWinters_Drift#s0 FIN ok 0.1s delta_ll=-0.0056
+2026-11-17T00:23:52 [ETAPA] Tris: modelo HoltWinters_Drift#s0 listo (81.1%)
+2026-11-17T00:23:52 [MODELO] Tris [39/76] SARIMAX_Session#s0 INICIO
+2026-11-17T00:23:52 [MODELO] Tris [39/76] SARIMAX_Session#s0 FIN ok 0.5s delta_ll=-0.0002
+2026-11-17T00:23:52 [ETAPA] Tris: modelo SARIMAX_Session#s0 listo (81.1%)
+2026-11-17T00:23:52 [MODELO] Tris [40/76] MLP#s0 INICIO
+2026-11-17T00:23:57 [MODELO] Tris [40/76] MLP#s0 FIN ok 4.7s delta_ll=-0.0175
+2026-11-17T00:23:57 [ETAPA] Tris: modelo MLP#s0 listo (81.2%)
+2026-11-17T00:23:57 [MODELO] Tris [41/76] MLP#s1 INICIO
+2026-11-17T00:24:01 [MODELO] Tris [41/76] MLP#s1 FIN ok 4.6s delta_ll=-0.0140
+2026-11-17T00:24:01 [ETAPA] Tris: modelo MLP#s1 listo (81.2%)
+2026-11-17T00:24:01 [MODELO] Tris [42/76] MLP#s2 INICIO
+2026-11-17T00:24:06 [MODELO] Tris [42/76] MLP#s2 FIN ok 4.6s delta_ll=-0.0168
+2026-11-17T00:24:06 [ETAPA] Tris: modelo MLP#s2 listo (81.3%)
+2026-11-17T00:24:06 [MODELO] Tris [43/76] LSTM#s0 INICIO
+2026-11-17T00:24:50 [MODELO] Tris [43/76] LSTM#s0 FIN ok 44.4s delta_ll=-0.0008
+2026-11-17T00:24:50 [ETAPA] Tris: modelo LSTM#s0 listo (81.3%)
+2026-11-17T00:24:50 [MODELO] Tris [44/76] LSTM#s1 INICIO
+2026-11-17T00:25:34 [MODELO] Tris [44/76] LSTM#s1 FIN ok 43.8s delta_ll=-0.0011
+2026-11-17T00:25:34 [ETAPA] Tris: modelo LSTM#s1 listo (81.4%)
+2026-11-17T00:25:34 [MODELO] Tris [45/76] LSTM#s2 INICIO
+2026-11-17T00:26:18 [MODELO] Tris [45/76] LSTM#s2 FIN ok 43.6s delta_ll=-0.0006
+2026-11-17T00:26:18 [ETAPA] Tris: modelo LSTM#s2 listo (81.4%)
+2026-11-17T00:26:18 [MODELO] Tris [46/76] GRU#s0 INICIO
+2026-11-17T00:27:02 [MODELO] Tris [46/76] GRU#s0 FIN ok 44.4s delta_ll=-0.0006
+2026-11-17T00:27:02 [ETAPA] Tris: modelo GRU#s0 listo (81.4%)
+2026-11-17T00:27:02 [MODELO] Tris [47/76] GRU#s1 INICIO
+2026-11-17T00:27:47 [MODELO] Tris [47/76] GRU#s1 FIN ok 44.4s delta_ll=-0.0008
+2026-11-17T00:27:47 [ETAPA] Tris: modelo GRU#s1 listo (81.5%)
+2026-11-17T00:27:47 [MODELO] Tris [48/76] GRU#s2 INICIO
+2026-11-17T00:28:31 [MODELO] Tris [48/76] GRU#s2 FIN ok 44.5s delta_ll=-0.0009
+2026-11-17T00:28:31 [ETAPA] Tris: modelo GRU#s2 listo (81.5%)
+2026-11-17T00:28:31 [MODELO] Tris [49/76] Transformer#s0 INICIO
+2026-11-17T00:29:16 [MODELO] Tris [49/76] Transformer#s0 FIN ok 44.7s delta_ll=-0.0026
+2026-11-17T00:29:16 [ETAPA] Tris: modelo Transformer#s0 listo (81.6%)
+2026-11-17T00:29:16 [MODELO] Tris [50/76] Transformer#s1 INICIO
+2026-11-17T00:30:01 [MODELO] Tris [50/76] Transformer#s1 FIN ok 44.8s delta_ll=-0.0020
+2026-11-17T00:30:01 [ETAPA] Tris: modelo Transformer#s1 listo (81.6%)
+2026-11-17T00:30:01 [MODELO] Tris [51/76] Transformer#s2 INICIO
+2026-11-17T00:30:52 [MODELO] Tris [51/76] Transformer#s2 FIN ok 51.5s delta_ll=-0.0026
+2026-11-17T00:30:52 [ETAPA] Tris: modelo Transformer#s2 listo (81.7%)
+2026-11-17T00:30:52 [MODELO] Tris [52/76] CNN1D#s0 INICIO
+2026-11-17T00:31:33 [MODELO] Tris [52/76] CNN1D#s0 FIN ok 40.8s delta_ll=-0.0008
+2026-11-17T00:31:33 [ETAPA] Tris: modelo CNN1D#s0 listo (81.7%)
+2026-11-17T00:31:33 [MODELO] Tris [53/76] CNN1D#s1 INICIO
+2026-11-17T00:32:13 [MODELO] Tris [53/76] CNN1D#s1 FIN ok 40.5s delta_ll=-0.0011
+2026-11-17T00:32:13 [ETAPA] Tris: modelo CNN1D#s1 listo (81.8%)
+2026-11-17T00:32:13 [MODELO] Tris [54/76] CNN1D#s2 INICIO
+2026-11-17T00:32:53 [MODELO] Tris [54/76] CNN1D#s2 FIN ok 40.1s delta_ll=-0.0008
+2026-11-17T00:32:53 [ETAPA] Tris: modelo CNN1D#s2 listo (81.8%)
+2026-11-17T00:32:53 [MODELO] Tris [55/76] Kalman_Drift#s0 INICIO
+2026-11-17T00:32:54 [MODELO] Tris [55/76] Kalman_Drift#s0 FIN ok 0.1s delta_ll=-0.0025
+2026-11-17T00:32:54 [ETAPA] Tris: modelo Kalman_Drift#s0 listo (81.9%)
+2026-11-17T00:32:54 [MODELO] Tris [56/76] HMM_Regime#s0 INICIO
+2026-11-17T00:32:55 [MODELO] Tris [56/76] HMM_Regime#s0 FIN ok 1.2s delta_ll=-0.0007
+2026-11-17T00:32:55 [ETAPA] Tris: modelo HMM_Regime#s0 listo (81.9%)
+2026-11-17T00:32:55 [MODELO] Tris [57/76] HMM_Regime#s1 INICIO
+2026-11-17T00:32:56 [MODELO] Tris [57/76] HMM_Regime#s1 FIN ok 1.2s delta_ll=-0.0010
+2026-11-17T00:32:56 [ETAPA] Tris: modelo HMM_Regime#s1 listo (82.0%)
+2026-11-17T00:32:56 [MODELO] Tris [58/76] HMM_Regime#s2 INICIO
+2026-11-17T00:32:57 [MODELO] Tris [58/76] HMM_Regime#s2 FIN ok 1.2s delta_ll=-0.0011
+2026-11-17T00:32:57 [ETAPA] Tris: modelo HMM_Regime#s2 listo (82.0%)
+2026-11-17T00:32:57 [MODELO] Tris [59/76] Hawkes_Point#s0 INICIO
+2026-11-17T00:32:57 [MODELO] Tris [59/76] Hawkes_Point#s0 FIN ok 0.3s delta_ll=-0.0002
+2026-11-17T00:32:57 [ETAPA] Tris: modelo Hawkes_Point#s0 listo (82.1%)
+2026-11-17T00:32:57 [MODELO] Tris [60/76] HierBayes_Session#s0 INICIO
+2026-11-17T00:32:57 [MODELO] Tris [60/76] HierBayes_Session#s0 FIN ok 0.0s delta_ll=-0.0006
+2026-11-17T00:32:57 [ETAPA] Tris: modelo HierBayes_Session#s0 listo (82.1%)
+2026-11-17T00:32:57 [MODELO] Tris [61/76] Tensor_CP#s0 INICIO
+2026-11-17T00:32:58 [MODELO] Tris [61/76] Tensor_CP#s0 FIN ok 0.1s delta_ll=-0.0015
+2026-11-17T00:32:58 [ETAPA] Tris: modelo Tensor_CP#s0 listo (82.2%)
+2026-11-17T00:32:58 [MODELO] Tris [62/76] Tensor_CP#s1 INICIO
+2026-11-17T00:32:58 [MODELO] Tris [62/76] Tensor_CP#s1 FIN ok 0.0s delta_ll=-0.0015
+2026-11-17T00:32:58 [ETAPA] Tris: modelo Tensor_CP#s1 listo (82.2%)
+2026-11-17T00:32:58 [MODELO] Tris [63/76] Tensor_CP#s2 INICIO
+2026-11-17T00:32:58 [MODELO] Tris [63/76] Tensor_CP#s2 FIN ok 0.1s delta_ll=-0.0020
+2026-11-17T00:32:58 [ETAPA] Tris: modelo Tensor_CP#s2 listo (82.2%)
+2026-11-17T00:32:58 [MODELO] Tris [64/76] Torch_MLP#s0 INICIO
+2026-11-17T00:32:59 [MODELO] Tris [64/76] Torch_MLP#s0 FIN ok 1.0s delta_ll=-0.0009
+2026-11-17T00:32:59 [ETAPA] Tris: modelo Torch_MLP#s0 listo (82.3%)
+2026-11-17T00:32:59 [MODELO] Tris [65/76] Torch_MLP#s1 INICIO
+2026-11-17T00:33:00 [MODELO] Tris [65/76] Torch_MLP#s1 FIN ok 0.9s delta_ll=-0.0008
+2026-11-17T00:33:00 [ETAPA] Tris: modelo Torch_MLP#s1 listo (82.3%)
+2026-11-17T00:33:00 [MODELO] Tris [66/76] Torch_MLP#s2 INICIO
+2026-11-17T00:33:00 [MODELO] Tris [66/76] Torch_MLP#s2 FIN ok 0.9s delta_ll=-0.0008
+2026-11-17T00:33:00 [ETAPA] Tris: modelo Torch_MLP#s2 listo (82.4%)
+2026-11-17T00:33:00 [MODELO] Tris [67/76] Torch_GRU#s0 INICIO
+2026-11-17T00:33:02 [MODELO] Tris [67/76] Torch_GRU#s0 FIN ok 1.3s delta_ll=-0.0012
+2026-11-17T00:33:02 [ETAPA] Tris: modelo Torch_GRU#s0 listo (82.4%)
+2026-11-17T00:33:02 [MODELO] Tris [68/76] Torch_GRU#s1 INICIO
+2026-11-17T00:33:03 [MODELO] Tris [68/76] Torch_GRU#s1 FIN ok 1.3s delta_ll=-0.0017
+2026-11-17T00:33:03 [ETAPA] Tris: modelo Torch_GRU#s1 listo (82.5%)
+2026-11-17T00:33:03 [MODELO] Tris [69/76] Torch_GRU#s2 INICIO
+2026-11-17T00:33:04 [MODELO] Tris [69/76] Torch_GRU#s2 FIN ok 1.2s delta_ll=-0.0014
+2026-11-17T00:33:04 [ETAPA] Tris: modelo Torch_GRU#s2 listo (82.5%)
+2026-11-17T00:33:04 [MODELO] Tris [70/76] Torch_LSTM#s0 INICIO
+2026-11-17T00:33:05 [MODELO] Tris [70/76] Torch_LSTM#s0 FIN ok 1.1s delta_ll=-0.0003
+2026-11-17T00:33:05 [ETAPA] Tris: modelo Torch_LSTM#s0 listo (82.6%)
+2026-11-17T00:33:05 [MODELO] Tris [71/76] Torch_LSTM#s1 INICIO
+2026-11-17T00:33:06 [MODELO] Tris [71/76] Torch_LSTM#s1 FIN ok 1.1s delta_ll=-0.0003
+2026-11-17T00:33:06 [ETAPA] Tris: modelo Torch_LSTM#s1 listo (82.6%)
+2026-11-17T00:33:06 [MODELO] Tris [72/76] Torch_LSTM#s2 INICIO
+2026-11-17T00:33:08 [MODELO] Tris [72/76] Torch_LSTM#s2 FIN ok 1.0s delta_ll=-0.0002
+2026-11-17T00:33:08 [ETAPA] Tris: modelo Torch_LSTM#s2 listo (82.7%)
+2026-11-17T00:33:08 [MODELO] Tris [73/76] Torch_LSTMCRF#s0 INICIO
+2026-11-17T00:33:18 [MODELO] Tris [73/76] Torch_LSTMCRF#s0 FIN ok 10.5s delta_ll=-0.0008
+2026-11-17T00:33:18 [ETAPA] Tris: modelo Torch_LSTMCRF#s0 listo (82.7%)
+2026-11-17T00:33:18 [MODELO] Tris [74/76] Torch_LSTMCRF#s1 INICIO
+2026-11-17T00:33:30 [MODELO] Tris [74/76] Torch_LSTMCRF#s1 FIN ok 11.6s delta_ll=-0.0008
+2026-11-17T00:33:30 [ETAPA] Tris: modelo Torch_LSTMCRF#s1 listo (82.8%)
+2026-11-17T00:33:30 [MODELO] Tris [75/76] Torch_LSTMCRF#s2 INICIO
+2026-11-17T00:33:40 [MODELO] Tris [75/76] Torch_LSTMCRF#s2 FIN ok 10.0s delta_ll=-0.0006
+2026-11-17T00:33:40 [ETAPA] Tris: modelo Torch_LSTMCRF#s2 listo (82.8%)
+2026-11-17T00:33:40 [MODELO] Tris [76/76] ElasticNet#s0 INICIO
+2026-11-17T00:33:40 [MODELO] Tris [76/76] ElasticNet#s0 FIN ok 0.7s delta_ll=-0.0199
+2026-11-17T00:33:40 [ETAPA] Tris: modelo ElasticNet#s0 listo (82.9%)
+2026-11-17T00:33:42 [ETAPA] Tris: backtest (82.9%)
+2026-11-17T00:33:42 [ETAPA] Tris: registro_N+1 (83.6%)
+2026-11-17T00:37:30 [ETAPA] Tris: guardar_modelos (84.0%)
+2026-11-17T00:37:30 [ETAPA] Tris: meta_reporte (84.3%)
+2026-11-17T00:37:33 [ETAPA] Tris: auditoria_profunda (84.7%)
+2026-11-17T00:37:41 [ETAPA] Tris: pruebas_extra (84.6%)
+2026-11-17T00:37:42 [ETAPA] Tris: graficas (85.0%)
+2026-11-17T00:37:43 [ETAPA] Tris: listo (85.7%)
+2026-11-17T00:37:43 [ETAPA] Gana-Gato: carga (86.0%)
+2026-11-17T00:37:43 [ETAPA] Gana-Gato: evaluar_pendientes (86.4%)
+2026-11-17T00:38:15 [ETAPA] Gana-Gato: forense (89.3%)
+2026-11-17T00:38:21 [ETAPA] Gana-Gato: outliers (92.1%)
+2026-11-17T00:38:25 [ETAPA] Gana-Gato: econometria (93.6%)
+2026-11-17T00:38:25 [MODELO] Gana-Gato [1/76] Uniforme#s0 INICIO
+2026-11-17T00:38:25 [MODELO] Gana-Gato [1/76] Uniforme#s0 FIN ok 0.0s delta_ll=0.0000
+2026-11-17T00:38:25 [ETAPA] Gana-Gato: modelo Uniforme#s0 listo (93.6%)
+2026-11-17T00:38:25 [MODELO] Gana-Gato [2/76] Frecuencia#s0 INICIO
+2026-11-17T00:38:25 [MODELO] Gana-Gato [2/76] Frecuencia#s0 FIN ok 0.0s delta_ll=-0.0002
+2026-11-17T00:38:25 [ETAPA] Gana-Gato: modelo Frecuencia#s0 listo (93.7%)
+2026-11-17T00:38:25 [MODELO] Gana-Gato [3/76] Frec_EWM#s0 INICIO
+2026-11-17T00:38:25 [MODELO] Gana-Gato [3/76] Frec_EWM#s0 FIN ok 0.0s delta_ll=-0.0017
+2026-11-17T00:38:25 [ETAPA] Gana-Gato: modelo Frec_EWM#s0 listo (93.7%)
+2026-11-17T00:38:25 [MODELO] Gana-Gato [4/76] Markov#s0 INICIO
+2026-11-17T00:38:25 [MODELO] Gana-Gato [4/76] Markov#s0 FIN ok 0.0s delta_ll=-0.0002
+2026-11-17T00:38:26 [ETAPA] Gana-Gato: modelo Markov#s0 listo (93.8%)
+2026-11-17T00:38:26 [MODELO] Gana-Gato [5/76] NaiveBayes_Forensic#s0 INICIO
+2026-11-17T00:38:26 [MODELO] Gana-Gato [5/76] NaiveBayes_Forensic#s0 FIN ok 0.0s delta_ll=-0.0155
+2026-11-17T00:38:26 [ETAPA] Gana-Gato: modelo NaiveBayes_Forensic#s0 listo (93.8%)
+2026-11-17T00:38:26 [MODELO] Gana-Gato [6/76] Shrink_Frec#s0 INICIO
+2026-11-17T00:38:26 [MODELO] Gana-Gato [6/76] Shrink_Frec#s0 FIN ok 0.0s delta_ll=0.0000
+2026-11-17T00:38:26 [ETAPA] Gana-Gato: modelo Shrink_Frec#s0 listo (93.9%)
+2026-11-17T00:38:26 [MODELO] Gana-Gato [7/76] Hazard_Atraso#s0 INICIO
+2026-11-17T00:38:26 [MODELO] Gana-Gato [7/76] Hazard_Atraso#s0 FIN ok 0.0s delta_ll=-0.0001
+2026-11-17T00:38:26 [ETAPA] Gana-Gato: modelo Hazard_Atraso#s0 listo (93.9%)
+2026-11-17T00:38:26 [MODELO] Gana-Gato [8/76] Analogos_kNN#s0 INICIO
+2026-11-17T00:38:26 [MODELO] Gana-Gato [8/76] Analogos_kNN#s0 FIN ok 0.2s delta_ll=-0.0064
+2026-11-17T00:38:26 [ETAPA] Gana-Gato: modelo Analogos_kNN#s0 listo (93.9%)
+2026-11-17T00:38:26 [MODELO] Gana-Gato [9/76] LogReg#s0 INICIO
+2026-11-17T00:38:34 [MODELO] Gana-Gato [9/76] LogReg#s0 FIN ok 7.6s delta_ll=-0.0537
+2026-11-17T00:38:34 [ETAPA] Gana-Gato: modelo LogReg#s0 listo (94.0%)
+2026-11-17T00:38:34 [MODELO] Gana-Gato [10/76] LogReg_L1#s0 INICIO
+2026-11-17T00:38:39 [MODELO] Gana-Gato [10/76] LogReg_L1#s0 FIN ok 5.0s delta_ll=-0.0025
+2026-11-17T00:38:39 [ETAPA] Gana-Gato: modelo LogReg_L1#s0 listo (94.0%)
+2026-11-17T00:38:39 [MODELO] Gana-Gato [11/76] Ridge#s0 INICIO
+2026-11-17T00:38:39 [MODELO] Gana-Gato [11/76] Ridge#s0 FIN ok 0.1s delta_ll=-0.0111
+2026-11-17T00:38:39 [ETAPA] Gana-Gato: modelo Ridge#s0 listo (94.1%)
+2026-11-17T00:38:39 [MODELO] Gana-Gato [12/76] Lasso#s0 INICIO
+2026-11-17T00:38:39 [MODELO] Gana-Gato [12/76] Lasso#s0 FIN ok 0.3s delta_ll=-0.0071
+2026-11-17T00:38:39 [ETAPA] Gana-Gato: modelo Lasso#s0 listo (94.1%)
+2026-11-17T00:38:39 [MODELO] Gana-Gato [13/76] Poly_Drift#s0 INICIO
+2026-11-17T00:38:39 [MODELO] Gana-Gato [13/76] Poly_Drift#s0 FIN ok 0.0s delta_ll=-0.0012
+2026-11-17T00:38:39 [ETAPA] Gana-Gato: modelo Poly_Drift#s0 listo (94.2%)
+2026-11-17T00:38:39 [MODELO] Gana-Gato [14/76] DecisionTree_Rules#s0 INICIO
+2026-11-17T00:38:39 [MODELO] Gana-Gato [14/76] DecisionTree_Rules#s0 FIN ok 0.3s delta_ll=-0.0054
+2026-11-17T00:38:39 [ETAPA] Gana-Gato: modelo DecisionTree_Rules#s0 listo (94.2%)
+2026-11-17T00:38:39 [MODELO] Gana-Gato [15/76] RandomForest_Calibrated#s0 INICIO
+2026-11-17T00:39:00 [MODELO] Gana-Gato [15/76] RandomForest_Calibrated#s0 FIN ok 20.3s delta_ll=-0.0000
+2026-11-17T00:39:00 [ETAPA] Gana-Gato: modelo RandomForest_Calibrated#s0 listo (94.3%)
+2026-11-17T00:39:00 [MODELO] Gana-Gato [16/76] RandomForest_Calibrated#s1 INICIO
+2026-11-17T00:39:20 [MODELO] Gana-Gato [16/76] RandomForest_Calibrated#s1 FIN ok 20.4s delta_ll=-0.0000
+2026-11-17T00:39:20 [ETAPA] Gana-Gato: modelo RandomForest_Calibrated#s1 listo (94.3%)
+2026-11-17T00:39:20 [MODELO] Gana-Gato [17/76] RandomForest_Calibrated#s2 INICIO
+2026-11-17T00:39:40 [MODELO] Gana-Gato [17/76] RandomForest_Calibrated#s2 FIN ok 20.4s delta_ll=0.0000
+2026-11-17T00:39:40 [ETAPA] Gana-Gato: modelo RandomForest_Calibrated#s2 listo (94.4%)
+2026-11-17T00:39:40 [MODELO] Gana-Gato [18/76] ExtraTrees_Calibrated#s0 INICIO
+2026-11-17T00:39:59 [MODELO] Gana-Gato [18/76] ExtraTrees_Calibrated#s0 FIN ok 19.0s delta_ll=0.0000
+2026-11-17T00:39:59 [ETAPA] Gana-Gato: modelo ExtraTrees_Calibrated#s0 listo (94.4%)
+2026-11-17T00:40:00 [MODELO] Gana-Gato [19/76] ExtraTrees_Calibrated#s1 INICIO
+2026-11-17T00:40:19 [MODELO] Gana-Gato [19/76] ExtraTrees_Calibrated#s1 FIN ok 19.0s delta_ll=0.0000
+2026-11-17T00:40:19 [ETAPA] Gana-Gato: modelo ExtraTrees_Calibrated#s1 listo (94.5%)
+2026-11-17T00:40:19 [MODELO] Gana-Gato [20/76] ExtraTrees_Calibrated#s2 INICIO
+2026-11-17T00:40:39 [MODELO] Gana-Gato [20/76] ExtraTrees_Calibrated#s2 FIN ok 20.0s delta_ll=0.0000
+2026-11-17T00:40:39 [ETAPA] Gana-Gato: modelo ExtraTrees_Calibrated#s2 listo (94.5%)
+2026-11-17T00:40:39 [MODELO] Gana-Gato [21/76] GradBoost#s0 INICIO
+2026-11-17T00:41:09 [MODELO] Gana-Gato [21/76] GradBoost#s0 FIN ok 30.2s delta_ll=-0.0023
+2026-11-17T00:41:09 [ETAPA] Gana-Gato: modelo GradBoost#s0 listo (94.6%)
+2026-11-17T00:41:09 [MODELO] Gana-Gato [22/76] GradBoost#s1 INICIO
+2026-11-17T00:41:37 [MODELO] Gana-Gato [22/76] GradBoost#s1 FIN ok 28.4s delta_ll=-0.0023
+2026-11-17T00:41:37 [ETAPA] Gana-Gato: modelo GradBoost#s1 listo (94.6%)
+2026-11-17T00:41:37 [MODELO] Gana-Gato [23/76] GradBoost#s2 INICIO
+2026-11-17T00:42:06 [MODELO] Gana-Gato [23/76] GradBoost#s2 FIN ok 28.5s delta_ll=-0.0023
+2026-11-17T00:42:06 [ETAPA] Gana-Gato: modelo GradBoost#s2 listo (94.7%)
+2026-11-17T00:42:06 [MODELO] Gana-Gato [24/76] XGBoost#s0 INICIO
+2026-11-17T00:42:21 [MODELO] Gana-Gato [24/76] XGBoost#s0 FIN ok 14.9s delta_ll=-0.0025
+2026-11-17T00:42:21 [ETAPA] Gana-Gato: modelo XGBoost#s0 listo (94.7%)
+2026-11-17T00:42:21 [MODELO] Gana-Gato [25/76] XGBoost#s1 INICIO
+2026-11-17T00:42:36 [MODELO] Gana-Gato [25/76] XGBoost#s1 FIN ok 15.0s delta_ll=-0.0026
+2026-11-17T00:42:36 [ETAPA] Gana-Gato: modelo XGBoost#s1 listo (94.7%)
+2026-11-17T00:42:36 [MODELO] Gana-Gato [26/76] XGBoost#s2 INICIO
+2026-11-17T00:42:51 [MODELO] Gana-Gato [26/76] XGBoost#s2 FIN ok 15.0s delta_ll=-0.0030
+2026-11-17T00:42:51 [ETAPA] Gana-Gato: modelo XGBoost#s2 listo (94.8%)
+2026-11-17T00:42:51 [MODELO] Gana-Gato [27/76] KMeans_regimen#s0 INICIO
+2026-11-17T00:42:51 [MODELO] Gana-Gato [27/76] KMeans_regimen#s0 FIN ok 0.2s delta_ll=-0.0015
+2026-11-17T00:42:51 [ETAPA] Gana-Gato: modelo KMeans_regimen#s0 listo (94.8%)
+2026-11-17T00:42:51 [MODELO] Gana-Gato [28/76] KMeans_regimen#s1 INICIO
+2026-11-17T00:42:51 [MODELO] Gana-Gato [28/76] KMeans_regimen#s1 FIN ok 0.2s delta_ll=-0.0012
+2026-11-17T00:42:51 [ETAPA] Gana-Gato: modelo KMeans_regimen#s1 listo (94.9%)
+2026-11-17T00:42:51 [MODELO] Gana-Gato [29/76] KMeans_regimen#s2 INICIO
+2026-11-17T00:42:51 [MODELO] Gana-Gato [29/76] KMeans_regimen#s2 FIN ok 0.2s delta_ll=-0.0016
+2026-11-17T00:42:51 [ETAPA] Gana-Gato: modelo KMeans_regimen#s2 listo (94.9%)
+2026-11-17T00:42:51 [MODELO] Gana-Gato [30/76] GMM_Regime#s0 INICIO
+2026-11-17T00:42:52 [MODELO] Gana-Gato [30/76] GMM_Regime#s0 FIN ok 0.4s delta_ll=-0.0008
+2026-11-17T00:42:52 [ETAPA] Gana-Gato: modelo GMM_Regime#s0 listo (95.0%)
+2026-11-17T00:42:52 [MODELO] Gana-Gato [31/76] GMM_Regime#s1 INICIO
+2026-11-17T00:42:52 [MODELO] Gana-Gato [31/76] GMM_Regime#s1 FIN ok 0.4s delta_ll=-0.0007
+2026-11-17T00:42:52 [ETAPA] Gana-Gato: modelo GMM_Regime#s1 listo (95.0%)
+2026-11-17T00:42:52 [MODELO] Gana-Gato [32/76] GMM_Regime#s2 INICIO
+2026-11-17T00:42:53 [MODELO] Gana-Gato [32/76] GMM_Regime#s2 FIN ok 0.4s delta_ll=-0.0007
+2026-11-17T00:42:53 [ETAPA] Gana-Gato: modelo GMM_Regime#s2 listo (95.1%)
+2026-11-17T00:42:53 [MODELO] Gana-Gato [33/76] Agglomerative_Regime#s0 INICIO
+2026-11-17T00:42:53 [MODELO] Gana-Gato [33/76] Agglomerative_Regime#s0 FIN ok 0.4s delta_ll=-0.0010
+2026-11-17T00:42:53 [ETAPA] Gana-Gato: modelo Agglomerative_Regime#s0 listo (95.1%)
+2026-11-17T00:42:53 [MODELO] Gana-Gato [34/76] Agglomerative_Regime#s1 INICIO
+2026-11-17T00:42:53 [MODELO] Gana-Gato [34/76] Agglomerative_Regime#s1 FIN ok 0.3s delta_ll=-0.0010
+2026-11-17T00:42:53 [ETAPA] Gana-Gato: modelo Agglomerative_Regime#s1 listo (95.2%)
+2026-11-17T00:42:53 [MODELO] Gana-Gato [35/76] Agglomerative_Regime#s2 INICIO
+2026-11-17T00:42:54 [MODELO] Gana-Gato [35/76] Agglomerative_Regime#s2 FIN ok 0.4s delta_ll=-0.0010
+2026-11-17T00:42:54 [ETAPA] Gana-Gato: modelo Agglomerative_Regime#s2 listo (95.2%)
+2026-11-17T00:42:54 [MODELO] Gana-Gato [36/76] AR_lags#s0 INICIO
+2026-11-17T00:42:54 [MODELO] Gana-Gato [36/76] AR_lags#s0 FIN ok 0.2s delta_ll=-0.0003
+2026-11-17T00:42:54 [ETAPA] Gana-Gato: modelo AR_lags#s0 listo (95.3%)
+2026-11-17T00:42:54 [MODELO] Gana-Gato [37/76] VAR_Chambers#s0 INICIO
+2026-11-17T00:42:54 [MODELO] Gana-Gato [37/76] VAR_Chambers#s0 FIN ok 0.0s delta_ll=-0.0005
+2026-11-17T00:42:54 [ETAPA] Gana-Gato: modelo VAR_Chambers#s0 listo (95.3%)
+2026-11-17T00:42:54 [MODELO] Gana-Gato [38/76] HoltWinters_Drift#s0 INICIO
+2026-11-17T00:42:54 [MODELO] Gana-Gato [38/76] HoltWinters_Drift#s0 FIN ok 0.1s delta_ll=-0.0058
+2026-11-17T00:42:54 [ETAPA] Gana-Gato: modelo HoltWinters_Drift#s0 listo (95.4%)
+2026-11-17T00:42:54 [MODELO] Gana-Gato [39/76] SARIMAX_Session#s0 INICIO
+2026-11-17T00:42:54 [MODELO] Gana-Gato [39/76] SARIMAX_Session#s0 FIN ok 0.4s delta_ll=-0.0002
+2026-11-17T00:42:54 [ETAPA] Gana-Gato: modelo SARIMAX_Session#s0 listo (95.4%)
+2026-11-17T00:42:54 [MODELO] Gana-Gato [40/76] MLP#s0 INICIO
+2026-11-17T00:42:58 [MODELO] Gana-Gato [40/76] MLP#s0 FIN ok 3.5s delta_ll=-0.0190
+2026-11-17T00:42:58 [ETAPA] Gana-Gato: modelo MLP#s0 listo (95.5%)
+2026-11-17T00:42:58 [MODELO] Gana-Gato [41/76] MLP#s1 INICIO
+2026-11-17T00:43:01 [MODELO] Gana-Gato [41/76] MLP#s1 FIN ok 3.5s delta_ll=-0.0205
+2026-11-17T00:43:01 [ETAPA] Gana-Gato: modelo MLP#s1 listo (95.5%)
+2026-11-17T00:43:01 [MODELO] Gana-Gato [42/76] MLP#s2 INICIO
+2026-11-17T00:43:05 [MODELO] Gana-Gato [42/76] MLP#s2 FIN ok 3.5s delta_ll=-0.0200
+2026-11-17T00:43:05 [ETAPA] Gana-Gato: modelo MLP#s2 listo (95.5%)
+2026-11-17T00:43:05 [MODELO] Gana-Gato [43/76] LSTM#s0 INICIO
+2026-11-17T00:43:49 [MODELO] Gana-Gato [43/76] LSTM#s0 FIN ok 43.6s delta_ll=-0.0004
+2026-11-17T00:43:49 [ETAPA] Gana-Gato: modelo LSTM#s0 listo (95.6%)
+2026-11-17T00:43:49 [MODELO] Gana-Gato [44/76] LSTM#s1 INICIO
+2026-11-17T00:44:32 [MODELO] Gana-Gato [44/76] LSTM#s1 FIN ok 43.6s delta_ll=-0.0005
+2026-11-17T00:44:32 [ETAPA] Gana-Gato: modelo LSTM#s1 listo (95.6%)
+2026-11-17T00:44:32 [MODELO] Gana-Gato [45/76] LSTM#s2 INICIO
+2026-11-17T00:45:16 [MODELO] Gana-Gato [45/76] LSTM#s2 FIN ok 43.7s delta_ll=-0.0004
+2026-11-17T00:45:16 [ETAPA] Gana-Gato: modelo LSTM#s2 listo (95.7%)
+2026-11-17T00:45:16 [MODELO] Gana-Gato [46/76] GRU#s0 INICIO
+2026-11-17T00:46:00 [MODELO] Gana-Gato [46/76] GRU#s0 FIN ok 44.4s delta_ll=-0.0006
+2026-11-17T00:46:00 [ETAPA] Gana-Gato: modelo GRU#s0 listo (95.7%)
+2026-11-17T00:46:00 [MODELO] Gana-Gato [47/76] GRU#s1 INICIO
+2026-11-17T00:46:45 [MODELO] Gana-Gato [47/76] GRU#s1 FIN ok 44.4s delta_ll=-0.0007
+2026-11-17T00:46:45 [ETAPA] Gana-Gato: modelo GRU#s1 listo (95.8%)
+2026-11-17T00:46:45 [MODELO] Gana-Gato [48/76] GRU#s2 INICIO
+2026-11-17T00:47:29 [MODELO] Gana-Gato [48/76] GRU#s2 FIN ok 44.6s delta_ll=-0.0004
+2026-11-17T00:47:29 [ETAPA] Gana-Gato: modelo GRU#s2 listo (95.8%)
+2026-11-17T00:47:29 [MODELO] Gana-Gato [49/76] Transformer#s0 INICIO
+2026-11-17T00:48:22 [MODELO] Gana-Gato [49/76] Transformer#s0 FIN ok 52.7s delta_ll=-0.0044
+2026-11-17T00:48:22 [ETAPA] Gana-Gato: modelo Transformer#s0 listo (95.9%)
+2026-11-17T00:48:22 [MODELO] Gana-Gato [50/76] Transformer#s1 INICIO
+2026-11-17T00:49:08 [MODELO] Gana-Gato [50/76] Transformer#s1 FIN ok 45.9s delta_ll=-0.0038
+2026-11-17T00:49:08 [ETAPA] Gana-Gato: modelo Transformer#s1 listo (95.9%)
+2026-11-17T00:49:08 [MODELO] Gana-Gato [51/76] Transformer#s2 INICIO
+2026-11-17T00:49:54 [MODELO] Gana-Gato [51/76] Transformer#s2 FIN ok 45.7s delta_ll=-0.0027
+2026-11-17T00:49:54 [ETAPA] Gana-Gato: modelo Transformer#s2 listo (96.0%)
+2026-11-17T00:49:54 [MODELO] Gana-Gato [52/76] CNN1D#s0 INICIO
+2026-11-17T00:50:34 [MODELO] Gana-Gato [52/76] CNN1D#s0 FIN ok 40.4s delta_ll=-0.0008
+2026-11-17T00:50:34 [ETAPA] Gana-Gato: modelo CNN1D#s0 listo (96.0%)
+2026-11-17T00:50:34 [MODELO] Gana-Gato [53/76] CNN1D#s1 INICIO
+2026-11-17T00:51:15 [MODELO] Gana-Gato [53/76] CNN1D#s1 FIN ok 40.4s delta_ll=-0.0013
+2026-11-17T00:51:15 [ETAPA] Gana-Gato: modelo CNN1D#s1 listo (96.1%)
+2026-11-17T00:51:15 [MODELO] Gana-Gato [54/76] CNN1D#s2 INICIO
+2026-11-17T00:51:55 [MODELO] Gana-Gato [54/76] CNN1D#s2 FIN ok 40.2s delta_ll=-0.0007
+2026-11-17T00:51:55 [ETAPA] Gana-Gato: modelo CNN1D#s2 listo (96.1%)
+2026-11-17T00:51:55 [MODELO] Gana-Gato [55/76] Kalman_Drift#s0 INICIO
+2026-11-17T00:51:55 [MODELO] Gana-Gato [55/76] Kalman_Drift#s0 FIN ok 0.1s delta_ll=-0.0021
+2026-11-17T00:51:55 [ETAPA] Gana-Gato: modelo Kalman_Drift#s0 listo (96.2%)
+2026-11-17T00:51:55 [MODELO] Gana-Gato [56/76] HMM_Regime#s0 INICIO
+2026-11-17T00:51:56 [MODELO] Gana-Gato [56/76] HMM_Regime#s0 FIN ok 1.2s delta_ll=-0.0012
+2026-11-17T00:51:56 [ETAPA] Gana-Gato: modelo HMM_Regime#s0 listo (96.2%)
+2026-11-17T00:51:56 [MODELO] Gana-Gato [57/76] HMM_Regime#s1 INICIO
+2026-11-17T00:51:57 [MODELO] Gana-Gato [57/76] HMM_Regime#s1 FIN ok 1.2s delta_ll=-0.0011
+2026-11-17T00:51:57 [ETAPA] Gana-Gato: modelo HMM_Regime#s1 listo (96.2%)
+2026-11-17T00:51:57 [MODELO] Gana-Gato [58/76] HMM_Regime#s2 INICIO
+2026-11-17T00:51:58 [MODELO] Gana-Gato [58/76] HMM_Regime#s2 FIN ok 1.2s delta_ll=-0.0013
+2026-11-17T00:51:58 [ETAPA] Gana-Gato: modelo HMM_Regime#s2 listo (96.3%)
+2026-11-17T00:51:58 [MODELO] Gana-Gato [59/76] Hawkes_Point#s0 INICIO
+2026-11-17T00:51:59 [MODELO] Gana-Gato [59/76] Hawkes_Point#s0 FIN ok 0.2s delta_ll=-0.0002
+2026-11-17T00:51:59 [ETAPA] Gana-Gato: modelo Hawkes_Point#s0 listo (96.3%)
+2026-11-17T00:51:59 [MODELO] Gana-Gato [60/76] HierBayes_Session#s0 INICIO
+2026-11-17T00:51:59 [MODELO] Gana-Gato [60/76] HierBayes_Session#s0 FIN ok 0.0s delta_ll=-0.0002
+2026-11-17T00:51:59 [ETAPA] Gana-Gato: modelo HierBayes_Session#s0 listo (96.4%)
+2026-11-17T00:51:59 [MODELO] Gana-Gato [61/76] Tensor_CP#s0 INICIO
+2026-11-17T00:51:59 [MODELO] Gana-Gato [61/76] Tensor_CP#s0 FIN ok 0.0s delta_ll=-0.0026
+2026-11-17T00:51:59 [ETAPA] Gana-Gato: modelo Tensor_CP#s0 listo (96.4%)
+2026-11-17T00:51:59 [MODELO] Gana-Gato [62/76] Tensor_CP#s1 INICIO
+2026-11-17T00:51:59 [MODELO] Gana-Gato [62/76] Tensor_CP#s1 FIN ok 0.0s delta_ll=-0.0022
+2026-11-17T00:51:59 [ETAPA] Gana-Gato: modelo Tensor_CP#s1 listo (96.5%)
+2026-11-17T00:51:59 [MODELO] Gana-Gato [63/76] Tensor_CP#s2 INICIO
+2026-11-17T00:51:59 [MODELO] Gana-Gato [63/76] Tensor_CP#s2 FIN ok 0.0s delta_ll=-0.0030
+2026-11-17T00:51:59 [ETAPA] Gana-Gato: modelo Tensor_CP#s2 listo (96.5%)
+2026-11-17T00:51:59 [MODELO] Gana-Gato [64/76] Torch_MLP#s0 INICIO
+2026-11-17T00:52:00 [MODELO] Gana-Gato [64/76] Torch_MLP#s0 FIN ok 1.0s delta_ll=-0.0004
+2026-11-17T00:52:00 [ETAPA] Gana-Gato: modelo Torch_MLP#s0 listo (96.6%)
+2026-11-17T00:52:00 [MODELO] Gana-Gato [65/76] Torch_MLP#s1 INICIO
+2026-11-17T00:52:01 [MODELO] Gana-Gato [65/76] Torch_MLP#s1 FIN ok 0.8s delta_ll=-0.0004
+2026-11-17T00:52:01 [ETAPA] Gana-Gato: modelo Torch_MLP#s1 listo (96.6%)
+2026-11-17T00:52:01 [MODELO] Gana-Gato [66/76] Torch_MLP#s2 INICIO
+2026-11-17T00:52:01 [MODELO] Gana-Gato [66/76] Torch_MLP#s2 FIN ok 0.8s delta_ll=-0.0005
+2026-11-17T00:52:01 [ETAPA] Gana-Gato: modelo Torch_MLP#s2 listo (96.7%)
+2026-11-17T00:52:01 [MODELO] Gana-Gato [67/76] Torch_GRU#s0 INICIO
+2026-11-17T00:52:03 [MODELO] Gana-Gato [67/76] Torch_GRU#s0 FIN ok 1.2s delta_ll=-0.0013
+2026-11-17T00:52:03 [ETAPA] Gana-Gato: modelo Torch_GRU#s0 listo (96.7%)
+2026-11-17T00:52:03 [MODELO] Gana-Gato [68/76] Torch_GRU#s1 INICIO
+2026-11-17T00:52:04 [MODELO] Gana-Gato [68/76] Torch_GRU#s1 FIN ok 1.2s delta_ll=-0.0013
+2026-11-17T00:52:04 [ETAPA] Gana-Gato: modelo Torch_GRU#s1 listo (96.8%)
+2026-11-17T00:52:04 [MODELO] Gana-Gato [69/76] Torch_GRU#s2 INICIO
+2026-11-17T00:52:05 [MODELO] Gana-Gato [69/76] Torch_GRU#s2 FIN ok 1.2s delta_ll=-0.0020
+2026-11-17T00:52:05 [ETAPA] Gana-Gato: modelo Torch_GRU#s2 listo (96.8%)
+2026-11-17T00:52:05 [MODELO] Gana-Gato [70/76] Torch_LSTM#s0 INICIO
+2026-11-17T00:52:06 [MODELO] Gana-Gato [70/76] Torch_LSTM#s0 FIN ok 1.1s delta_ll=-0.0003
+2026-11-17T00:52:06 [ETAPA] Gana-Gato: modelo Torch_LSTM#s0 listo (96.9%)
+2026-11-17T00:52:06 [MODELO] Gana-Gato [71/76] Torch_LSTM#s1 INICIO
+2026-11-17T00:52:07 [MODELO] Gana-Gato [71/76] Torch_LSTM#s1 FIN ok 1.1s delta_ll=-0.0004
+2026-11-17T00:52:07 [ETAPA] Gana-Gato: modelo Torch_LSTM#s1 listo (96.9%)
+2026-11-17T00:52:07 [MODELO] Gana-Gato [72/76] Torch_LSTM#s2 INICIO
+2026-11-17T00:52:08 [MODELO] Gana-Gato [72/76] Torch_LSTM#s2 FIN ok 1.1s delta_ll=-0.0004
+2026-11-17T00:52:08 [ETAPA] Gana-Gato: modelo Torch_LSTM#s2 listo (97.0%)
+2026-11-17T00:52:08 [MODELO] Gana-Gato [73/76] Torch_LSTMCRF#s0 INICIO
+2026-11-17T00:52:16 [MODELO] Gana-Gato [73/76] Torch_LSTMCRF#s0 FIN ok 7.2s delta_ll=-0.0029
+2026-11-17T00:52:16 [ETAPA] Gana-Gato: modelo Torch_LSTMCRF#s0 listo (97.0%)
+2026-11-17T00:52:16 [MODELO] Gana-Gato [74/76] Torch_LSTMCRF#s1 INICIO
+2026-11-17T00:52:24 [MODELO] Gana-Gato [74/76] Torch_LSTMCRF#s1 FIN ok 8.1s delta_ll=-0.0033
+2026-11-17T00:52:24 [ETAPA] Gana-Gato: modelo Torch_LSTMCRF#s1 listo (97.0%)
+2026-11-17T00:52:24 [MODELO] Gana-Gato [75/76] Torch_LSTMCRF#s2 INICIO
+2026-11-17T00:52:31 [MODELO] Gana-Gato [75/76] Torch_LSTMCRF#s2 FIN ok 7.6s delta_ll=-0.0030
+2026-11-17T00:52:31 [ETAPA] Gana-Gato: modelo Torch_LSTMCRF#s2 listo (97.1%)
+2026-11-17T00:52:31 [MODELO] Gana-Gato [76/76] ElasticNet#s0 INICIO
+2026-11-17T00:52:32 [MODELO] Gana-Gato [76/76] ElasticNet#s0 FIN ok 0.5s delta_ll=-0.0257
+2026-11-17T00:52:32 [ETAPA] Gana-Gato: modelo ElasticNet#s0 listo (97.1%)
+2026-11-17T00:52:33 [ETAPA] Gana-Gato: backtest (97.1%)
+2026-11-17T00:52:33 [ETAPA] Gana-Gato: registro_N+1 (97.9%)
+2026-11-17T00:53:31 [ETAPA] Gana-Gato: guardar_modelos (98.3%)
+2026-11-17T00:53:31 [ETAPA] Gana-Gato: meta_reporte (98.6%)
+2026-11-17T00:53:34 [ETAPA] Gana-Gato: auditoria_profunda (99.0%)
+2026-11-17T00:53:35 [ETAPA] Gana-Gato: pruebas_extra (98.9%)
+2026-11-17T00:53:35 [ETAPA] Gana-Gato: graficas (99.3%)
+2026-11-17T00:53:36 [ETAPA] Gana-Gato: listo (100.0%)
+2026-11-17T00:53:36 [FIN] terminó normalmente | etapa: Gana-Gato: listo | duración 5896 s | CPU 24.6% · RAM 85.8% · VRAM 11.5% · GPU 45.0 °C · disco libre 124.9 GB

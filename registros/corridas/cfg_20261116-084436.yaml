@@ -1,0 +1,234 @@
+juegos:
+- Melate
+- Revancha
+- Revanchita
+- Melate-Retro
+- Chispazo
+- Tris
+- Gana-Gato
+data_dir: Data
+db: registros/auditoria_ejecuciones.db
+salida_dir: resultados
+tesis_dir: tesis_output
+auto_actualizar: true
+seed: 20260101
+alpha: 0.05
+version: 2.0-thesis
+significancia:
+  alpha_global: 0.05
+  multiple_testing: Benjamini-Hochberg
+  fdr_q: 0.05
+nulo_fisico:
+  dispositivo: auto
+forense:
+  B: 500
+  incluir_pesados: true
+  bootstrap:
+    B: 10000
+  entropia:
+    renyi:
+    - 0.5
+    - 2
+    - 3
+    permutacional:
+    - 3
+    - 4
+    - 5
+    - 6
+  dependencia:
+    mi_lags:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 10
+    - 20
+    - 50
+    te_lags:
+    - 1
+    - 2
+    - 3
+    - 5
+    cuantiles: 4
+  change_detection:
+    tolerancia_sorteos: 150
+nist_sp800_22:
+  activar: true
+  codificacion: paridad
+  B_mc: 200
+  bloques:
+  - 128
+  - 256
+  - 512
+  plantillas: 4
+dieharder:
+  activar: true
+  codificacion: paridad
+  B_mc: 200
+fisica_estadistica:
+  activar: true
+  B: 100
+  trios: true
+regimenes:
+  B_ms: 20
+  B_hsmm: 0
+  garch_B: 50
+persistir_payload: true
+capa3:
+  activar: true
+  B: 100
+  n_cal: 20000
+ensemble:
+  K_externo: 5
+  min_train: 0.4
+  B_boot: 1000
+  modelos: null
+metricas:
+  ganancia_informacion: true
+  reality_check: true
+  spa: true
+  estabilidad_binomial: true
+economia:
+  bolsa: 51600000
+  otros_boletos: 3000000
+  beta: null
+  impuesto: 0.0
+  n_boletos: 5
+  ancho_rejilla: 7
+validacion:
+  N: 1000
+  reps: 20
+  B: 40
+  alfa: 0.05
+  curvas:
+    reps: 30
+    tipos:
+    - sesgo
+    - deriva
+    - repeticion
+outliers:
+  n_calibracion: 100000
+  alpha_extremo: 0.01
+econometria:
+  B: 40
+modelos:
+  conjunto:
+  - Uniforme
+  - Frecuencia
+  - Frec_EWM
+  - Markov
+  - NaiveBayes_Forensic
+  - Shrink_Frec
+  - Hazard_Atraso
+  - Analogos_kNN
+  - LogReg
+  - LogReg_L1
+  - Ridge
+  - Lasso
+  - Poly_Drift
+  - DecisionTree_Rules
+  - RandomForest_Calibrated
+  - ExtraTrees_Calibrated
+  - GradBoost
+  - XGBoost
+  - KMeans_regimen
+  - GMM_Regime
+  - Agglomerative_Regime
+  - AR_lags
+  - VAR_Chambers
+  - HoltWinters_Drift
+  - SARIMAX_Session
+  - MLP
+  - LSTM
+  - GRU
+  - Transformer
+  - CNN1D
+  - Kalman_Drift
+  - HMM_Regime
+  - Hawkes_Point
+  - HierBayes_Session
+  - Tensor_CP
+  - Torch_MLP
+  - Torch_GRU
+  - Torch_LSTM
+  - Torch_LSTMCRF
+  - ElasticNet
+  backtest: 1000
+  refit_cada: 100
+  ventana: 1500
+  eta_hedge: 5.0
+  piso_hedge: 0.05
+  lambda_ensamble: 5.0
+  semillas: 3
+  backtest_auto: false
+persistir_modelos: false
+modelos_dir: modelos_entrenados
+produccion:
+  periodo_sorteos: 0
+  por_juego: {}
+  por_modelo: {}
+tesis:
+  n_sim_placebo: 200
+  potencia: 0.8
+pruebas_extra:
+  activar: true
+  B_cortes: 200
+caja_negra:
+  activar: true
+  carpeta: ''
+  intervalo_s: 30
+  umbral_ram_pct: 92
+  umbral_vram_pct: 95
+  umbral_temp_gpu: 83
+  quickedit_off: true
+gpu_y_avanzado:
+  dispositivo: cuda
+  precision: float32
+  fraccion_vram: 0.6
+  features_avanzadas: true
+  monte_carlo:
+    activar: false
+    n_sorteos: 2000000
+    n_posterior: 200000
+  auditoria_profunda:
+    activar: false
+    modelo: auto
+    ventana: 64
+    parche: 8
+    d_model: 64
+    cabezas: 4
+    capas: 2
+    zdim: 16
+    dropout: 0.0
+    beta: 1.0
+    lr: 0.001
+    lote: 1024
+    epocas: 12
+    paciencia: 3
+    n_sorteos_sinteticos: 20000000
+    n_calibracion: 5000
+    n_placebo: 20
+    n_potencia: 400
+    n_val: 2048
+    deltas:
+    - 0.25
+    - 0.5
+    - 1.0
+    - 2.0
+    - 3.0
+    - 5.0
+  wheeling:
+    boletos: 10
+    k_candidatos: 20
+    escenarios: 200000
+    escenarios_validacion: 400000
+    iteraciones: 3000
+    cadenas: 32
+    lam_popularidad: 0.5
+    pesos_nivel:
+      '3': 1.0
+      '4': 3.0
+      '5': 10.0
+      '6': 30.0
+    T0: 0.002
+    T1: 2.0e-05

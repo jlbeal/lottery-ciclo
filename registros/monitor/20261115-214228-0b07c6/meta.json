@@ -1,0 +1,38 @@
+{
+ "run_id": "20261115-214228-0b07c6",
+ "inicio": "2026-11-15T21:42:28",
+ "pid": 40644,
+ "python": "3.13.17",
+ "so": "Windows-11-10.0.26200-SP0",
+ "equipo": "DESKTOP-GJ7IHM7",
+ "cwd": "C:\\Users\\joeyl\\Desktop\\LotteryAi\\Melate AI",
+ "argv": [
+  "C:\\Users\\joeyl\\Desktop\\LotteryAi\\Melate AI\\lottery_master.py",
+  "--config",
+  "C:\\Users\\joeyl\\Desktop\\LotteryAi\\Melate AI\\registros\\corridas\\cfg_20261115-214220.yaml",
+  "--juegos",
+  "Melate",
+  "Revancha",
+  "Revanchita",
+  "Melate-Retro",
+  "Chispazo",
+  "Tris",
+  "Gana-Gato",
+  "--sin_auto_actualizar"
+ ],
+ "streamlit": false,
+ "hilo_principal": true,
+ "psutil": true,
+ "contexto": {
+  "juegos": [
+   "Melate",
+   "Revancha",
+   "Revanchita",
+   "Melate-Retro",
+   "Chispazo",
+   "Tris",
+   "Gana-Gato"
+  ]
+ },
+ "streamlit_session": null
+}
