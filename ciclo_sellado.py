@@ -32,7 +32,8 @@ import control_center as cc
 import games_spec as gs
 import multiplicidad as mp
 
-PROTOCOLO_DEF = {"modelos": ["Shrink_Frec#s0", "Frec_EWM#s0", "Markov#s0", "Ridge#s0", "Hawkes_Point#s0"], "control_uniforme": True, "B": 20000, "alpha": 0.05}
+PROTOCOLO_DEF = {"modelos": ["Shrink_Frec#s0", "Frec_EWM#s0", "Markov#s0", "Ridge#s0", "Hawkes_Point#s0"], "control_uniforme": True, "B": 20000, "alpha": 0.05,
+                 "sesiones_del_dia": False, "zona_utc": -6, "margen_min": 30}
 METODO_CONTROL = "control_uniforme"
 
 
@@ -42,8 +43,40 @@ def protocolo(cfg):
     p = dict(PROTOCOLO_DEF)
     p.update({k: v for k, v in (cfg.get("ciclo_sellado") or {}).items() if k in PROTOCOLO_DEF})
     p["modelos"] = [str(m) for m in p["modelos"]]
-    sha = hashlib.sha256(json.dumps({k: p[k] for k in ("modelos", "control_uniforme")}, sort_keys=True).encode()).hexdigest()[:12]
+    base = {k: p[k] for k in ("modelos", "control_uniforme")}
+    if p.get("sesiones_del_dia"):                                         # regla distinta => protocolo distinto (otro hash)
+        base["sesiones_del_dia"] = True
+    sha = hashlib.sha256(json.dumps(base, sort_keys=True).encode()).hexdigest()[:12]
     return p, sha
+
+
+def concursos_a_sellar(sp, draws, ahora, margen_min=30):
+    """Concursos que se sellan en esta corrida. Juegos de 1 sesión por día: solo el siguiente (ult+1).
+    Juegos con varias sesiones (Chispazo, Tris): todos los sorteos que faltan de ESE día (siguiente sesión … última), pero NUNCA un
+    sorteo cuya hora (menos `margen_min`) ya pasó si es hoy, porque podría estar ya sorteado y aún sin publicar en el CSV.
+    Devuelve (lista de concursos, fecha del primer concurso a sellar, concurso base = ult+1)."""
+    import datetime
+    ult = int(draws["concurso"].max()); ns = len(sp.sesiones)
+    return_base = ult + 1
+    if ns == 1 or "sesion" not in draws.columns or str(draws["sesion"].iloc[-1]) not in sp.sesiones:
+        return [return_base], None, return_base
+    idx_next = (list(sp.sesiones).index(str(draws["sesion"].iloc[-1])) + 1) % ns
+    f_last = draws["fecha"].max().date()
+    if idx_next > 0:
+        f_obj = f_last
+    else:
+        import descargar_sorteos as dl
+        dias, f_obj = dl.dias_de_sorteo(draws), f_last + datetime.timedelta(days=1)
+        for _ in range(8):
+            if f_obj.weekday() in dias:
+                break
+            f_obj += datetime.timedelta(days=1)
+    out = []
+    for i in range(idx_next, ns):
+        if f_obj == ahora.date() and sp.horas and sp.horas[i] * 60 <= ahora.hour * 60 + ahora.minute + int(margen_min):
+            continue
+        out.append(ult + 1 + (i - idx_next))
+    return out, f_obj, return_base
 
 
 def boleto_control(juego, concurso, seed=0):
@@ -68,7 +101,7 @@ def _ya_sellado(db, juego, concurso, metodo):
     return any(h["concurso_objetivo"] == int(concurso) and h["metodo"] == metodo for h in cc.historial_sellos(db, gs.spec(juego).clave))
 
 
-def ciclo(cfg, juegos, estados=None):
+def ciclo(cfg, juegos, estados=None, ahora=None):
     """Un paso del ciclo. `estados`: {juego: 'AL DÍA'|...}; si es None se calcula. Devuelve dict con evaluados, sellados, omitidos, errores."""
     import descargar_sorteos as dl
     db, data_dir, seed = cfg["db"], cfg["data_dir"], cfg.get("seed", 0)
@@ -84,22 +117,36 @@ def ciclo(cfg, juegos, estados=None):
             out["omitidos"].append((sp.clave, f"datos {est}: no se sella (podría no ser ex-ante); actualiza los CSV"))
             continue
         ult = cc.ultimo_concurso_csv(data_dir, sp.clave)
-        obj = ult + 1
-        metodos = list(proto["modelos"]) + ([METODO_CONTROL] if proto["control_uniforme"] else [])
-        for m in metodos:
+        objs, base = [ult + 1], ult + 1
+        if proto.get("sesiones_del_dia"):
             try:
-                if _ya_sellado(db, sp.clave, obj, m):
-                    out["omitidos"].append((sp.clave, f"{m}: ya sellado para el concurso {obj}"))
-                    continue
-                bol = boleto_control(sp.clave, obj, seed) if m == METODO_CONTROL else boleto_modelo(db, sp.clave, obj, m)
-                if bol is None:
-                    out["omitidos"].append((sp.clave, f"{m}: sin predicción pendiente para el concurso {obj}; corre --pronostico antes"))
-                    continue
-                s = cc.sellar_pronostico(db, sp.clave, obj, [bol], data_dir=data_dir, config_hash=psha, seed=seed, metodo=m, run_id=run,
-                                         nota="ciclo_sellado")
-                out["sellados"].append({"juego": sp.clave, "concurso": obj, "metodo": m, "boleto": bol, "sello_id": s["sello_id"], "ts_utc": s["ts_utc"]})
-            except Exception as e:                                           # un fallo no detiene a los demás métodos/juegos
-                out["errores"].append(f"{sp.clave}/{m}: {type(e).__name__}: {e}")
+                import datetime
+                tz = datetime.timezone(datetime.timedelta(hours=float(proto.get("zona_utc", -6))))
+                ah = ahora or datetime.datetime.now(tz)
+                objs, _, base = concursos_a_sellar(sp, gs.cargar_sorteos(sp, data_dir, estricto=False), ah, proto.get("margen_min", 30))
+                for o in range(base, (objs[0] if objs else base + 1)):          # sesiones de hoy que ya pasaron: se dicen, no se sellan
+                    out["omitidos"].append((sp.clave, f"concurso {o}: su hora de sorteo ya pasó o está muy cerca; no se sella (no sería ex-ante)"))
+            except Exception as e:
+                out["errores"].append(f"{sp.clave}/sesiones_del_dia: {type(e).__name__}: {e}")
+                objs, base = [ult + 1], ult + 1
+        metodos = list(proto["modelos"]) + ([METODO_CONTROL] if proto["control_uniforme"] else [])
+        for obj in objs:
+            for m in metodos:
+                try:
+                    if _ya_sellado(db, sp.clave, obj, m):
+                        out["omitidos"].append((sp.clave, f"{m}: ya sellado para el concurso {obj}"))
+                        continue
+                    # el boleto de un modelo es el de SU pronóstico del siguiente sorteo (base); se repite para los demás sorteos del día
+                    bol = boleto_control(sp.clave, obj, seed) if m == METODO_CONTROL else boleto_modelo(db, sp.clave, base, m)
+                    if bol is None:
+                        out["omitidos"].append((sp.clave, f"{m}: sin predicción pendiente para el concurso {base}; corre --pronostico antes"))
+                        continue
+                    nota = "ciclo_sellado" + ("" if obj == base or m == METODO_CONTROL else f"; boleto del pronóstico del concurso {base}")
+                    s = cc.sellar_pronostico(db, sp.clave, obj, [bol], data_dir=data_dir, config_hash=psha, seed=seed, metodo=m, run_id=run,
+                                             nota=nota)
+                    out["sellados"].append({"juego": sp.clave, "concurso": obj, "metodo": m, "boleto": bol, "sello_id": s["sello_id"], "ts_utc": s["ts_utc"]})
+                except Exception as e:                                       # un fallo no detiene a los demás métodos/juegos
+                    out["errores"].append(f"{sp.clave}/{m}: {type(e).__name__}: {e}")
     return out
 
 

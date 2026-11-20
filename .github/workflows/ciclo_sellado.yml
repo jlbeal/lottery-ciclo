@@ -1,7 +1,8 @@
 name: Ciclo sellado diario
 on:
   schedule:
-    - cron: "0 13 * * *"      # 13:00 UTC = 07:00 hora de Mexico (UTC-6); GitHub puede retrasarlo unos minutos
+    - cron: "17 12 * * *"     # 12:17 UTC = 06:17 hora de Mexico (UTC-6); minuto "raro" a proposito: las horas en punto se saltan/retrasan
+    - cron: "47 14 * * *"     # respaldo 08:47 hora de Mexico; es idempotente (no duplica sellos)
   workflow_dispatch: {}        # boton "Run workflow" para correrlo a mano
 permissions:
   contents: write
@@ -36,8 +37,15 @@ jobs:
         run: |
           git config user.name "ciclo-sellado-bot"
           git config user.email "ciclo-sellado-bot@users.noreply.github.com"
+          git status --short | head -20
           git add -A Data registros modelos_entrenados/produccion resultados/ciclo_sellado
-          if git diff --cached --quiet; then echo "Sin cambios"; else git commit -m "Ciclo sellado $(date -u +%F)"; git pull --rebase; git push; fi
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Ciclo sellado $(date -u +%F)"
+            git pull --rebase --autostash
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

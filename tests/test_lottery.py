@@ -5245,6 +5245,46 @@ class TestCicloSellado(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(w, "out", "informe_sellos.csv")))
         self.assertIn("Sin evidencia", inf["texto"])                       # 1 sorteo: no puede haber evidencia
 
+    def test_sesiones_del_dia_sella_todos_los_sorteos_pendientes_con_guarda_de_hora(self):
+        import datetime
+        import ciclo_sellado as cs
+        sp = gs.spec("Tris"); ns = len(sp.sesiones)
+        d = gs.simular_sorteos("Tris", ns * 14, seed=3, inicio="2026-01-01")      # días completos: el último sorteo es la sesión final
+        self.assertEqual(str(d["sesion"].iloc[-1]), sp.sesiones[-1])
+        f_sig = d["fecha"].max().date() + datetime.timedelta(days=1)
+        madrugada = datetime.datetime(f_sig.year, f_sig.month, f_sig.day, 6, 0)
+        objs, f, base = cs.concursos_a_sellar(sp, d, madrugada)
+        self.assertEqual(objs, [base + i for i in range(ns)])                      # todos los de hoy
+        self.assertEqual(f, f_sig)
+        tarde = datetime.datetime(f_sig.year, f_sig.month, f_sig.day, 16, 0)       # 13:00 y 15:00 ya pasaron; 17,19,21 faltan
+        objs2, _, base2 = cs.concursos_a_sellar(sp, d, tarde)
+        self.assertEqual(objs2, [base2 + 2, base2 + 3, base2 + 4])
+        casi = datetime.datetime(f_sig.year, f_sig.month, f_sig.day, 16, 45)       # 17:00 menos 30 min de margen: tampoco
+        self.assertEqual(cs.concursos_a_sellar(sp, d, casi)[0], [base2 + 3, base2 + 4])
+        dm = d.iloc[:-3]                                                            # a mitad del día anterior: siguen las sesiones de ese día
+        objs3, f3, b3 = cs.concursos_a_sellar(sp, dm, datetime.datetime(2020, 1, 1))
+        self.assertEqual(objs3, [b3, b3 + 1, b3 + 2])
+        sp1 = gs.spec("Melate"); d1 = gs.simular_sorteos("Melate", 20, seed=1, inicio="2026-01-01")
+        self.assertEqual(cs.concursos_a_sellar(sp1, d1, madrugada)[0], [int(d1["concurso"].max()) + 1])   # 1 sesión: solo el siguiente
+
+    def test_ciclo_con_sesiones_del_dia_repite_boleto_de_modelo_y_cambia_control(self):
+        cs, cfg, w = self._entorno()
+        cfg["ciclo_sellado"]["sesiones_del_dia"] = True
+        self.assertNotEqual(cs.protocolo(cfg)[1], cs.protocolo({"ciclo_sellado": {"modelos": ["ModeloA"], "control_uniforme": True}})[1])
+        import datetime
+        f = self.d_full["fecha"].max().date()
+        ahora = datetime.datetime(f.year, f.month, f.day, 5, 0)
+        r = cs.ciclo(cfg, ["Chispazo"], {"Chispazo": "AL DÍA"}, ahora=ahora)
+        self.assertEqual(r["errores"], [])
+        concursos = sorted({x["concurso"] for x in r["sellados"]})
+        self.assertGreaterEqual(len(concursos), 1)
+        mod = [x for x in r["sellados"] if x["metodo"] == "ModeloA"]
+        self.assertEqual(len({tuple(x["boleto"]) for x in mod}), 1)                 # mismo boleto del modelo en todos los sorteos
+        ctl = [x for x in r["sellados"] if x["metodo"] == "control_uniforme"]
+        if len(ctl) > 1:
+            self.assertGreater(len({tuple(x["boleto"]) for x in ctl}), 1)           # el control sí cambia por concurso
+        self.assertEqual(cs.ciclo(cfg, ["Chispazo"], {"Chispazo": "AL DÍA"}, ahora=ahora)["sellados"], [])   # idempotente
+
     def test_p_exacto_calibrado_bajo_el_nulo_y_potente_con_ventaja(self):
         import ciclo_sellado as cs
         rng = np.random.default_rng(1)
