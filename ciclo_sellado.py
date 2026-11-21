@@ -201,10 +201,14 @@ def tabla_informe(db, cfg, juegos=None):
         z = (tot - n * mu) / np.sqrt(n * var) if n * var > 0 else float("nan")
         sd = np.sqrt(var)
         n10 = (1.645 + 0.8416) ** 2 * var / (0.10 * mu) ** 2          # sorteos para detectar +10 % sobre lo esperado (aprox. normal, 80 % potencia)
+        n_efecto = {e: int(np.ceil((1.645 + 0.8416) ** 2 * var / (e * mu) ** 2)) for e in (0.05, 0.20, 0.30)}      # n ∝ 1/efecto²
+        cota = ((tot + 1.645 * np.sqrt(n * var)) / (n * mu) - 1.0) * 100 if mu > 0 else float("nan")          # cota sup. 95 % unilateral (normal)
         filas.append({"juego": j, "metodo": m, "tipo": "control" if m == METODO_CONTROL else "modelo", "n_sorteos": n,
                       "aciertos_total": tot, "esperado": round(n * mu, 3), "razon_obs_esp": round(tot / (n * mu), 3) if mu > 0 else np.nan,
                       "z": round(float(z), 3), "p_unilateral": p_exacto(j, ac, B, seed=int(hashlib.sha256(f"{j}|{m}".encode()).hexdigest()[:8], 16)),
-                      "sorteos_para_detectar_+10%": int(np.ceil(n10)), "sd_por_sorteo": round(float(sd), 3)})
+                      "sorteos_para_detectar_+10%": int(np.ceil(n10)), "sd_por_sorteo": round(float(sd), 3),
+                      "sorteos_+5%": n_efecto[0.05], "sorteos_+20%": n_efecto[0.20], "sorteos_+30%": n_efecto[0.30],
+                      "ventaja_max_compatible_%": round(float(cota), 1)})
     df = pd.DataFrame(filas)
     if len(df):
         df["q_BH"] = np.nan
@@ -228,7 +232,10 @@ def texto_veredicto(df, meta):
     else:
         t = ("Sin evidencia de ventaja sobre el azar bajo este protocolo con los sorteos sellados hasta ahora. La potencia es limitada "
              "(ver sorteos_para_detectar_+10%): ausencia de evidencia no demuestra que no exista ventaja.")
-    return " ".join([t] + av)
+    leyenda = ("Columnas sorteos_+5%/+10%/+20%/+30%: sorteos necesarios por método para detectar esa ventaja relativa (80 % de potencia, 5 % de falsas "
+               "alarmas, un solo contraste; con corrección por múltiples comparaciones hacen falta más). ventaja_max_compatible_%: cota superior "
+               "95 % de la ventaja relativa que los datos aún no permiten descartar; baja a medida que se acumulan sorteos.")
+    return " ".join([t] + av + [leyenda])
 
 
 def informe(db, cfg, juegos=None, salida_dir=None):
