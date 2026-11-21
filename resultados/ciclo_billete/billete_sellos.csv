@@ -1,0 +1,11 @@
+sello_id,ts_utc,juego,concurso,metodo,estado,sha256
+SELLOB-mayor-4037-control_uniforme-ac1eebd3,2026-11-21T20:01:42Z,mayor,4037,control_uniforme,SELLADO,ac1eebd3bd148a942411afb5a24785d0eb24ac4df85eb29bfa5518733cc9ef82
+SELLOB-mayor-4037-control_uniforme_b-c8f6cea1,2026-11-21T20:01:42Z,mayor,4037,control_uniforme_b,SELLADO,c8f6cea1f902b81400f093bfeffe3f0008e49fabdea93f4db57ac4a84b9a4cc5
+SELLOB-mayor-4037-frec_digitos-43631bc6,2026-11-21T20:01:42Z,mayor,4037,frec_digitos,SELLADO,43631bc658259fbc18dcdc385eaf34ead77ca942751560ebda32d27515786a0e
+SELLOB-mayor-4037-frio_digitos-cd1b3a05,2026-11-21T20:01:42Z,mayor,4037,frio_digitos,SELLADO,cd1b3a0598053c705cc8dac09f8b204d098886087c1be6d6c5ca846721b97291
+SELLOB-mayor-4037-repite_ultimo-8b630763,2026-11-21T20:01:42Z,mayor,4037,repite_ultimo,SELLADO,8b630763e1dd9ee54338397bbead13a1bfaf1faa3f4160a7a01a2d93354c4fb6
+SELLOB-zodiaco-1769-control_uniforme-f6727021,2026-11-21T20:01:42Z,zodiaco,1769,control_uniforme,SELLADO,f672702131f5fa0af7166f7ddf28e3e1361ca4b85677d5d8ff2208bc99e41b95
+SELLOB-zodiaco-1769-control_uniforme_b-40d2787c,2026-11-21T20:01:42Z,zodiaco,1769,control_uniforme_b,SELLADO,40d2787ca228ad7e57f8b46f083660971ba4041b06cb1e95beee59ee370f5ece
+SELLOB-zodiaco-1769-frec_digitos-f6173139,2026-11-21T20:01:42Z,zodiaco,1769,frec_digitos,SELLADO,f6173139bd9deefd8c44af24c5ec290b558271d4e0ee16f2f9336a2750b91135
+SELLOB-zodiaco-1769-frio_digitos-041bc8b7,2026-11-21T20:01:42Z,zodiaco,1769,frio_digitos,SELLADO,041bc8b706e203ffd122467f37e5e3cb5ec753f7dd20f89f2d64b3f536a0d68a
+SELLOB-zodiaco-1769-repite_ultimo-6be4e0a2,2026-11-21T20:01:42Z,zodiaco,1769,repite_ultimo,SELLADO,6be4e0a2f363b4eb6be1f4d44f9bf639fc134a3f2409875057f6fcb16296bbf5

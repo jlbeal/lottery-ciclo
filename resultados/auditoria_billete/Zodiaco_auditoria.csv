@@ -1,0 +1,37 @@
+familia,prueba,n,estadistico,p_analitico,p,detalle,q_BH,senal
+digitos,principal: primero: chi2 dígito pos1,437,8.423340961098399,,0.49210947478962597,"obs=[50, 33, 47, 48, 47, 48, 41, 47, 32, 44]",0.590531369747551,False
+digitos,principal: primero: chi2 dígito pos2,437,17.485125858123567,,0.04163925583815429,"obs=[32, 38, 47, 43, 33, 50, 39, 55, 40, 60]",0.18581418581418582,False
+digitos,principal: primero: chi2 dígito pos3,437,5.448512585812357,,0.7935902351853634,"obs=[44, 44, 40, 38, 48, 45, 36, 48, 41, 53]",0.875663669379184,False
+digitos,principal: primero: chi2 dígito pos4,437,17.393592677345538,,0.04289748354779819,"obs=[34, 49, 44, 65, 37, 38, 51, 40, 38, 41]",0.18581418581418582,False
+digitos,"principal: primero: chi2 dígitos agrupados (pos 1,2,3,4)",1748,12.846681922196794,,0.16966734871080835,"obs=[160, 164, 178, 194, 165, 181, 167, 190, 151, 198]",0.38175153459931876,False
+terminaciones,principal: primero: chi2 últimas 2 cifras (MC),437,103.27459954233409,,0.366126774645071,esperado/celda=4.37,0.48816903286009466,False
+independencia,principal: primero: autocorrelación lag-1 sorteos consecutivos (perm.),437,0.0055805098741674684,,0.9060187962407519,r=0.006,0.927340115774612,False
+independencia,principal: primero: Ljung-Box h=10,437,11.424954509086993,,0.32538198369358134,p asintótico chi2(10),0.48368787780905353,False
+repetidos,"principal: pares de números idénticos (cola superior, MC)",437,10.0,,0.4819036192761448,"obs=10 esp=9.53; P(menos o igual)=0.643; repetidos: 01162x2, 00306x2, 05597x2, 05509x2, 04794x2, 05942x2, 08666x2, 03339x2, 00982x2, 00786x2",0.590531369747551,False
+nist,principal: primero: NIST frequency,4197,,0.05367116442893118,0.04795204795204795,p analítico=0.0537; bits=4197,0.18581418581418582,False
+nist,principal: primero: NIST block_frequency_128,4197,,0.17946653430177906,0.19480519480519481,p analítico=0.1795; bits=4197,0.4125286478227655,False
+nist,principal: primero: NIST runs,4197,,0.3808433697903887,0.38161838161838163,p analítico=0.3808; bits=4197,0.4906522049379193,False
+nist,principal: primero: NIST longest_run,4197,,0.1363251051090621,0.14885114885114886,p analítico=0.1363; bits=4197,0.3810453258853741,False
+nist,principal: primero: NIST cusum_adelante,4197,,0.06890912373686525,0.060939060939060936,p analítico=0.0689; bits=4197,0.18581418581418582,False
+nist,principal: primero: NIST cusum_atras,4197,,0.08319350724030722,0.07292707292707293,p analítico=0.0832; bits=4197,0.20195189425958657,False
+nist,principal: primero: NIST approx_entropy_m2,4197,,0.25955927373349774,0.24775224775224775,p analítico=0.2596; bits=4197,0.4694253115305747,False
+nist,principal: primero: NIST serial_m3_d1,4197,,0.2854688410143157,0.27672327672327673,p analítico=0.2855; bits=4197,0.47438276009704583,False
+nist,principal: primero: NIST serial_m3_d2,4197,,0.7134648474581693,0.6923076923076923,p analítico=0.7135; bits=4197,0.8039702233250621,False
+digitos,todos los premios con número (3059): primero: chi2 dígito pos1,3059,13.08564890487087,,0.15876888578557255,"obs=[278, 277, 314, 296, 316, 318, 312, 333, 332, 283]",0.3810453258853741,False
+digitos,todos los premios con número (3059): primero: chi2 dígito pos2,3059,12.085322000653807,,0.2085418962543356,"obs=[308, 290, 282, 286, 294, 304, 308, 348, 310, 329]",0.4170837925086712,False
+digitos,todos los premios con número (3059): primero: chi2 dígito pos3,3059,4.174239947695325,,0.8995745580650258,"obs=[298, 308, 315, 306, 299, 295, 284, 323, 317, 314]",0.927340115774612,False
+digitos,todos los premios con número (3059): primero: chi2 dígito pos4,3059,5.351095129127166,,0.8026916969309187,"obs=[311, 293, 286, 326, 311, 324, 310, 308, 291, 299]",0.875663669379184,False
+digitos,"todos los premios con número (3059): primero: chi2 dígitos agrupados (pos 1,2,3,4)",12236,11.139588100686497,,0.2662621488487865,"obs=[1195, 1168, 1197, 1214, 1220, 1241, 1214, 1312, 1250, 1225]",0.47438276009704583,False
+terminaciones,todos los premios con número (3059): primero: chi2 últimas 2 cifras (MC),3059,104.55017979731937,,0.3489302139572086,esperado/celda=30.59,0.48368787780905353,False
+terminaciones,todos los premios con número (3059): primero: chi2 últimas 3 cifras (MC),3059,1015.8610657077477,,0.34933013397320534,esperado/celda=3.06,0.48368787780905353,False
+nist,todos los premios con número (3059): primero: NIST frequency,29283,,0.01102092340720598,0.016983016983016984,p analítico=0.0110; bits=29283,0.15584415584415587,False
+nist,todos los premios con número (3059): primero: NIST block_frequency_128,29283,,0.061519487259700634,0.061938061938061936,p analítico=0.0615; bits=29283,0.18581418581418582,False
+nist,todos los premios con número (3059): primero: NIST runs,29283,,0.020461068875706607,0.024975024975024976,p analítico=0.0205; bits=29283,0.15584415584415587,False
+nist,todos los premios con número (3059): primero: NIST longest_run,29283,,0.3295108049838265,0.3086913086913087,p analítico=0.3295; bits=29283,0.48368787780905353,False
+nist,todos los premios con número (3059): primero: NIST cusum_adelante,29283,,0.015678787242323695,0.01898101898101898,p analítico=0.0157; bits=29283,0.15584415584415587,False
+nist,todos los premios con número (3059): primero: NIST cusum_atras,29283,,0.01799443834912616,0.025974025974025976,p analítico=0.0180; bits=29283,0.15584415584415587,False
+nist,todos los premios con número (3059): primero: NIST approx_entropy_m2,29283,,0.008219837730292681,0.01098901098901099,p analítico=0.0082; bits=29283,0.15584415584415587,False
+nist,todos los premios con número (3059): primero: NIST serial_m3_d1,29283,,0.006850880905211167,0.00999000999000999,p analítico=0.0069; bits=29283,0.15584415584415587,False
+nist,todos los premios con número (3059): primero: NIST serial_m3_d2,29283,,0.34380373508783035,0.3306693306693307,p analítico=0.3438; bits=29283,0.48368787780905353,False
+signo,principal: chi2 uniformidad de los 12 signos,437,5.077803203661328,,0.927340115774612,"obs={'ARIES': 38, 'TAURO': 38, 'GEMINIS': 36, 'CANCER': 36, 'LEO': 31, 'VIRGO': 38, 'LIBRA': 38, 'ESCORPION': 30, 'SAGITARIO': 30, 'CAPRICORNIO': 43, 'ACUARIO': 40, 'PISCIS': 39}",0.927340115774612,False
+signo,"principal: mismo signo en sorteos consecutivos (binomial, p=1/12)",436,25.0,,0.05584115060757351,obs=25 esp=36.3,0.18581418581418582,False
