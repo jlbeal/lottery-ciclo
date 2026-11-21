@@ -189,7 +189,7 @@ def tabla_informe(db, cfg, juegos=None):
         with adb.conectar(db) as con:
             r = con.execute("SELECT payload_json FROM sellos WHERE sello_id=?", (h["sello_id"],)).fetchone()
         P = json.loads(r["payload_json"])
-        if P.get("nota") != "ciclo_sellado" or len(h["boletos"]) != 1:
+        if not str(P.get("nota", "")).startswith("ciclo_sellado") or len(h["boletos"]) != 1:   # incluye "ciclo_sellado; boleto del pronóstico del concurso N"
             continue
         protos.add(P.get("config_hash"))
         grupos.setdefault((h["juego"], h["metodo"]), []).append(h["aciertos"][0])
