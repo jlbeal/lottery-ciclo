@@ -17,6 +17,7 @@ Todo es NumPy/SciPy; sin dependencias nuevas.
 import math
 
 import numpy as np
+import multiplicidad as _mp
 import pandas as pd
 from scipy import stats
 
@@ -47,17 +48,8 @@ def ww_rachas(x):
 
 
 def _bh(p):
-    p = np.asarray(p, float)
-    ok = np.isfinite(p)
-    q = np.full(len(p), np.nan)
-    if ok.any():
-        pp = p[ok]
-        m = len(pp)
-        o = np.argsort(pp)
-        qq = np.empty(m)
-        qq[o] = np.minimum.accumulate((pp[o] * m / (np.arange(m) + 1))[::-1])[::-1]
-        q[ok] = np.clip(qq, 0, 1)
-    return q
+    """Benjamini-Hochberg. Delega en `multiplicidad.bh_q` (fuente única; equivalencia verificada por pruebas)."""
+    return _mp.bh_q(p)
 
 
 def rachas_por_esfera(draws, sp, alpha=0.05):

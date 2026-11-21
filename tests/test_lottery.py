@@ -4890,8 +4890,22 @@ class TestFase1NucleoCientifico(unittest.TestCase):
         tabla = pd.DataFrame([{"hipotesis": "sesion[1,15]", "tipo": "sesion", "estado": "EXPLORATORIA_PENDIENTE"},
                               {"hipotesis": "frecuencia[8]", "tipo": "frecuencia", "estado": "DESCARTADA"}])
         out = ab.atribuciones_para_motor(d, "Tris", tabla, {"B": 49})
-        self.assertEqual(out["sesion[1,15]"]["estado"], "NO_EVALUADA")
+        self.assertEqual(out["sesion[1,15]"]["estado"], "NO_EVALUADA")          # 200 sorteos / 5 sesiones = 40 < mínimo
+        self.assertIn("sorteos de la sesión", out["sesion[1,15]"]["motivo"])
         self.assertNotIn("frecuencia[8]", out)                                 # descartada: no se gasta atribución
+
+    def test_atribucion_de_sesion_usa_solo_sorteos_de_esa_sesion(self):
+        import atribucion_sesgo as ab
+        d = gs.simular_sorteos("Tris", 600, seed=2)                            # 5 sesiones -> 120 por sesión
+        r = ab.atribuir_sesion(d, "Tris", 1, 15, cfg={"B": 99, "min_sorteos_por_nivel": 30, "n_epocas": 3}, seed=1)
+        self.assertNotEqual(r["estado"], "NO_EVALUADA")
+        self.assertEqual(r["inferencia"], "ASOCIACION")
+        self.assertIn("n=120", r["alcance"])
+        self.assertNotEqual(r.get("factor"), "sesion")                          # el factor sesión es constante dentro de la sesión
+        tabla = pd.DataFrame([{"hipotesis": "sesion[1,15]", "tipo": "sesion", "estado": "EXPLORATORIA_PENDIENTE"}])
+        out = ab.atribuciones_para_motor(d, "Tris", tabla, {"B": 99, "min_sorteos_por_nivel": 30, "n_epocas": 3})
+        self.assertEqual(out["sesion[1,15]"]["alcance"], r["alcance"])
+        self.assertEqual(ab.atribuir_sesion(d, "Tris", 9, 1)["estado"], "NO_EVALUADA")
 
 
 class TestFase2LaboratorioFalsosPositivos(unittest.TestCase):
@@ -6001,6 +6015,30 @@ class TestSelladoBillete(unittest.TestCase):
         self.assertTrue(r["errores"])
         self.assertEqual(len(sb.cargar_historial(self.w, "zodiaco")), antes)
 
+    def test_reauditar_corre_omite_si_es_reciente_y_acumula_historial(self):
+        sb = self.sb
+        salida = os.path.join(self.w, "aud")
+        ahora = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
+        r = sb.reauditar(self.w, salida, ahora=ahora, B=200, B_nist=30)
+        self.assertEqual(sorted(r["corrio"]), ["mayor", "zodiaco"])          # superior no tiene historial en este escenario
+        for f in ("Mayor_auditoria.md", "Zodiaco_auditoria.md", "auditoria_billete_historial.csv"):
+            self.assertTrue(os.path.exists(os.path.join(salida, f)), f)
+        r2 = sb.reauditar(self.w, salida, ahora=ahora + datetime.timedelta(days=10), B=200, B_nist=30)
+        self.assertIn("última re-auditoría", r2["omitido"])
+        r3 = sb.reauditar(self.w, salida, ahora=ahora + datetime.timedelta(days=30), B=200, B_nist=30)
+        self.assertEqual(sorted(r3["corrio"]), ["mayor", "zodiaco"])
+        h = pd.read_csv(os.path.join(salida, "auditoria_billete_historial.csv"))
+        self.assertEqual(len(h), 4)
+        self.assertEqual(r.get("omitido"), None)
+
+    def test_historial_a_csv_zodiaco_conserva_signo_y_secundarios(self):
+        sb = self.sb
+        p = os.path.join(self.w, "z.csv")
+        n = sb.historial_a_csv_auditoria("zodiaco", self.w, p)
+        d = pd.read_csv(p, dtype=str)
+        self.assertEqual(len(d), n * 7)
+        self.assertEqual((d["tipo"] == "principal").sum(), n)
+
     def test_convertir_lectura_zodiaco_y_mayor(self):
         sb = self.sb
         p = os.path.join(self.w, "z.csv")
@@ -6009,6 +6047,65 @@ class TestSelladoBillete(unittest.TestCase):
         d = sb.convertir_lectura("zodiaco", p)
         self.assertEqual(d.iloc[0]["primero"], "0007")
         self.assertEqual(d.iloc[0]["otros"], "1197:GEMINIS")
+
+
+class TestBHUnificado(unittest.TestCase):
+    @staticmethod
+    def _ref_forensics(p):                       # copia congelada del algoritmo previo de forensics.bh_qvalues / pruebas_extra._bh
+        p = np.asarray(p, float)
+        ok = ~np.isnan(p)
+        q = np.full_like(p, np.nan)
+        if ok.sum() == 0:
+            return q
+        pv = p[ok]
+        o = np.argsort(pv)
+        r = pv[o] * len(pv) / (np.arange(len(pv)) + 1)
+        r = np.minimum.accumulate(r[::-1])[::-1]
+        out = np.empty_like(pv)
+        out[o] = np.clip(r, 0, 1)
+        q[ok] = out
+        return q
+
+    @staticmethod
+    def _ref_gpu(p):                             # copia congelada del algoritmo previo de gpu_montecarlo.bh_qvalores (sin NaN)
+        p = np.asarray(p, float)
+        m = len(p)
+        if m == 0:
+            return p
+        o = np.argsort(p)
+        q = np.empty(m)
+        q[o] = np.minimum.accumulate((p[o] * m / (np.arange(m) + 1))[::-1])[::-1]
+        return np.clip(q, 0, 1)
+
+    def test_equivalencia_numerica_con_los_algoritmos_previos(self):
+        import forensics, pruebas_extra, gpu_montecarlo, multiplicidad
+        rng = np.random.default_rng(0)
+        casos = [rng.random(n) for n in (1, 2, 7, 50, 300)]
+        casos += [np.round(rng.random(40), 1), np.zeros(5), np.ones(5), np.array([0.5]), np.array([])]
+        for p in casos:
+            np.testing.assert_allclose(forensics.bh_qvalues(p), self._ref_forensics(p), equal_nan=True, rtol=0, atol=1e-15)
+            np.testing.assert_allclose(pruebas_extra._bh(p), self._ref_forensics(p), equal_nan=True, rtol=0, atol=1e-15)
+            np.testing.assert_allclose(gpu_montecarlo.bh_qvalores(p), self._ref_gpu(p), equal_nan=True, rtol=0, atol=1e-15)
+            np.testing.assert_allclose(multiplicidad.bh_q(p), self._ref_forensics(p), equal_nan=True, rtol=0, atol=1e-15)
+        for _ in range(20):                      # con NaN: forensics/pruebas_extra idénticos a lo previo
+            p = rng.random(30)
+            p[rng.random(30) < 0.2] = np.nan
+            np.testing.assert_allclose(forensics.bh_qvalues(p), self._ref_forensics(p), equal_nan=True, rtol=0, atol=1e-15)
+            np.testing.assert_allclose(pruebas_extra._bh(p), self._ref_forensics(p), equal_nan=True, rtol=0, atol=1e-15)
+
+    def test_gpu_ignora_nan_en_vez_de_contaminar(self):
+        import gpu_montecarlo
+        q = gpu_montecarlo.bh_qvalores(np.array([0.01, np.nan, 0.04]))
+        self.assertTrue(np.isnan(q[1]))
+        np.testing.assert_allclose(q[[0, 2]], [0.02, 0.04])                   # m=2, no 3
+
+    def test_una_sola_implementacion_de_bh(self):
+        import re as _re
+        base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for f in ("forensics.py", "pruebas_extra.py", "gpu_montecarlo.py"):
+            with open(os.path.join(base, f), encoding="utf-8") as fh:
+                txt = fh.read()
+            self.assertNotIn("np.minimum.accumulate", txt, f"{f} aún tiene una copia propia de BH")
 
 
 if __name__ == "__main__":

@@ -15,6 +15,7 @@ referencia para decidir.
 import time
 
 import numpy as np
+import multiplicidad as _mp
 import pandas as pd
 from scipy import special
 
@@ -86,15 +87,9 @@ def pvalor_empirico(obs, nulo):
 
 
 def bh_qvalores(p):
-    """Benjamini-Hochberg: q_i = min_{j>=i} p_(j) m / j (monótono)."""
-    p = np.asarray(p, float)
-    m = len(p)
-    if m == 0:
-        return p
-    o = np.argsort(p)
-    q = np.empty(m)
-    q[o] = np.minimum.accumulate((p[o] * m / (np.arange(m) + 1))[::-1])[::-1]
-    return np.clip(q, 0, 1)
+    """Benjamini-Hochberg: q_i = min_{j>=i} p_(j) m / j (monótono). Delega en `multiplicidad.bh_q` (fuente única).
+    Diferencia deliberada: los NaN se ignoran (no cuentan en m); antes entraban al ordenamiento y contaminaban a los demás."""
+    return _mp.bh_q(p)
 
 
 def posterior_dirichlet_jerarquico(C, sp, be, S=200_000, n_grilla=60, seed=0, nivel=0.95, chunk=200_000):

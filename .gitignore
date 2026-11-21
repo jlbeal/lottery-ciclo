@@ -13,6 +13,8 @@ modelos_entrenados/*
 # Resultados: solo el informe del ciclo sellado
 resultados/*
 !resultados/ciclo_sellado/
+!resultados/ciclo_billete/
+!resultados/auditoria_billete/
 # Copias de seguridad de CSV que genera --actualizar en cada corrida (inflarian el repositorio)
 Data/backup/
 

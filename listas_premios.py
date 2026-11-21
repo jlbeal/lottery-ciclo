@@ -244,6 +244,20 @@ def _col(x):
     return int(round((x - _X0) / _PASO))
 
 
+_DESV_ETIQ = 13.0      # las etiquetas de signo quedan ~13 pt a la derecha del inicio de la columna de números
+
+
+def _fase(words):
+    """Fase (x0 mod paso) de la rejilla de columnas de ESTE PDF: media circular de las x0 de los números chicos de la lista.
+    La mayoría de los PDFs tiene fase ~1; algunos (p. ej. zodiaco1471/1705/1709/1732/1738) están desplazados ~29 pt."""
+    import math
+    xs = [w["x0"] for w in words if re.fullmatch(r"\d{4}", w["text"]) and w["size"] < 12]
+    if len(xs) < 20:
+        return None
+    a = [2 * math.pi * (x % _PASO) / _PASO for x in xs]
+    return (math.atan2(sum(map(math.sin, a)), sum(map(math.cos, a))) * _PASO / (2 * math.pi)) % _PASO
+
+
 def leer_zodiaco(pdf_path):
     """Un PDF del Zodiaco -> (fila de control, lista de premios principales).
     Principales: 1 de letra ~30 (tipo 'principal') y 6 de letra ~28 (tipo 'secundario'), números de 4 cifras con su signo.
@@ -259,7 +273,13 @@ def leer_zodiaco(pdf_path):
     top = [w for w in cuatro if w["size"] >= 29]
     sec = [w for w in cuatro if 25 <= w["size"] < 29]
     aprox = {w["text"] for w in cuatro if 19 <= w["size"] < 25}
-    etiquetas = sorted((_col(w["x0"]), w["top"], w["text"]) for w in words
+    fase = _fase(words)
+    if fase is None:                                                   # sin rejilla medible: se usa la constante histórica
+        col_num = col_et = _col
+    else:
+        col_num = lambda x: int(round((x - fase) / _PASO))
+        col_et = lambda x: int(round((x - fase - _DESV_ETIQ) / _PASO))
+    etiquetas = sorted((col_et(w["x0"]), w["top"], w["text"]) for w in words
                        if w["text"] in SIGNOS and w["size"] <= 7.5 and 130 < w["top"] < 1050)
     nota = []
     if len(top) != 1 or len(sec) != 6:
@@ -273,8 +293,8 @@ def leer_zodiaco(pdf_path):
         nota.append("orden_de_signos_inesperado")
     filas = []
     for tipo, lista in (("principal", top), ("secundario", sec)):
-        for w in sorted(lista, key=lambda w: (_col(w["x0"]), w["top"])):
-            prev = [e for e in etiquetas if (e[0], e[1]) <= (_col(w["x0"]), w["top"])]
+        for w in sorted(lista, key=lambda w: (col_num(w["x0"]), w["top"])):
+            prev = [e for e in etiquetas if (e[0], e[1]) <= (col_num(w["x0"]), w["top"])]
             filas.append(dict(tipo=tipo, numero=w["text"], signo=prev[-1][2] if prev else None))
     if any(f["signo"] is None for f in filas):
         nota.append("signo_no_asignado")

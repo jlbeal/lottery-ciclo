@@ -303,10 +303,35 @@ def evento_de_hipotesis(draws, sp, tipo, nombre):
     return None
 
 
+MIN_SORTEOS_SESION = 60
+
+
+def atribuir_sesion(draws, sp, s, k, nombre=None, cfg=None, registros=None, seed=0, B=None, alpha=0.05):
+    """Atribución de la hipótesis sesion[s,k] (P(k | sesión s) != p0). El suceso solo existe DENTRO de la sesión s, así que los factores
+    (época, día, máquina, conjunto, operador) se prueban únicamente entre los sorteos de esa sesión; el factor 'sesion' queda constante
+    (no se atribuye a sí mismo). Devuelve el resumen del hallazgo, o NO_EVALUADA con el motivo si hay pocos sorteos."""
+    sp = gs.spec(sp)
+    d = draws.reset_index(drop=True)
+    nombres = list(sp.sesiones)
+    base = {"estado": "NO_EVALUADA", "factor": None, "p_holm": None, "confundido_con": [], "inferencia": "ASOCIACION"}
+    if not (0 <= int(s) < len(nombres)) or "sesion" not in d.columns:
+        return {**base, "motivo": "la sesión no existe en los datos o los sorteos no traen la columna 'sesion'"}
+    sub = d[d["sesion"].astype(str) == str(nombres[int(s)])].reset_index(drop=True)
+    if len(sub) < MIN_SORTEOS_SESION:
+        return {**base, "motivo": f"solo {len(sub)} sorteos de la sesión {nombres[int(s)]} (< {MIN_SORTEOS_SESION}); no se atribuye"}
+    Y = gs.indicadores(sub, sp)
+    if not (0 <= int(k) < Y.shape[1]):
+        return {**base, "motivo": "salida fuera de rango"}
+    r = atribuir_evento(sub, sp, Y[:, int(k)], nombre or f"sesion[{s},{k}]", cfg, registros, seed, B, alpha)
+    res = dict(r["resumen_hallazgo"])
+    res["alcance"] = f"solo sorteos de la sesión {nombres[int(s)]} (n={len(sub)})"
+    return res
+
+
 def atribuciones_para_motor(draws, sp, tabla_motor, cfg=None, registros=None, seed=0, B=None, alpha=0.05, solo_no_descartadas=True):
     """
     Una atribución INDEPENDIENTE por cada hipótesis candidata del motor (frecuencia/par). Devuelve {hipotesis: resumen_hallazgo}.
-    Las de tipo no mapeable a un evento quedan 'NO_EVALUADA' (nunca heredan la atribución de otro hallazgo).
+    sesion[s,k] se atribuye solo con los sorteos de esa sesión (`atribuir_sesion`). Las de tipo no mapeable a un evento (ventana/omnibus) quedan 'NO_EVALUADA' (nunca heredan la atribución de otro hallazgo).
     """
     out = {}
     if tabla_motor is None or not len(tabla_motor):
@@ -316,6 +341,12 @@ def atribuciones_para_motor(draws, sp, tabla_motor, cfg=None, registros=None, se
         if solo_no_descartadas and str(r.get("estado")) == "DESCARTADA":
             continue
         ev = evento_de_hipotesis(draws, sp, r.get("tipo"), nom)
+        if ev is None and str(r.get("tipo")) == "sesion":
+            import re
+            m = re.match(r"^sesion\[(\d+),(\d+)\]$", nom)
+            if m:
+                out[nom] = atribuir_sesion(draws, sp, int(m.group(1)), int(m.group(2)), nom, cfg, registros, seed, B, alpha)
+                continue
         if ev is None:
             out[nom] = {"estado": "NO_EVALUADA", "factor": None, "p_holm": None, "confundido_con": [], "inferencia": "ASOCIACION",
                         "motivo": f"el tipo '{r.get('tipo')}' no define un evento binario único"}

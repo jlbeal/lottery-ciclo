@@ -20,6 +20,7 @@ import traceback
 from dataclasses import dataclass, field
 
 import numpy as np
+import multiplicidad as _mp
 import pandas as pd
 from scipy import stats
 from scipy.special import erfc
@@ -680,19 +681,8 @@ def pvalor_mc(z, obs, cola):
 
 
 def bh_qvalues(p):
-    p = np.asarray(p, float)
-    ok = ~np.isnan(p)
-    q = np.full_like(p, np.nan)
-    if ok.sum() == 0:
-        return q
-    pv = p[ok]
-    o = np.argsort(pv)
-    r = pv[o] * len(pv) / (np.arange(len(pv)) + 1)
-    r = np.minimum.accumulate(r[::-1])[::-1]
-    out = np.empty_like(pv)
-    out[o] = np.clip(r, 0, 1)
-    q[ok] = out
-    return q
+    """Benjamini-Hochberg. Delega en `multiplicidad.bh_q` (fuente única; equivalencia verificada por pruebas)."""
+    return _mp.bh_q(p)
 
 
 def correr_forense(draws, sp, B=100, seed=0, incluir_pesados=True, db=audit_db.DB_DEFECTO, verbose=False):

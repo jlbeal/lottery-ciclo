@@ -1041,6 +1041,10 @@ def main(argv=None):
                     help="informe estadístico exacto del desempeño de los sellos evaluados contra el azar (resultados/ciclo_sellado/)")
     ap.add_argument("--ciclo_billete", action="store_true",
                     help="Superior/Mayor/Zodiaco: baja la lista de premios nueva, evalúa sellos y sella números ex-ante (Data/billete, registros/ DB)")
+    ap.add_argument("--auditoria_billete", action="store_true",
+                    help="re-audita (uniformidad/independencia/NIST) el historial de Superior, Mayor y Zodiaco si la última tiene >= 28 días "
+                         "(resultados/auditoria_billete/); con --forzar_auditoria_billete siempre")
+    ap.add_argument("--forzar_auditoria_billete", action="store_true", help="con --auditoria_billete: corre aunque no hayan pasado 28 días")
     ap.add_argument("--informe_billete", action="store_true",
                     help="informe estadístico de los sellos de billete evaluados contra el azar (resultados/ciclo_billete/)")
     ap.add_argument("--auditoria_loteria", metavar="CSV",
@@ -1159,6 +1163,12 @@ def main(argv=None):
             import ciclo_sellado as cs
             r = cs.informe(cfg["db"], cfg, juegos, os.path.join(cfg["salida_dir"], "ciclo_sellado"))
             print(r["md"])
+            return
+        if a.auditoria_billete:
+            import sellado_billete as sb
+            r = sb.reauditar(os.path.join(cfg["data_dir"], "billete"), os.path.join(cfg["salida_dir"], "auditoria_billete"),
+                             forzar=a.forzar_auditoria_billete)
+            print(r["omitido"] or f"re-auditado: {r['corrio']}")
             return
         if a.ciclo_billete or a.informe_billete:
             import sellado_billete as sb

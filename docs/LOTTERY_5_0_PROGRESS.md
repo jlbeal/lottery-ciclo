@@ -31,8 +31,8 @@ Ver sección 5 del baseline. Hallazgo nuevo durante la Fase 1: las tres pruebas 
 - Los hallazgos omnibus (scan, CRT, Ising, wavelet, TDA, EVT, KernelCPD...) quedan con atribución `NO_EVALUADA`: no hay un evento binario único que explicar; no se inventa.
 
 ## Limitaciones (honestas)
-- La atribución por hallazgo solo existe para candidatos `frecuencia[k]` y `par[a,b]` del motor; `sesion[s,k]` y los omnibus requieren una re-prueba estratificada de su propio estadístico (no implementada).
-- Copias independientes de BH y de p Monte Carlo en `forensics`, `pruebas_extra`, `gpu_montecarlo`, `anomalias` no se migraron (requiere pruebas de equivalencia).
+- La atribución por hallazgo existe para `frecuencia[k]`, `par[a,b]` y `sesion[s,k]` (esta última solo con los sorteos de esa sesión, mínimo 60); los omnibus y `ventana[k]` requieren una re-prueba estratificada de su propio estadístico (no implementada).
+- BH: `forensics.bh_qvalues`, `pruebas_extra._bh` y `gpu_montecarlo.bh_qvalores` delegan en `multiplicidad.bh_q` (equivalencia numérica verificada con las implementaciones previas; única diferencia: gpu_montecarlo ya no deja que un NaN contamine a los demás). El p Monte Carlo propio de `anomalias._mc_p` (bilateral = 2·min) NO se migró: tiene otra semántica.
 - No se midió en GPU (sin GPU aquí). La calibración de TODA la batería forense es el objetivo de la Fase 2: **no se declara validada**.
 
 ## Fase 2 (hecha en lo verificable)

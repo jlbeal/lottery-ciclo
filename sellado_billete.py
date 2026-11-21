@@ -440,6 +440,56 @@ def ciclo(db, hist_dir, pdf_dir, juegos=None, cfg=None, ahora=None, seed=0, desc
     return out
 
 
+# ----------------------------------------------------------------------------------------------- re-auditoría periódica
+def historial_a_csv_auditoria(juego, hist_dir, destino):
+    """Escribe el CSV que entiende auditoria_loteria (Superior/Mayor: primero..; Zodiaco: formato largo con signo)."""
+    d = cargar_historial(hist_dir, juego)
+    if juego == "zodiaco":
+        filas = []
+        for _, r in d.iterrows():
+            filas.append(dict(sorteo=r["sorteo"], fecha=r["fecha"], variante=r["variante"] or "regular", tipo="principal", numero=r["primero"], signo=r["signo"]))
+            for x in [x for x in r["otros"].split(";") if x]:
+                n, sg = x.split(":")
+                filas.append(dict(sorteo=r["sorteo"], fecha=r["fecha"], variante=r["variante"] or "regular", tipo="secundario", numero=n, signo=sg))
+        pd.DataFrame(filas).to_csv(destino, index=False, encoding="utf-8")
+    else:
+        cols = ["sorteo", "fecha"] + list(JUEGOS_B[juego]["premios"])
+        d[cols].to_csv(destino, index=False, encoding="utf-8")
+    return len(d)
+
+
+def reauditar(hist_dir, salida_dir, cada_dias=28, forzar=False, ahora=None, B=5000, B_nist=1000):
+    """Corre auditoria_loteria sobre el historial vigente de cada juego si la última auditoría tiene >= `cada_dias` días (o `forzar`).
+    Escribe <Juego>_auditoria.md/csv y agrega una línea por juego a auditoria_billete_historial.csv (evolución de p mínima y q mínima)."""
+    import tempfile
+    import auditoria_loteria as al
+    ahora = ahora or datetime.datetime.now(datetime.timezone.utc)
+    marca = Path(salida_dir) / "auditoria_billete_historial.csv"
+    previo = pd.read_csv(marca, dtype=str) if marca.exists() else pd.DataFrame(columns=["fecha_utc", "juego", "sorteos", "pruebas", "p_min", "q_min", "senales"])
+    out = {"corrio": [], "omitido": None}
+    if len(previo) and not forzar:
+        ult = pd.to_datetime(previo["fecha_utc"], utc=True).max()
+        if (ahora - ult).days < cada_dias:
+            out["omitido"] = f"última re-auditoría hace {(ahora - ult).days} días (< {cada_dias})"
+            return out
+    Path(salida_dir).mkdir(parents=True, exist_ok=True)
+    nuevas = []
+    for j, nombre in (("superior", "Superior"), ("mayor", "Mayor"), ("zodiaco", "Zodiaco")):
+        if len(cargar_historial(hist_dir, j)) < 30:
+            continue
+        with tempfile.TemporaryDirectory() as td:
+            csvp = os.path.join(td, f"{j}.csv")
+            n = historial_a_csv_auditoria(j, hist_dir, csvp)
+            r = al.informe_zodiaco(csvp, nombre, str(salida_dir), B, B_nist) if j == "zodiaco" else al.informe(csvp, nombre, JUEGOS_B[j]["espacio"], str(salida_dir), B, B_nist)
+        t = r["tabla"]
+        nuevas.append(dict(fecha_utc=ahora.strftime("%Y-%m-%dT%H:%M:%SZ"), juego=j, sorteos=n, pruebas=int(t["p"].notna().sum()),
+                           p_min=f"{t['p'].min():.4g}", q_min=f"{t['q_BH'].min():.4g}", senales=int(t["senal"].sum())))
+        out["corrio"].append(j)
+    if nuevas:
+        pd.concat([previo, pd.DataFrame(nuevas)], ignore_index=True).to_csv(marca, index=False, encoding="utf-8")
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- informe
 def _sim_resultados(juego, B, rng):
     """B resultados bajo el nulo: principales sin reposición en el espacio; Zodiaco: 6 secundarios iid y signo uniforme."""
@@ -548,7 +598,7 @@ def informe(db, cfg=None, salida_dir=None, B=None, semilla=0):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("accion", choices=["ciclo", "informe", "sembrar"])
+    ap.add_argument("accion", choices=["ciclo", "informe", "sembrar", "reauditar"])
     ap.add_argument("--db", default="registros/auditoria_ejecuciones.db")
     ap.add_argument("--hist", default="Data/billete")
     ap.add_argument("--pdfs", default="loteria_pdfs/cache")
@@ -561,6 +611,8 @@ def main():
             if r.exists():
                 guardar_historial(a.hist, j, convertir_lectura(j, r))
                 print(j, "sembrado")
+    elif a.accion == "reauditar":
+        print(reauditar(a.hist, "resultados/auditoria_billete", forzar=True))
     elif a.accion == "ciclo":
         r = ciclo(a.db, a.hist, a.pdfs)
         print(json.dumps({k: v for k, v in r.items() if k != "actualizados"}, ensure_ascii=False, indent=1, default=str))
