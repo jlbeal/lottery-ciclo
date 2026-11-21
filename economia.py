@@ -273,3 +273,39 @@ def generar_anticrowding(sp, scores, n_cand=1500, ancho=ANCHO_REJILLA, rng=None)
             mejores.append(b)
     b = rng.choice(mejores)
     return {"boleto": b, **indice_anticrowding(sp, b, ancho), "candidatos": int(n_cand)}
+
+
+def bolsa_vigente(juego, data_dir="Data", cfg_econ=None, bolsa_cli=None, otros_cli=None):
+    """Pozo y boletos ajenos a usar para `juego`, con la fuente DICHA (nunca se presenta como vigente lo que no lo es).
+    Prioridad de la bolsa: argumento --bolsa > Data/pozos_vigentes.json[juego].bolsa (el pozo anunciado del PRÓXIMO sorteo, lo escribes tú)
+    > último BOLSA > 0 del CSV del juego (pozo del último sorteo YA jugado: aproximación) > economia.bolsa de la configuración.
+    Boletos ajenos: --otros_boletos > pozos_vigentes.json[juego].otros_boletos > economia.otros_boletos.
+    Devuelve (bolsa, otros_boletos, fuente_bolsa, fuente_otros)."""
+    import json
+    import os
+    cfg_econ = cfg_econ or {}
+    otros_def = int(cfg_econ.get("otros_boletos", 3_000_000))
+    reg = {}
+    ruta = os.path.join(data_dir, "pozos_vigentes.json")
+    if os.path.exists(ruta):
+        try:
+            with open(ruta, encoding="utf-8") as fh:
+                reg = (json.load(fh) or {}).get(juego, {}) or {}
+        except (OSError, ValueError):
+            reg = {}
+    otros, fo = (int(otros_cli), "--otros_boletos") if otros_cli else \
+        ((int(reg["otros_boletos"]), "pozos_vigentes.json") if reg.get("otros_boletos") else (otros_def, "supuesto de la configuración"))
+    if bolsa_cli:
+        return float(bolsa_cli), otros, "--bolsa", fo
+    if reg.get("bolsa"):
+        return float(reg["bolsa"]), otros, "pozos_vigentes.json" + (f" ({reg['fecha']})" if reg.get("fecha") else ""), fo
+    try:
+        import econometrics_forensic as ef
+        s = ef.cargar_bolsas(juego, data_dir)
+        if s is not None:
+            s = s[s.index.notna() & (s > 0)].sort_index()
+            if len(s):
+                return float(s.iloc[-1]), otros, f"BOLSA del último sorteo jugado en el CSV (concurso {int(s.index[-1])}); NO es el pozo anunciado del próximo", fo
+    except Exception:                                                  # noqa: BLE001 - se cae a la configuración, diciéndolo
+        pass
+    return float(cfg_econ.get("bolsa", 51_600_000)), otros, "supuesto de la configuración (51.6 M por defecto)", fo

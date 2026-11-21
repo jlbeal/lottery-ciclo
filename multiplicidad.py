@@ -25,6 +25,23 @@ def _validos(p):
     return p, ~np.isnan(p)
 
 
+def p_mc(obs, nula, lado="der"):
+    """p Monte Carlo con suavizado +1 (nunca 0): 'der' = P(nula >= obs), 'izq' = P(nula <= obs), 'bilateral' = min(1, 2·min(der, izq)).
+    Ignora valores no finitos de la distribución nula. Fuente única (antes `anomalias._mc_p` y su 2·min repetido en cada llamada)."""
+    nula = np.asarray(nula, float)
+    nula = nula[np.isfinite(nula)]
+    n = len(nula)
+    der = (1 + int((nula >= obs).sum())) / (n + 1)
+    izq = (1 + int((nula <= obs).sum())) / (n + 1)
+    if lado == "der":
+        return der
+    if lado == "izq":
+        return izq
+    if lado == "bilateral":
+        return float(min(1.0, 2.0 * min(der, izq)))
+    raise ValueError(f"lado desconocido: {lado!r} (der|izq|bilateral)")
+
+
 def bh_q(p):
     p, ok = _validos(p)
     q = np.full_like(p, np.nan)

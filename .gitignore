@@ -15,6 +15,7 @@ resultados/*
 !resultados/ciclo_sellado/
 !resultados/ciclo_billete/
 !resultados/auditoria_billete/
+!resultados/economia/
 # Copias de seguridad de CSV que genera --actualizar en cada corrida (inflarian el repositorio)
 Data/backup/
 
@@ -22,3 +23,4 @@ Data/backup/
 loteria_pdfs/mayor/
 loteria_pdfs/superior/
 loteria_pdfs/zodiaco/
+!resultados/false_positive_lab_pesado/

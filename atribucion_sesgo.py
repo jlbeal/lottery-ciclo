@@ -303,6 +303,113 @@ def evento_de_hipotesis(draws, sp, tipo, nombre):
     return None
 
 
+def _perm_estadistico(Y, estadistico, B, rng, estratos=None):
+    """p de permutación (k+1)/(B+1) de un estadístico de ventana/omnibus. Sin estratos: permuta las FILAS de Y (rompe todo el orden temporal);
+    con estratos: permuta filas solo dentro de cada estrato (conserva la mezcla de ese factor y rompe lo demás)."""
+    obs = float(estadistico(Y))
+    idx_est = [np.where(estratos == v)[0] for v in np.unique(estratos)] if estratos is not None else None
+    k = 0
+    for _ in range(B):
+        if idx_est is None:
+            Yp = Y[rng.permutation(len(Y))]
+        else:
+            Yp = Y.copy()
+            for ix in idx_est:
+                Yp[ix] = Y[ix[rng.permutation(len(ix))]]
+        if float(estadistico(Yp)) >= obs - 1e-12:
+            k += 1
+    return obs, (k + 1) / (B + 1)
+
+
+def atribuir_estadistico(draws, sp, estadistico, nombre="hallazgo", cfg=None, registros=None, seed=0, B=None, alpha=0.05, Y=None):
+    """Atribución de un hallazgo que NO es un suceso binario (ventana[k], omnibus): se vuelve a calcular SU PROPIO estadístico
+    `estadistico(Y)->float` (mayor = más raro) bajo una permutación ESTRATIFICADA por cada factor.
+      p_global    : permutación libre (es el p del hallazgo mismo).
+      p_estratos  : permutación dentro de los niveles del factor F. Si el hallazgo desaparece (p_estratos > alpha) F lo explica;
+                    si persiste (p_estratos <= alpha) queda algo que F no explica.
+    Estados por factor: EXPLICADO_POR_FACTOR | NO_EXPLICADO_POR_FACTOR | SIN_HALLAZGO (p_global > alpha: nada que explicar).
+    Límites: la estratificación solo puede absorber estructura GRUESA (un factor de niveles contiguos, como época); un factor intercalado
+    (día de la semana) no puede explicar una ventana local. Asociación, no causalidad. Sin registros de máquina/conjunto/operador esos
+    factores no existen y no se inventan."""
+    sp = gs.spec(sp)
+    cfg = cfg or {}
+    B = int(B or cfg.get("B", 499))
+    minn = int(cfg.get("min_sorteos_por_nivel", 30))
+    d = draws.reset_index(drop=True)
+    Y = gs.indicadores(d, sp) if Y is None else np.asarray(Y, float).reshape(len(d), -1)
+    Fdf, avisos = construir_factores(d, sp, cfg, registros)
+    rng = np.random.default_rng(seed)
+    obs, pg = _perm_estadistico(Y, estadistico, B, rng)
+    filas = []
+    for nom in Fdf.columns:
+        s = Fdf[nom]
+        vc = s.dropna().value_counts()
+        validos = vc[vc >= minn].index
+        if len(validos) < 2:
+            avisos.append(f"{nom}: <2 niveles con ≥{minn} sorteos; factor omitido")
+            continue
+        m = s.isin(validos).to_numpy()
+        if m.sum() < len(d):                                       # sorteos sin nivel válido: se excluyen de este factor
+            Ym, est = Y[m], pd.Categorical(s[m]).codes.astype(int)
+            _, pe = _perm_estadistico(Ym, estadistico, B, rng, est)
+            _, pgm = _perm_estadistico(Ym, estadistico, B, rng)
+        else:
+            est = pd.Categorical(s).codes.astype(int)
+            _, pe = _perm_estadistico(Y, estadistico, B, rng, est)
+            pgm = pg
+        if pgm > alpha:
+            estado = "SIN_HALLAZGO"
+        elif pe > alpha:
+            estado = "EXPLICADO_POR_FACTOR"
+        else:
+            estado = "NO_EXPLICADO_POR_FACTOR"
+        filas.append({"factor": nom, "n": int(m.sum()), "niveles": [str(x) for x in validos], "p_global": pgm, "p_estratos": pe,
+                      "estado": estado, "p_min_posible": 1.0 / (B + 1.0), "inferencia": "ASOCIACION"})
+    expl = [g["factor"] for g in filas if g["estado"] == "EXPLICADO_POR_FACTOR"]
+    if not filas:
+        est_g, txt = "NO_EVALUADA", "ningún factor con ≥2 niveles de tamaño suficiente"
+    elif pg > alpha:
+        est_g, txt = "SIN_EVIDENCIA", "el estadístico del hallazgo no supera al azar en esta prueba: no hay nada que atribuir"
+    elif expl:
+        est_g, txt = "ATRIBUIBLE", "el hallazgo desaparece al conservar la mezcla de: " + ", ".join(expl)
+    else:
+        est_g, txt = "NO_EXPLICADO", "el hallazgo persiste al estratificar por todos los factores disponibles"
+    return {"hallazgo": nombre, "estado": est_g, "factor": expl[0] if len(expl) == 1 else (None if not expl else expl),
+            "p_global": pg, "estadistico": obs, "B": B, "factores": filas, "avisos": avisos, "inferencia": "ASOCIACION",
+            "p_holm": None, "confundido_con": [], "resumen": txt}
+
+
+def estadistico_ventana(sp, k, ventanas=None):
+    """Estadístico de `ventana[k]` (el del motor): máximo de LR de la salida k sobre las ventanas del scan."""
+    import signal_discovery as sd
+    sp = gs.spec(sp)
+    vent = tuple(ventanas or sd.VENTANAS)
+
+    def est(Y):
+        v = tuple(w for w in vent if w < len(Y))
+        return float(sd.scan_por_salida(Y[:, [int(k)]], sp.p0, v)[0][0]) if v else 0.0
+    return est
+
+
+def estadistico_omnibus(sp, tipo="scan_multivariado", ventanas=None):
+    """Estadísticos omnibus re-evaluables: 'scan_multivariado' (Σ_k LR máx.) y 'chi2_frecuencias' (χ² de frecuencias por salida)."""
+    import signal_discovery as sd
+    sp = gs.spec(sp)
+    vent = tuple(ventanas or sd.VENTANAS)
+    if tipo == "scan_multivariado":
+        def est(Y):
+            v = tuple(w for w in vent if w < len(Y))
+            return float(sd.scan_multivariado(Y, sp.p0, v)[0]) if v else 0.0
+        return est
+    if tipo == "chi2_frecuencias":
+        def est(Y):
+            n = len(Y)
+            e = n * sp.p0
+            return float((((Y.sum(0) - e) ** 2) / (e * (1 - sp.p0))).sum())
+        return est
+    raise ValueError(f"omnibus desconocido: {tipo}")
+
+
 MIN_SORTEOS_SESION = 60
 
 
@@ -331,7 +438,7 @@ def atribuir_sesion(draws, sp, s, k, nombre=None, cfg=None, registros=None, seed
 def atribuciones_para_motor(draws, sp, tabla_motor, cfg=None, registros=None, seed=0, B=None, alpha=0.05, solo_no_descartadas=True):
     """
     Una atribución INDEPENDIENTE por cada hipótesis candidata del motor (frecuencia/par). Devuelve {hipotesis: resumen_hallazgo}.
-    sesion[s,k] se atribuye solo con los sorteos de esa sesión (`atribuir_sesion`). Las de tipo no mapeable a un evento (ventana/omnibus) quedan 'NO_EVALUADA' (nunca heredan la atribución de otro hallazgo).
+    sesion[s,k] se atribuye solo con los sorteos de esa sesión (`atribuir_sesion`). ventana[k] se atribuye con `atribuir_estadistico` (re-prueba estratificada de su propio estadístico; los omnibus con `estadistico_omnibus`). Los tipos no mapeables quedan 'NO_EVALUADA' (nunca heredan la atribución de otro hallazgo).
     """
     out = {}
     if tabla_motor is None or not len(tabla_motor):
@@ -341,6 +448,13 @@ def atribuciones_para_motor(draws, sp, tabla_motor, cfg=None, registros=None, se
         if solo_no_descartadas and str(r.get("estado")) == "DESCARTADA":
             continue
         ev = evento_de_hipotesis(draws, sp, r.get("tipo"), nom)
+        if ev is None and str(r.get("tipo")) == "ventana":
+            import re
+            m = re.match(r"^ventana\[(\d+)\]$", nom)
+            if m and int(m.group(1)) < gs.indicadores(draws.reset_index(drop=True).head(2), gs.spec(sp)).shape[1]:
+                res = atribuir_estadistico(draws, sp, estadistico_ventana(sp, int(m.group(1))), nom, cfg, registros, seed, B, alpha)
+                out[nom] = {k: res[k] for k in ("estado", "factor", "p_holm", "confundido_con", "inferencia", "resumen", "p_global")}
+                continue
         if ev is None and str(r.get("tipo")) == "sesion":
             import re
             m = re.match(r"^sesion\[(\d+),(\d+)\]$", nom)

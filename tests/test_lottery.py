@@ -4908,6 +4908,138 @@ class TestFase1NucleoCientifico(unittest.TestCase):
         self.assertEqual(ab.atribuir_sesion(d, "Tris", 9, 1)["estado"], "NO_EVALUADA")
 
 
+class TestLaboratorioPesado(unittest.TestCase):
+    def _out(self, reps, B, veredictos):
+        f = pd.DataFrame([{"modulo": m, "prueba": p, "veredicto": v} for m, p, v in veredictos])
+        return {"run_id": "t", "reps": reps, "B": B, "N": 500, "alpha": 0.05, "juegos": {"Tris": {"fpr": f}}}
+
+    def test_cfg_con_detectores(self):
+        import false_positive_lab as fpl
+        c = fpl.cfg_sd_con_detectores(["evt", " TDA ", ""])
+        self.assertTrue(c["evt"] and c["tda"])
+        self.assertFalse(fpl.cfg_sd_con_detectores([]).get("evt", False))
+        with self.assertRaises(ValueError):
+            fpl.cfg_sd_con_detectores(["inexistente"])
+
+    def test_resumen_validacion_criterios(self):
+        import false_positive_lab as fpl
+        v = [("evt", "a", "CALIBRADO"), ("tda", "b", "ANTICONSERVADOR"), ("tda", "c", "CALIBRADO"), ("ising", "d", "SIN_RESOLUCION")]
+        r = fpl.resumen_validacion(self._out(150, 199, v))["juegos"]["Tris"]
+        self.assertEqual(r["evt"]["estado"], "VALIDADO")
+        self.assertEqual(r["tda"]["estado"], "ANTICONSERVADOR")
+        self.assertEqual(r["tda"]["anticonservadores"], ["b"])
+        self.assertEqual(r["ising"]["estado"], "NO_CONCLUYENTE")
+        poco = fpl.resumen_validacion(self._out(30, 199, v[:1]))["juegos"]["Tris"]
+        self.assertEqual(poco["evt"]["estado"], "NO_CONCLUYENTE")
+        pocoB = fpl.resumen_validacion(self._out(150, 49, v[:1]))["juegos"]["Tris"]
+        self.assertEqual(pocoB["evt"]["estado"], "NO_CONCLUYENTE")
+
+    def test_combinar_validaciones(self):
+        import false_positive_lab as fpl
+        import json as _j
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            rutas = []
+            for j in ("Tris", "Melate"):
+                v = fpl.resumen_validacion(self._out(100, 199, [("evt", "a", "CALIBRADO")]))
+                v["juegos"] = {j: v["juegos"]["Tris"]}
+                r = os.path.join(d, f"validacion_{j}.json")
+                with open(r, "w", encoding="utf-8") as fh:
+                    _j.dump(v, fh)
+                rutas.append(r)
+            sal = os.path.join(d, "todo.json")
+            tot = fpl.combinar_validaciones(rutas, sal)
+            self.assertEqual(set(tot["juegos"]), {"Tris", "Melate"})
+            with open(sal, encoding="utf-8") as fh:
+                self.assertEqual(len(_j.load(fh)["corridas"]), 2)
+
+
+class TestPMonteCarloUnificado(unittest.TestCase):
+    @staticmethod
+    def _ref(obs, nula, lado="der"):             # copia congelada de anomalias._mc_p previa
+        nula = np.asarray(nula, float)
+        nula = nula[np.isfinite(nula)]
+        if lado == "der":
+            return (1 + int((nula >= obs).sum())) / (len(nula) + 1)
+        return (1 + int((nula <= obs).sum())) / (len(nula) + 1)
+
+    def test_equivalente_al_algoritmo_previo_y_bilateral_acotado(self):
+        import anomalias
+        import multiplicidad as mp
+        rng = np.random.default_rng(0)
+        for _ in range(200):
+            nula = rng.normal(size=rng.integers(5, 80))
+            if rng.random() < 0.3:
+                nula[rng.integers(0, len(nula))] = np.nan
+            obs = float(rng.normal() * 1.5)
+            for lado in ("der", "izq"):
+                self.assertEqual(anomalias._mc_p(obs, nula, lado), self._ref(obs, nula, lado))
+                self.assertEqual(mp.p_mc(obs, nula, lado), self._ref(obs, nula, lado))
+            antes = 2 * min(self._ref(obs, nula), self._ref(obs, nula, "izq"))      # fórmula previa de tda (podía pasar de 1)
+            self.assertAlmostEqual(mp.p_mc(obs, nula, "bilateral"), min(1.0, antes), places=15)
+            self.assertLessEqual(mp.p_mc(obs, nula, "bilateral"), 1.0)
+        with self.assertRaises(ValueError):
+            mp.p_mc(0.0, [1.0], "centro")
+
+    def test_anomalias_ya_no_repite_el_2_por_min(self):
+        base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(base, "anomalias.py"), encoding="utf-8") as fh:
+            self.assertNotIn("2 * min(", fh.read())
+
+
+class TestAtribucionEstadistico(unittest.TestCase):
+    """Atribución de ventana[k] y omnibus por re-prueba estratificada de su propio estadístico."""
+
+    def _datos(self, N=1200, seed=0):
+        d = gs.simular_sorteos("Tris", N, seed=seed)
+        p0 = gs.spec("Tris").p0
+        rng = np.random.default_rng(seed)
+        return d, (rng.random((N, 5)) < p0).astype(float), p0, rng
+
+    def test_rafaga_local_dentro_de_una_epoca_no_la_explica_la_epoca(self):
+        import atribucion_sesgo as ab
+        d, Y, p0, rng = self._datos(seed=1)
+        Y[500:560, 3] = (rng.random(60) < 0.6).astype(float)               # ráfaga local de 60 sorteos
+        r = ab.atribuir_estadistico(d, "Tris", ab.estadistico_ventana("Tris", 3), "ventana[3]", {"B": 199, "n_epocas": 4}, seed=2, Y=Y)
+        self.assertLess(r["p_global"], 0.01)
+        per = [f for f in r["factores"] if f["factor"] == "periodo"][0]
+        self.assertEqual(per["estado"], "NO_EXPLICADO_POR_FACTOR")
+        self.assertEqual(r["estado"], "NO_EXPLICADO")
+        self.assertEqual(r["inferencia"], "ASOCIACION")
+
+    def test_cambio_de_nivel_por_epoca_si_lo_explica_la_epoca(self):
+        import atribucion_sesgo as ab
+        d, Y, p0, rng = self._datos(seed=4)
+        Y[300:600, 3] = (rng.random(300) < 0.25).astype(float)             # toda la época 2 con la salida 3 inflada
+        r = ab.atribuir_estadistico(d, "Tris", ab.estadistico_ventana("Tris", 3), "ventana[3]", {"B": 199, "n_epocas": 4}, seed=2, Y=Y)
+        per = [f for f in r["factores"] if f["factor"] == "periodo"][0]
+        self.assertEqual(per["estado"], "EXPLICADO_POR_FACTOR")
+        self.assertEqual(r["estado"], "ATRIBUIBLE")
+        self.assertEqual(r["factor"], "periodo")
+
+    def test_sin_hallazgo_en_datos_nulos_no_atribuye(self):
+        import atribucion_sesgo as ab
+        d, Y, p0, rng = self._datos(seed=5)
+        r = ab.atribuir_estadistico(d, "Tris", ab.estadistico_ventana("Tris", 2), "ventana[2]", {"B": 199}, seed=1, Y=Y)
+        self.assertEqual(r["estado"], "SIN_EVIDENCIA")
+        self.assertTrue(all(f["estado"] == "SIN_HALLAZGO" for f in r["factores"]))
+
+    def test_omnibus_y_motor(self):
+        import atribucion_sesgo as ab
+        d, Y, p0, rng = self._datos(N=800, seed=7)
+        for tipo in ("scan_multivariado", "chi2_frecuencias"):
+            est = ab.estadistico_omnibus("Tris", tipo)
+            self.assertGreaterEqual(est(Y), 0.0)
+            r = ab.atribuir_estadistico(d, "Tris", est, tipo, {"B": 49}, seed=1, Y=Y)
+            self.assertIn(r["estado"], ("SIN_EVIDENCIA", "ATRIBUIBLE", "NO_EXPLICADO"))
+        with self.assertRaises(ValueError):
+            ab.estadistico_omnibus("Tris", "inexistente")
+        tabla = pd.DataFrame([{"hipotesis": "ventana[3]", "tipo": "ventana", "estado": "EXPLORATORIA_PENDIENTE"}])
+        out = ab.atribuciones_para_motor(d, "Tris", tabla, {"B": 49})
+        self.assertNotEqual(out["ventana[3]"]["estado"], "NO_EVALUADA")
+        self.assertEqual(out["ventana[3]"]["inferencia"], "ASOCIACION")
+
+
 class TestFase2LaboratorioFalsosPositivos(unittest.TestCase):
     """LOTTERY 5.0 · Fase 2: false_positive_lab mide calibración, selección de ventanas, falsas atribuciones, potencia y retardo."""
 
@@ -6106,6 +6238,43 @@ class TestBHUnificado(unittest.TestCase):
             with open(os.path.join(base, f), encoding="utf-8") as fh:
                 txt = fh.read()
             self.assertNotIn("np.minimum.accumulate", txt, f"{f} aún tiene una copia propia de BH")
+
+
+class TestBolsaVigente(unittest.TestCase):
+    def setUp(self):
+        self.w = tempfile.mkdtemp()
+        pd.DataFrame({"NPRODUCTO": 40, "CONCURSO": [4294, 4293, 4292], "R1": 1, "R2": 2, "R3": 3, "R4": 4, "R5": 5, "R6": 6, "R7": 7,
+                      "BOLSA": [120_000_000, 0, 90_000_000], "FECHA": ["20/11/2026", "17/11/2026", "13/11/2026"]}).to_csv(
+            os.path.join(self.w, "Melate.csv"), index=False)
+
+    def test_sin_json_usa_el_ultimo_bolsa_del_csv_y_lo_dice(self):
+        import economia as eco
+        b, o, fb, fo = eco.bolsa_vigente("Melate", self.w, {"otros_boletos": 2_500_000})
+        self.assertEqual((b, o), (120_000_000.0, 2_500_000))
+        self.assertIn("NO es el pozo anunciado", fb)
+        self.assertIn("4294", fb)
+        self.assertIn("supuesto", fo)
+
+    def test_json_y_cli_tienen_prioridad(self):
+        import economia as eco
+        with open(os.path.join(self.w, "pozos_vigentes.json"), "w", encoding="utf-8") as f:
+            json.dump({"Melate": {"bolsa": 200_000_000, "otros_boletos": 5_000_000, "fecha": "2026-11-22"}, "_Revancha": {"bolsa": 1}}, f)
+        b, o, fb, fo = eco.bolsa_vigente("Melate", self.w, {})
+        self.assertEqual((b, o), (200_000_000.0, 5_000_000))
+        self.assertIn("pozos_vigentes.json", fb)
+        self.assertIn("2026-11-22", fb)
+        b2, o2, fb2, _ = eco.bolsa_vigente("Melate", self.w, {}, bolsa_cli=7e7, otros_cli=1)
+        self.assertEqual((b2, o2, fb2), (7e7, 1, "--bolsa"))
+        # un juego con la clave desactivada (guion bajo) o ausente no hereda el valor de otro
+        b3, _, fb3, _ = eco.bolsa_vigente("Revancha", self.w, {"bolsa": 51_600_000})
+        self.assertEqual(b3, 51_600_000.0)
+        self.assertIn("configuración", fb3)
+
+    def test_json_corrupto_no_rompe_y_cae_al_csv(self):
+        import economia as eco
+        open(os.path.join(self.w, "pozos_vigentes.json"), "w").write("{no es json")
+        b, _, fb, _ = eco.bolsa_vigente("Melate", self.w, {})
+        self.assertEqual(b, 120_000_000.0)
 
 
 if __name__ == "__main__":

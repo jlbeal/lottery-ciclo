@@ -19,6 +19,7 @@ Cada función devuelve filas {prueba, familia, estadistico, p_value, nota}.
 import math
 
 import numpy as np
+import multiplicidad as _mp
 from scipy import stats
 from scipy.sparse.csgraph import minimum_spanning_tree
 from scipy.spatial.distance import pdist, squareform
@@ -32,11 +33,8 @@ def _fila(prueba, familia, est, p, nota=""):
 
 
 def _mc_p(obs, nula, lado="der"):
-    nula = np.asarray(nula, float)
-    nula = nula[np.isfinite(nula)]
-    if lado == "der":
-        return (1 + int((nula >= obs).sum())) / (len(nula) + 1)
-    return (1 + int((nula <= obs).sum())) / (len(nula) + 1)
+    """p Monte Carlo: delega en `multiplicidad.p_mc` (der | izq | bilateral)."""
+    return _mp.p_mc(obs, nula, lado)
 
 
 # ---------------------------------------------------------------------------------------------- Isolation Forest
@@ -202,8 +200,8 @@ def tda_h0(draws, sp, B=100, seed=0, dim=3, tau=1, max_pts=600, dispositivo="num
     lotes = nf.generar_lotes(sp, int(B), N, seed=seed + 9, dispositivo=dispositivo)
     nulo = np.array([stat(lotes[b]) for b in range(int(B))])
     nota = f"solo H0 (MST) sobre inmersión de retardos dim={dim}, últimos {n_use} sorteos; H1 no calculada"
-    return [_fila("tda_h0_persistencia_total", "tda", tot, 2 * min(_mc_p(tot, nulo[:, 0]), _mc_p(tot, nulo[:, 0], "izq")), nota),
-            _fila("tda_h0_persistencia_max", "tda", mx, 2 * min(_mc_p(mx, nulo[:, 1]), _mc_p(mx, nulo[:, 1], "izq")), nota)]
+    return [_fila("tda_h0_persistencia_total", "tda", tot, _mc_p(tot, nulo[:, 0], "bilateral"), nota),
+            _fila("tda_h0_persistencia_max", "tda", mx, _mc_p(mx, nulo[:, 1], "bilateral"), nota)]
 
 
 # ---------------------------------------------------------------------------------------------- orquestador

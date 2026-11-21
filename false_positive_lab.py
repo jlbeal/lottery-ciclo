@@ -349,6 +349,61 @@ def correr_laboratorio(juegos=("Chispazo",), N=1500, reps=100, B=99, seed=0, alp
     return out
 
 
+DETECTORES_PESADOS = ("evt", "ising", "geometria", "wavelet", "tda")      # implementaciones NumPy propias (sin TensorFlow/torch)
+DETECTORES_CON_DEPENDENCIA = ("gnn",)                                      # requieren torch/TensorFlow: solo en tu PC
+
+
+def cfg_sd_con_detectores(detectores):
+    """CFG_SD_LIGERO + los detectores pedidos activados. Un nombre desconocido es un error (no se ignora en silencio)."""
+    c = dict(CFG_SD_LIGERO)
+    validos = set(DETECTORES_PESADOS) | set(DETECTORES_CON_DEPENDENCIA) | {"bayes", "estabilidad"}
+    for d in detectores:
+        d = str(d).strip().lower()
+        if not d:
+            continue
+        if d not in validos:
+            raise ValueError(f"detector desconocido '{d}'; válidos: {sorted(validos)}")
+        c[d] = True
+    return c
+
+
+def resumen_validacion(out, min_reps=100, min_B=199):
+    """Estado de validación por (juego, módulo) a partir de los veredictos del laboratorio.
+    VALIDADO exige: ningún detector del módulo ANTICONSERVADOR, ninguno SIN_RESOLUCION, y reps>=min_reps y B>=min_B (con menos réplicas el
+    IC95 del FPR es demasiado ancho para afirmar calibración: queda NO_CONCLUYENTE). ANTICONSERVADOR si algún detector lo es."""
+    res = {}
+    for j, r in out["juegos"].items():
+        f = r["fpr"]
+        mods = {}
+        for mod, g in f.groupby("modulo"):
+            v = g["veredicto"].value_counts().to_dict()
+            if v.get("ANTICONSERVADOR", 0):
+                est = "ANTICONSERVADOR"
+            elif v.get("SIN_RESOLUCION", 0) or out["reps"] < min_reps or out["B"] < min_B:
+                est = "NO_CONCLUYENTE"
+            else:
+                est = "VALIDADO"
+            mods[mod] = {"estado": est, "detectores": int(len(g)), "veredictos": {k: int(x) for k, x in v.items()},
+                         "anticonservadores": g.loc[g["veredicto"] == "ANTICONSERVADOR", "prueba"].tolist()}
+        res[j] = mods
+    return {"run_id": out["run_id"], "reps": out["reps"], "B": out["B"], "N": out["N"], "alpha": out["alpha"], "juegos": res,
+            "criterio": f"VALIDADO = sin anticonservadores ni sin-resolución con reps>={min_reps} y B>={min_B}; no prueba calibración fina."}
+
+
+def combinar_validaciones(rutas, salida):
+    """Une los JSON de validación de varios juegos (un trabajo por juego en GitHub) en un solo archivo."""
+    tot = {"juegos": {}, "corridas": []}
+    for r in rutas:
+        with open(r, encoding="utf-8") as f:
+            v = json.load(f)
+        tot["juegos"].update(v["juegos"])
+        tot["corridas"].append({k: v[k] for k in ("run_id", "reps", "B", "N", "alpha")})
+        tot["criterio"] = v.get("criterio")
+    with open(salida, "w", encoding="utf-8") as f:
+        json.dump(tot, f, ensure_ascii=False, indent=1)
+    return tot
+
+
 def informe_md(out):
     a = out["alpha"]
     M = [f"# Laboratorio de falsos positivos — run `{out['run_id']}`\n",
@@ -403,6 +458,8 @@ def guardar(out, carpeta):
     for j, r in out["juegos"].items():
         r["fpr"].to_csv(os.path.join(carpeta, f"{j}_fpr_{rid}.csv"), index=False)
         r["nulos"].to_csv(os.path.join(carpeta, f"{j}_nulos_{rid}.csv"), index=False)
+    with open(os.path.join(carpeta, f"validacion_{rid}.json"), "w", encoding="utf-8") as f:
+        json.dump(resumen_validacion(out), f, ensure_ascii=False, indent=1)
     with open(os.path.join(carpeta, f"informe_{rid}.md"), "w", encoding="utf-8") as f:
         f.write(out["informe_md"])
     resumen = {"run_id": rid, "N": out["N"], "reps": out["reps"], "B": out["B"], "seed": out["seed"], "alpha": out["alpha"],

@@ -63,3 +63,11 @@ Contratos de datos con procedencia (medido/simulado/declarado), unidades e incer
 - BH unificado (ver LOTTERY_5_0_PROGRESS): `forensics`, `pruebas_extra`, `gpu_montecarlo` delegan en `multiplicidad.bh_q`; `TestBHUnificado`.
 - Atribución de `sesion[s,k]` (`atribucion_sesgo.atribuir_sesion`): factores probados solo entre los sorteos de esa sesión (mín. 60), nunca el propio factor sesión.
 - NO implementado (sin datos/instrumentación o sin validación posible aquí): CFD/DEM/visión, atribución de omnibus/ventana, validación de GNN/Ising/wavelets/TDA/EVT.
+
+
+## Economía con pozo vigente, laboratorio pesado, atribución de ventanas y p Monte Carlo único
+- `economia.bolsa_vigente`: prioridad `--bolsa` > `Data/pozos_vigentes.json` > última BOLSA>0 del CSV (es el pozo del último sorteo jugado, NO el anunciado del próximo) > config. `--economia` imprime la fuente. Paso `--economia` en `ciclo_sellado.yml`.
+- `false_positive_lab.py`: `cfg_sd_con_detectores`, `resumen_validacion`, `combinar_validaciones`; flags `--lab_detectores`, `--juegos_lab`; workflow `laboratorio_pesado.yml` (matriz por juego + unión en `Data/validacion_detectores.json`). GNN fuera (dependencia).
+- `atribucion_sesgo.py`: `atribuir_estadistico`, `estadistico_ventana`, `estadistico_omnibus`; `ventana[k]` ya no es NO_EVALUADA.
+- `multiplicidad.p_mc(obs, nula, lado)` con `der|izq|bilateral`; `anomalias._mc_p` delega en él. Decisión del caso bilateral: p = min(1, 2·min(der, izq)). Cambio frente al código anterior: el bilateral de TDA ya no puede pasar de 1 (valores ≤1 idénticos); los demás p no cambian (prueba de equivalencia).
+- Pruebas nuevas: `TestAtribucionEstadistico` (4), `TestPMonteCarloUnificado` (2) y las de laboratorio.

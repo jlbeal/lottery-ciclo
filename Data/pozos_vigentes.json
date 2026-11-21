@@ -1,0 +1,8 @@
+{
+ "_ayuda": "Opcional. Escribe el pozo ANUNCIADO del próximo sorteo (MXN) y, si la sabes, la cifra de boletos de los demás. Quita los guiones bajos de un juego para activarlo.",
+ "_Melate": {
+  "bolsa": 0,
+  "otros_boletos": 0,
+  "fecha": "AAAA-MM-DD"
+ }
+}

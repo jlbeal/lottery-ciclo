@@ -38,13 +38,14 @@ jobs:
           python lottery_master.py --ciclo_billete 2>&1 | tee logs_ciclo/5_ciclo_billete.log || true
           python lottery_master.py --informe_billete 2>&1 | tee logs_ciclo/6_informe_billete.log || true
           python lottery_master.py --auditoria_billete 2>&1 | tee logs_ciclo/7_auditoria_billete.log || true
+          python lottery_master.py --economia 2>&1 | tee logs_ciclo/8_economia.log || true
       - name: Guardar estado (base de sellos, datos, modelos de produccion, informe)
         if: always()
         run: |
           git config user.name "ciclo-sellado-bot"
           git config user.email "ciclo-sellado-bot@users.noreply.github.com"
           git status --short | head -20
-          git add -A Data registros modelos_entrenados/produccion resultados/ciclo_sellado resultados/ciclo_billete resultados/auditoria_billete
+          git add -A Data registros modelos_entrenados/produccion resultados/ciclo_sellado resultados/ciclo_billete resultados/auditoria_billete resultados/economia
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else
@@ -61,3 +62,4 @@ jobs:
             resultados/ciclo_sellado
             resultados/ciclo_billete
             resultados/auditoria_billete
+            resultados/economia

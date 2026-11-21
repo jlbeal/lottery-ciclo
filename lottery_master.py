@@ -1002,6 +1002,10 @@ def main(argv=None):
                     help="LOTTERY 5.0 Fase 2: mide FPR/FWER/FDR, selección de ventanas y falsas atribuciones sobre historiales nulos exactos")
     ap.add_argument("--reps_lab", type=int, default=100, help="con --false_positive_lab: historiales nulos por juego (defecto 100)")
     ap.add_argument("--B_lab", type=int, default=199, help="con --false_positive_lab: réplicas Monte Carlo por prueba (defecto 199)")
+    ap.add_argument("--lab_detectores", default="", metavar="evt,ising,...",
+                    help="con --false_positive_lab: activa detectores pesados en el laboratorio (evt,ising,geometria,wavelet,tda; gnn requiere torch/TF). "
+                         "Escribe en false_positive_lab_pesado/ y un validacion_<run>.json por módulo")
+    ap.add_argument("--juegos_lab", default="", help="con --false_positive_lab: juegos separados por coma (por defecto todos los válidos)")
     ap.add_argument("--nucleos", type=int, default=1,
                     help="LOTTERY 5.0: procesos de CPU: laboratorio de falsos positivos, detección temporal y, un juego por proceso, signal_discovery / forense_4_0 / forense_tesis "
                          "(defecto 1 = serie; con 6 núcleos físicos usa 5). Mismos resultados que en serie")
@@ -1151,8 +1155,10 @@ def main(argv=None):
                 gan_mod.aplicar_pesos_popularidad(json.load(open(ruta_pesos, encoding="utf-8")))
                 print(f"[economia] pesos de popularidad calibrados aplicados desde {ruta_pesos}")
             for j in juegos:
-                r = eco.resumen_economico(j, a.bolsa or ce.get("bolsa", 51_600_000), None,
-                                          a.otros_boletos or ce.get("otros_boletos", 3_000_000), ce.get("beta"),
+                bol, otros, fb, fo = eco.bolsa_vigente(j, cfg["data_dir"], ce, a.bolsa, a.otros_boletos)
+                print(f"\n[economia] {j}: bolsa {bol:,.0f} ← {fb}; boletos ajenos {otros:,} ← {fo}")
+                r = eco.resumen_economico(j, bol, None,
+                                          otros, ce.get("beta"),
                                           float(ce.get("impuesto", 0.0)), int(ce.get("n_boletos", 5)), cfg.get("seed", 0))
                 print("\n## " + r["texto"])
                 for nom, t in (("boletos", r["boletos"]), ("curva", r["curva"]), ("sensibilidad", r["sensibilidad"])):
@@ -1298,9 +1304,18 @@ def main(argv=None):
             return
         if a.false_positive_lab:
             import false_positive_lab as fpl
+            dets = [x for x in a.lab_detectores.split(",") if x.strip()]
+            jl = [x.strip() for x in a.juegos_lab.split(",") if x.strip()]
+            if jl:
+                mal = [x for x in jl if x not in validos]
+                if mal:
+                    sys.exit(f"--juegos_lab: juegos no válidos {mal}; válidos: {list(validos)}")
+                validos = jl
             o = fpl.correr_laboratorio(tuple(validos), N=1500, reps=a.reps_lab, B=a.B_lab, seed=cfg["seed"], alpha=cfg["alpha"],
+                                       cfg_sd=fpl.cfg_sd_con_detectores(dets) if dets else None,
                                        progreso=lambda f, m: print(f"[{f * 100:5.1f}%] {m}"),
-                                       salida_dir=os.path.join(cfg["salida_dir"], "false_positive_lab"), db=cfg["db"], nucleos=a.nucleos)
+                                       salida_dir=os.path.join(cfg["salida_dir"], "false_positive_lab_pesado" if dets else "false_positive_lab"),
+                                       db=cfg["db"], nucleos=a.nucleos)
             print(o["informe_md"])
             return
         if a.forense_4_0:
