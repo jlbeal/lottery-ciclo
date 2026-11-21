@@ -1,8 +1,11 @@
 name: Ciclo sellado diario
 on:
   schedule:
-    - cron: "17 12 * * *"     # 12:17 UTC = 06:17 hora de Mexico (UTC-6); minuto "raro" a proposito: las horas en punto se saltan/retrasan
-    - cron: "47 14 * * *"     # respaldo 08:47 hora de Mexico; es idempotente (no duplica sellos)
+    - cron: "43 11 * * *"     # 05:43 hora de Mexico (UTC-6). Varios intentos: GitHub a veces retrasa u omite los programados
+    - cron: "17 12 * * *"     # 06:17
+    - cron: "7 13 * * *"      # 07:07
+    - cron: "53 13 * * *"     # 07:53
+    - cron: "47 14 * * *"     # 08:47. Todos son idempotentes (no duplican sellos); un intento tardio solo sella lo que aun no ha ocurrido
   workflow_dispatch: {}        # boton "Run workflow" para correrlo a mano
 permissions:
   contents: write
@@ -32,13 +35,15 @@ jobs:
           python lottery_master.py --pronostico 2>&1 | tee logs_ciclo/2_pronostico.log || true
           python lottery_master.py --ciclo_sellado 2>&1 | tee logs_ciclo/3_ciclo_sellado.log || true
           python lottery_master.py --informe_sellos 2>&1 | tee logs_ciclo/4_informe_sellos.log || true
+          python lottery_master.py --ciclo_billete 2>&1 | tee logs_ciclo/5_ciclo_billete.log || true
+          python lottery_master.py --informe_billete 2>&1 | tee logs_ciclo/6_informe_billete.log || true
       - name: Guardar estado (base de sellos, datos, modelos de produccion, informe)
         if: always()
         run: |
           git config user.name "ciclo-sellado-bot"
           git config user.email "ciclo-sellado-bot@users.noreply.github.com"
           git status --short | head -20
-          git add -A Data registros modelos_entrenados/produccion resultados/ciclo_sellado
+          git add -A Data registros modelos_entrenados/produccion resultados/ciclo_sellado resultados/ciclo_billete
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else
@@ -53,3 +58,4 @@ jobs:
           path: |
             logs_ciclo
             resultados/ciclo_sellado
+            resultados/ciclo_billete

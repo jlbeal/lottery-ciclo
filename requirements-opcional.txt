@@ -22,3 +22,4 @@ persim>=0.3.5           # distancias Wasserstein/Bottleneck (sin él: implementa
 pandera>=0.18           # validación de esquema de la capa 02_validated (sin él: validador nativo equivalente)
 pyarrow>=15             # Parquet para el data lake (sin él: CSV.gz)
 # pennylane>=0.35       # solo experimental_lab.py (comparativa cuántica académica); no afecta al flujo principal
+pdfplumber>=0.10        # listas_premios.py: lee los PDF de listas oficiales de premios (Superior/Mayor/Zodiaco)

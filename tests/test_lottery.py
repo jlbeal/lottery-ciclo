@@ -11,6 +11,7 @@ import copy
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import time
@@ -5244,6 +5245,11 @@ class TestCicloSellado(unittest.TestCase):
         self.assertTrue(((t["p_unilateral"] > 0) & (t["p_unilateral"] <= 1)).all())
         self.assertTrue(os.path.exists(os.path.join(w, "out", "informe_sellos.csv")))
         self.assertIn("Sin evidencia", inf["texto"])                       # 1 sorteo: no puede haber evidencia
+        self.assertTrue({"sorteos_+5%", "sorteos_+20%", "sorteos_+30%", "ventaja_max_compatible_%"} <= set(t.columns))
+        r = t.iloc[0]
+        self.assertGreater(r["sorteos_+5%"], r["sorteos_para_detectar_+10%"]); self.assertGreater(r["sorteos_para_detectar_+10%"], r["sorteos_+20%"])
+        self.assertGreater(r["sorteos_+20%"], r["sorteos_+30%"])                      # n ∝ 1/efecto²
+        self.assertAlmostEqual(r["sorteos_+5%"] / r["sorteos_para_detectar_+10%"], 4.0, delta=0.05)
 
     def test_sesiones_del_dia_sella_todos_los_sorteos_pendientes_con_guarda_de_hora(self):
         import datetime
@@ -5284,6 +5290,25 @@ class TestCicloSellado(unittest.TestCase):
         if len(ctl) > 1:
             self.assertGreater(len({tuple(x["boleto"]) for x in ctl}), 1)           # el control sí cambia por concurso
         self.assertEqual(cs.ciclo(cfg, ["Chispazo"], {"Chispazo": "AL DÍA"}, ahora=ahora)["sellados"], [])   # idempotente
+
+    def test_informe_cuenta_sellos_de_modelo_con_boleto_repetido_en_sesiones_del_dia(self):
+        import datetime
+        cs, cfg, w = self._entorno(n=121)                                           # el CSV termina en la última sesión del día
+        cfg["ciclo_sellado"]["sesiones_del_dia"] = True
+        base = self.obj
+        f = self.d_full["fecha"].max().date()
+        r = cs.ciclo(cfg, ["Chispazo"], {"Chispazo": "AL DÍA"}, ahora=datetime.datetime(f.year, f.month, f.day, 5, 0))
+        self.assertEqual(r["errores"], [])
+        self.assertEqual(sorted({x["concurso"] for x in r["sellados"]}), [base, base + 1])      # 2 sesiones del día siguiente
+        self.assertEqual(len([x for x in r["sellados"] if x["metodo"] == "ModeloA"]), 2)
+        extra = self.d_full.iloc[[-1]].copy()                                       # se publica también el 2.º sorteo del día
+        extra["concurso"] = base + 1
+        self.escribir(pd.concat([self.d_full, extra], ignore_index=True))
+        r2 = cs.ciclo(cfg, ["Chispazo"], {"Chispazo": "AL DÍA"})
+        self.assertEqual(len(r2["evaluados"]), 4)
+        t = cs.tabla_informe(cfg["db"], cfg, ["Chispazo"])[0]
+        n_mod = int(t[t["metodo"] == "ModeloA"]["n_sorteos"].iloc[0]); n_ctl = int(t[t["metodo"] == "control_uniforme"]["n_sorteos"].iloc[0])
+        self.assertEqual((n_mod, n_ctl), (2, 2))                                    # el sello de modelo con boleto repetido también cuenta
 
     def test_p_exacto_calibrado_bajo_el_nulo_y_potente_con_ventaja(self):
         import ciclo_sellado as cs
@@ -5615,6 +5640,375 @@ class TestFase6CentroDeControl(unittest.TestCase):
         self.assertFalse(os.path.exists(self.db))                                    # no abrió el registro maestro
         with self.assertRaises(ValueError):
             cc.pipeline_sintetico("salto", "Tris")
+
+
+class TestAuditoriaLoteria(unittest.TestCase):
+    N = 60000
+
+    def _df(self, n=400, seed=3, f=None):
+        rng = np.random.default_rng(seed)
+        P = rng.integers(0, self.N, n)
+        S = rng.integers(0, self.N, n)
+        if f:
+            P, S = f(P, S, rng)
+        return pd.DataFrame({"sorteo": np.arange(2500, 2500 + n), "fecha": "2020-01-01",
+                             "primero": [f"{int(x):05d}" for x in P], "segundo": [f"{int(x):05d}" for x in S]})
+
+    def _q(self, t, texto):
+        return float(t.loc[t["prueba"].str.contains(texto, regex=False), "q_BH"].min())
+
+    def test_probabilidades_exactas_de_digitos_en_espacio_60000(self):
+        import auditoria_loteria as al
+        pr = al.probs_digitos(60000)
+        np.testing.assert_allclose(pr[0][:6], 1 / 6)                       # primer dígito solo 0..5
+        self.assertTrue((pr[0][6:] == 0).all())
+        np.testing.assert_allclose(pr[1:], 0.1)
+
+    def test_cargar_normaliza_y_excluye_filas_no_verificadas(self):
+        import auditoria_loteria as al
+        w = tempfile.mkdtemp()
+        ruta = os.path.join(w, "p.csv")
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write("archivo,sorteo,fecha,primero,segundo,n_medios,ok,nota\n")
+            f.write("superior2500.pdf,2500,2017-02-10,08059,54480,95,True,\n")
+            f.write("superior2543.pdf,2543,2018-03-02,37082,60000,95,False,aproximaciones_no_coinciden\n")
+            f.write("superior2658.pdf,,,04444,44896,95,False,encabezado_no_leido\n")
+            f.write("superior2635.pdf,,,,,0,False,error_lectura=No /Root object\n")
+        d = al.cargar(ruta)
+        self.assertEqual(d["sorteo"].tolist(), [2500, 2658])                 # el de aproximaciones inconsistentes y el no-PDF se excluyen
+        self.assertEqual(d["primero"].tolist(), ["08059", "04444"])
+
+    def test_pares_iguales(self):
+        import auditoria_loteria as al
+        self.assertEqual(int(al._pares_iguales(np.array([[1, 1, 1, 2, 2, 3]]))[0]), 4)   # C(3,2)+C(2,2)
+
+    def test_flujo_bits_descarta_8_y_9_y_ordena_por_sorteo(self):
+        import auditoria_loteria as al
+        df = pd.DataFrame({"sorteo": [1], "primero": ["00123"], "segundo": ["09999"]})
+        e = al.flujo_bits(df, 60000, "ambos")        # posiciones 2..5 son uniformes 0-9; 9 se descarta; 1,2,3 -> 3 bits
+        self.assertEqual(e.tolist(), [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1])
+        self.assertEqual(al.flujo_bits(df, 60000, "segundo").size, 0)
+
+    def test_uniforme_no_produce_senales_y_las_p_son_validas(self):
+        import auditoria_loteria as al
+        t = al.auditar(self._df(400, seed=3), self.N, B=400, B_nist=60, semilla=1)
+        self.assertEqual(set(t["familia"]), {"digitos", "terminaciones", "independencia", "repetidos", "nist"})
+        p = t["p"].dropna()
+        self.assertTrue(((p > 0) & (p <= 1)).all())
+        self.assertFalse(t["senal"].any())
+
+    def test_detecta_digito_sesgado(self):
+        import auditoria_loteria as al
+        def f(P, S, rng):                                                   # último dígito = 7 en el 25% de los casos
+            for X in (P, S):
+                m = rng.random(len(X)) < 0.25
+                X[m] = (X[m] // 10) * 10 + 7
+            return P, S
+        t = al.auditar(self._df(400, seed=4, f=f), self.N, B=400, B_nist=40, semilla=1)
+        self.assertLess(self._q(t, "ambos: chi2 dígito pos5"), 0.05)
+
+    def test_detecta_repetidos_en_exceso(self):
+        import auditoria_loteria as al
+        def f(P, S, rng):
+            S[:60] = P[:60]                                                  # 60 segundos premios idénticos al primero
+            return P, S
+        t = al.auditar(self._df(400, seed=5, f=f), self.N, B=2000, B_nist=40, semilla=1)
+        self.assertLess(self._q(t, "pares de números idénticos"), 0.05)
+
+    def test_detecta_dependencia_serial(self):
+        import auditoria_loteria as al
+        def f(P, S, rng):
+            for i in range(1, len(P)):                                       # caminata: cada primer premio cerca del anterior
+                P[i] = (P[i - 1] + rng.integers(-3000, 3000)) % self.N
+            return P, S
+        t = al.auditar(self._df(400, seed=6, f=f), self.N, B=400, B_nist=40, semilla=1)
+        self.assertLess(self._q(t, "primero: autocorrelación lag-1"), 0.05)
+
+    def test_sensibilidad_orientativa_decrece_con_n(self):
+        import auditoria_loteria as al
+        self.assertGreater(al.sesgo_minimo_digito(800), al.sesgo_minimo_digito(3200))
+
+    def test_informe_escribe_archivos_con_la_frase_permitida(self):
+        import auditoria_loteria as al
+        w = tempfile.mkdtemp()
+        ruta = os.path.join(w, "p.csv")
+        d = self._df(120, seed=8)
+        d["ok"] = True
+        d["nota"] = ""
+        d.to_csv(ruta, index=False)
+        r = al.informe(ruta, "Superior", self.N, os.path.join(w, "out"), B=200, B_nist=30)
+        self.assertTrue(os.path.exists(os.path.join(w, "out", "Superior_auditoria.csv")))
+        self.assertTrue(os.path.exists(os.path.join(w, "out", "Superior_auditoria.md")))
+        self.assertIn("respecto al mecanismo nulo bajo estas pruebas", r["md"])
+        with self.assertRaises(ValueError):                                   # muy pocos sorteos
+            d.iloc[:10].to_csv(ruta, index=False)
+            al.informe(ruta, "Superior", self.N, os.path.join(w, "out2"), B=50, B_nist=10)
+
+
+class TestListasPremios(unittest.TestCase):
+    def test_es_pdf_distingue_html_de_error(self):
+        import listas_premios as lp
+        w = tempfile.mkdtemp()
+        a, b = os.path.join(w, "a.pdf"), os.path.join(w, "b.pdf")
+        open(a, "wb").write(b"<!DOCTYPE html><html>Error | Loter\xc3\xada Nacional</html>")
+        open(b, "wb").write(b"%PDF-1.4 ...")
+        self.assertFalse(lp.es_pdf(a))
+        self.assertTrue(lp.es_pdf(b))
+
+    def test_bajar_no_conserva_html_viejo_y_registra_faltantes(self):
+        import listas_premios as lp
+        from unittest import mock
+        w = tempfile.mkdtemp()
+        open(os.path.join(w, "superior1.pdf"), "wb").write(b"<!DOCTYPE html>")     # descarga mala previa
+        def falso(url, destino, timeout=40):
+            if url.endswith("2.pdf"):
+                open(destino, "wb").write(b"%PDF-1.4 x")
+                return True
+            return False
+        with mock.patch.object(lp, "_bajar_uno", falso):
+            r = lp.bajar("superior", 1, 3, w, pausa=0)
+        self.assertEqual(r["nuevos"], 1)
+        self.assertEqual(r["faltan"], [1, 3])
+        self.assertFalse(os.path.exists(os.path.join(w, "superior1.pdf")))
+        self.assertTrue(os.path.exists(os.path.join(w, "superior2.pdf")))
+        self.assertEqual(open(os.path.join(w, "faltantes.txt")).read().split(), ["1", "3"])
+
+    def test_juego_desconocido_no_produce_numeros_y_los_tres_tienen_lector(self):
+        import listas_premios as lp
+        with self.assertRaises(SystemExit):
+            lp.leer_carpeta("juego_inventado", tempfile.mkdtemp())
+        self.assertTrue(all(c["verificado"] and c["url_confirmada"] for c in lp.JUEGOS.values()))
+        self.assertEqual(set(lp.JUEGOS), {"superior", "mayor", "zodiaco"})
+
+    def test_encabezado_y_numero_60000(self):
+        import listas_premios as lp
+        for t in ("SORTEO SUPERIOR 2543 CELEBRADO A LAS 20:00 HRS. EL VIERNES 2 DE MARZO DE 2018, EN",
+                  "SORTEO SUPERIOR 2658 CELEBRADO A LAS 20:00 HRS. EL VIERNES 2 DE OCTUBRE 2020, EN",
+                  "SORTEO SUPERIOR 2900 CELEBRADO A PARTIR DE LAS 20:00 HRS. EL VIERNES 9 DE OCTUBRE DE 2026, EN"):
+            self.assertIsNotNone(lp.RE_ENC.search(t), t)
+        self.assertEqual(lp._norm60("60000"), "00000")
+        self.assertEqual(lp._norm60("59999"), "59999")
+
+
+class TestAuditoriaMayorZodiaco(unittest.TestCase):
+    def test_mayor_tres_premios_agrupa_todos_y_hay_pares(self):
+        import auditoria_loteria as al
+        rng = np.random.default_rng(1)
+        n = 300
+        df = pd.DataFrame({"sorteo": np.arange(n), "fecha": "2020-01-01",
+                           **{c: [f"{int(x):05d}" for x in rng.integers(0, 60000, n)] for c in ("primero", "segundo", "tercero")}})
+        t = al.auditar(df, 60000, B=300, B_nist=50)
+        pr = " | ".join(t["prueba"])
+        self.assertIn("todos: chi2 dígito pos1", pr)
+        self.assertIn("tercero: autocorrelación lag-1", pr)
+        self.assertIn("segundo vs tercero", pr)
+        self.assertTrue(((t["p"] >= 0) & (t["p"] <= 1)).all())
+
+    def test_zodiaco_detecta_signo_sesgado(self):
+        import auditoria_loteria as al
+        rng = np.random.default_rng(2)
+        filas = []
+        for s in range(300):
+            sg = "LEO" if rng.random() < 0.4 else al.SIGNOS_ZOD[int(rng.integers(0, 12))]
+            filas.append(dict(sorteo=1000 + s, fecha="2020-01-01", variante="regular", tipo="principal", numero=f"{int(rng.integers(0, 10000)):04d}", signo=sg))
+            for _ in range(6):
+                filas.append(dict(sorteo=1000 + s, fecha="2020-01-01", variante="regular", tipo="secundario", numero=f"{int(rng.integers(0, 10000)):04d}",
+                                  signo=al.SIGNOS_ZOD[int(rng.integers(0, 12))]))
+        d = pd.DataFrame(filas)
+        t, dp = al.auditar_zodiaco(d, B=300, B_nist=50)
+        self.assertEqual(len(dp), 300)
+        r = t[t["prueba"].str.contains("12 signos")].iloc[0]
+        self.assertLess(r["p"], 0.001)
+        self.assertEqual(al.CIFRAS, 5)                                      # se restaura
+
+    def test_zodiaco_uniforme_sin_senal(self):
+        import auditoria_loteria as al
+        rng = np.random.default_rng(5)
+        filas = []
+        for s in range(400):
+            for k in range(7):
+                filas.append(dict(sorteo=s, fecha="2020-01-01", variante="regular", tipo="principal" if k == 0 else "secundario",
+                                  numero=f"{int(rng.integers(0, 10000)):04d}", signo=al.SIGNOS_ZOD[int(rng.integers(0, 12))]))
+        t, _ = al.auditar_zodiaco(pd.DataFrame(filas), B=300, B_nist=50)
+        self.assertFalse(t["senal"].any())
+
+
+class TestSelladoBillete(unittest.TestCase):
+    def setUp(self):
+        import sellado_billete as sb
+        self.sb = sb
+        self.w = tempfile.mkdtemp()
+        self.db = os.path.join(self.w, "t.db")
+        rng = np.random.default_rng(0)
+        f0 = datetime.date(2025, 1, 7)
+        for j, esp, pr, desde in (("mayor", 60000, ("primero", "segundo", "tercero"), 3602), ("zodiaco", 10000, ("primero",), 1319)):
+            cif = len(str(esp - 1))
+            filas = []
+            for i in range(60):
+                fila = dict(sorteo=desde + i, fecha=str(f0 + datetime.timedelta(days=14 * i if j == "mayor" else 7 * i)), variante="", primero="",
+                            segundo="", tercero="", signo="", otros="")
+                for c in pr:
+                    fila[c] = f"{int(rng.integers(0, esp)):0{cif}d}"
+                if j == "zodiaco":
+                    fila["signo"] = sb.SIGNOS[int(rng.integers(0, 12))]
+                    fila["otros"] = ";".join(f"{int(rng.integers(0, 10000)):04d}:{sb.SIGNOS[int(rng.integers(0, 12))]}" for _ in range(6))
+                filas.append(fila)
+            sb.guardar_historial(self.w, j, pd.DataFrame(filas, columns=sb.COLS_HIST))
+
+    def _fecha_ult(self, j):
+        return pd.to_datetime(self.sb.cargar_historial(self.w, j)["fecha"].iloc[-1]).to_pydatetime()
+
+    def test_generar_es_determinista_valido_y_distinto_del_azar(self):
+        sb = self.sb
+        for j in ("mayor", "zodiaco"):
+            d = sb.cargar_historial(self.w, j)
+            esp = sb.JUEGOS_B[j]["espacio"]
+            for m in sb.PROTOCOLO_DEF["metodos"]:
+                a, b = sb.generar(j, m, 9999, d), sb.generar(j, m, 9999, d)
+                self.assertEqual(a, b)
+                self.assertTrue(all(0 <= int(x) < esp and len(x) == sb.JUEGOS_B[j]["cifras"] for x in a["numeros"]))
+                self.assertEqual(len(set(a["numeros"])), len(a["numeros"]))
+                self.assertEqual(a["signo"] is not None, j == "zodiaco")
+        d = sb.cargar_historial(self.w, "mayor")
+        self.assertNotEqual(sb.generar("mayor", "control_uniforme", 1, d), sb.generar("mayor", "control_uniforme_b", 1, d))
+
+    def test_no_sella_si_el_siguiente_sorteo_pudo_ocurrir(self):
+        sb = self.sb
+        d = sb.cargar_historial(self.w, "mayor")
+        ult = self._fecha_ult("mayor")
+        self.assertTrue(sb.puede_sellar(d, ult + datetime.timedelta(days=3))[0])
+        ok, motivo = sb.puede_sellar(d, ult + datetime.timedelta(days=14))
+        self.assertFalse(ok)
+        self.assertIn("ex-ante", motivo)
+
+    def test_ciclo_sella_idempotente_y_evalua_con_integridad(self):
+        sb = self.sb
+        sin_red = lambda u, d: False
+        ah = self._fecha_ult("mayor") + datetime.timedelta(days=2)
+        ah = ah if ah <= self._fecha_ult("zodiaco") + datetime.timedelta(days=5) else ah
+        r = sb.ciclo(self.db, self.w, os.path.join(self.w, "pdf"), juegos=["mayor"], ahora=ah, bajar_uno=sin_red)
+        self.assertEqual(len(r["sellados"]), len(sb.PROTOCOLO_DEF["metodos"]))
+        self.assertEqual(r["errores"], [])
+        r2 = sb.ciclo(self.db, self.w, os.path.join(self.w, "pdf"), juegos=["mayor"], ahora=ah, bajar_uno=sin_red)
+        self.assertEqual(r2["sellados"], [])
+        sel = sb._sellos(self.db)
+        self.assertTrue(all(sb.verificar(self.db, s["sello_id"])["ok"] for s in sel))
+        # no se puede sellar un sorteo ya conocido
+        d = sb.cargar_historial(self.w, "mayor")
+        with self.assertRaises(ValueError):
+            sb.sellar(self.db, "mayor", int(d["sorteo"].max()), "control_uniforme", sb.generar("mayor", "control_uniforme", 1, d), d, "x")
+        # llega el resultado: se evalúa
+        obj = int(d["sorteo"].max()) + 1
+        nueva = dict(sorteo=obj, fecha=str(ah.date()), variante="", primero="00001", segundo="00002", tercero="00003", signo="", otros="")
+        sb.guardar_historial(self.w, "mayor", pd.concat([d, pd.DataFrame([nueva])], ignore_index=True))
+        ev = sb.evaluar_pendientes(self.db, self.w)
+        self.assertEqual(len(ev["evaluados"]), len(sb.PROTOCOLO_DEF["metodos"]))
+        # un sello alterado no se evalúa
+        self.assertEqual(sb.evaluar_pendientes(self.db, self.w)["evaluados"], [])
+
+    def test_error_de_red_al_actualizar_impide_sellar(self):
+        sb = self.sb
+        def baja(url, dest):
+            raise OSError("sin red")
+        ah = self._fecha_ult("zodiaco") + datetime.timedelta(days=2)
+        r = sb.ciclo(self.db, self.w, os.path.join(self.w, "p"), juegos=["zodiaco"], ahora=ah, bajar_uno=baja)
+        self.assertEqual(r["sellados"], [])
+        self.assertTrue(any("no se sella" in m for _, m in r["omitidos"]))
+
+    def test_sello_manipulado_falla_verificacion(self):
+        sb = self.sb
+        d = sb.cargar_historial(self.w, "zodiaco")
+        s = sb.sellar(self.db, "zodiaco", int(d["sorteo"].max()) + 1, "control_uniforme", sb.generar("zodiaco", "control_uniforme", 5, d), d, "x")
+        con = __import__("sqlite3").connect(self.db)
+        con.execute("UPDATE sellos_billete SET payload_json=replace(payload_json,'\"signo\":\"','\"signo\":\"X') WHERE sello_id=?", (s["sello_id"],))
+        con.commit(); con.close()
+        self.assertFalse(sb.verificar(self.db, s["sello_id"])["ok"])
+
+    def test_puntaje_exacto_terminacion_digitos_y_signo(self):
+        sb = self.sb
+        res = {"principales": [12345, 40000, 59999], "otros": [], "signo": None}
+        p = sb.puntaje("mayor", {"numeros": ["12345", "99945", "00000"], "signo": None}, res)
+        self.assertEqual(p["exacto"], 1)
+        self.assertEqual(p["terminacion2"], 3)                            # 12345 y 99945 (45) y 00000 (00 de 40000)
+        self.assertEqual(p["digitos"], 5 + 2 + 4)                         # 12345 vs 12345 ; 99945 vs 12345/59999 -> 2 ; 00000 vs 40000 -> 4
+        z = sb.puntaje("zodiaco", {"numeros": ["0638", "1197"], "signo": "LEO"}, {"principales": [638], "otros": [1197, 5], "signo": "LEO"})
+        self.assertEqual((z["exacto"], z["exacto_7"], z["signo"]), (1, 2, 1))
+
+    def test_nulo_monte_carlo_calibrado(self):
+        sb = self.sb
+        rng = np.random.default_rng(0)
+        sel = {"numeros": [f"{x:05d}" for x in (1, 2, 3)], "signo": None}
+        sim = sb._puntajes_nulo("mayor", sel, 40000, rng)
+        # P(terminación2 de un número fijo coincide con alguno de 3 premios distintos) ~ 3/100
+        self.assertAlmostEqual(sim["terminacion2"].mean(), 3 * 0.03, delta=0.01)
+        # contraste independiente (bucle simple) del puntaje de dígitos bajo el nulo
+        r2 = np.random.default_rng(9)
+        tot = 0
+        for _ in range(6000):
+            P = r2.choice(60000, 3, replace=False)
+            tot += sum(max(sum(a == b for a, b in zip(f"{x:05d}", f"{int(p):05d}")) for p in P) for x in (1, 2, 3))
+        self.assertAlmostEqual(sim["digitos"].mean(), tot / 6000, delta=0.08)
+
+    def test_informe_sin_ventaja_con_azar_y_sin_sellos(self):
+        sb = self.sb
+        self.assertIn("Aún no hay sellos evaluados", sb.informe(self.db, None, None)["md"])
+        rng = np.random.default_rng(3)
+        d = sb.cargar_historial(self.w, "mayor")
+        obj0 = int(d["sorteo"].max())
+        for i in range(25):
+            obj = obj0 + 1 + i
+            dd = sb.cargar_historial(self.w, "mayor")
+            for m in ("control_uniforme", "frec_digitos"):
+                sb.sellar(self.db, "mayor", obj, m, sb.generar("mayor", m, obj, dd), dd, "x")
+            nueva = dict(sorteo=obj, fecha="2030-01-01", variante="", signo="", otros="",
+                         **{c: f"{int(rng.integers(0, 60000)):05d}" for c in ("primero", "segundo", "tercero")})
+            sb.guardar_historial(self.w, "mayor", pd.concat([dd, pd.DataFrame([nueva])], ignore_index=True))
+            sb.evaluar_pendientes(self.db, self.w)
+        r = sb.informe(self.db, None, os.path.join(self.w, "out"), B=2000)
+        self.assertEqual(len(r["tabla"]), 6)
+        self.assertIn("Sin evidencia de ventaja", r["md"])
+        self.assertTrue(os.path.exists(os.path.join(self.w, "out", "billete_informe.md")))
+
+    def test_actualizar_historial_hueco_y_encabezado_distinto(self):
+        sb = self.sb
+        import listas_premios as lp
+        d = sb.cargar_historial(self.w, "mayor")
+        u = int(d["sorteo"].max())
+        existentes = {u + 2, u + 3}                                         # u+1 no existe: hueco; u+3 trae encabezado de otro sorteo
+
+        def baja(url, dest):
+            n = int(re.search(r"mayor(\d+)\.pdf", url).group(1))
+            return n in existentes
+
+        def lee(path):
+            n = int(re.search(r"mayor(\d+)\.pdf", str(path)).group(1))
+            if n == u + 3:
+                return dict(sorteo=u + 99, fecha="2030-01-01", ok=True, nota="", primero="1", segundo="2", tercero="3"), []
+            return dict(sorteo=n, fecha="2030-01-01", ok=True, nota="", primero="11111", segundo="22222", tercero="33333"), []
+        r = sb.actualizar_historial("mayor", self.w, os.path.join(self.w, "p"), baja, lee)
+        self.assertEqual(r["nuevos"], [u + 2])
+        self.assertIn(u + 1, r["huecos"])
+        self.assertTrue(any("encabezado distinto" in e for e in r["errores"]))
+        self.assertEqual(int(sb.cargar_historial(self.w, "mayor")["sorteo"].max()), u + 2)
+
+    def test_falla_de_red_no_avanza_el_historial(self):
+        sb = self.sb
+        def baja(url, dest):
+            raise OSError("sin red")
+        antes = len(sb.cargar_historial(self.w, "zodiaco"))
+        r = sb.actualizar_historial("zodiaco", self.w, os.path.join(self.w, "p"), baja, lambda p: None)
+        self.assertEqual(r["nuevos"], [])
+        self.assertTrue(r["errores"])
+        self.assertEqual(len(sb.cargar_historial(self.w, "zodiaco")), antes)
+
+    def test_convertir_lectura_zodiaco_y_mayor(self):
+        sb = self.sb
+        p = os.path.join(self.w, "z.csv")
+        pd.DataFrame([dict(sorteo=1, fecha="2020-01-05", variante="regular", tipo="principal", numero="7", signo="LEO"),
+                      dict(sorteo=1, fecha="2020-01-05", variante="regular", tipo="secundario", numero="1197", signo="GEMINIS")]).to_csv(p, index=False)
+        d = sb.convertir_lectura("zodiaco", p)
+        self.assertEqual(d.iloc[0]["primero"], "0007")
+        self.assertEqual(d.iloc[0]["otros"], "1197:GEMINIS")
 
 
 if __name__ == "__main__":

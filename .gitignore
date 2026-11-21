@@ -15,3 +15,8 @@ resultados/*
 !resultados/ciclo_sellado/
 # Copias de seguridad de CSV que genera --actualizar en cada corrida (inflarian el repositorio)
 Data/backup/
+
+# PDFs oficiales (se pueden volver a bajar; el historial leido vive en Data/billete)
+loteria_pdfs/mayor/
+loteria_pdfs/superior/
+loteria_pdfs/zodiaco/

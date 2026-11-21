@@ -45,7 +45,7 @@ import outliers_forensic as of
 import pruebas_extra as px
 import thesis_experiments as te
 
-CODIGO = ["games_spec.py", "audit_db.py", "acciones.py", "false_positive_lab.py", "forensic_hypothesis_lab.py", "deteccion_temporal.py", "forense_operativo.py", "paralelo.py", "paralelo_juegos.py", "ciclo_sellado.py", "config_unificada.py", "control_center.py", "descargar_sorteos.py", "forensics.py", "outliers_forensic.py",
+CODIGO = ["games_spec.py", "audit_db.py", "acciones.py", "false_positive_lab.py", "forensic_hypothesis_lab.py", "deteccion_temporal.py", "forense_operativo.py", "paralelo.py", "paralelo_juegos.py", "ciclo_sellado.py", "auditoria_loteria.py", "listas_premios.py", "sellado_billete.py", "config_unificada.py", "control_center.py", "descargar_sorteos.py", "forensics.py", "outliers_forensic.py",
           "econometrics_forensic.py", "models_forensic.py", "meta_evaluator.py", "thesis_experiments.py",
           "lottery_master.py", "gpu_utils.py", "features_avanzadas.py", "gpu_montecarlo.py", "deep_audit.py",
           "wheeling.py", "ganadores.py", "pruebas_extra.py", "crf_lineal.py", "black_box.py", "produccion.py", "nulo_fisico.py",
@@ -80,6 +80,8 @@ CFG_DEFECTO = {
     "capa3": {"activar": True, "B": 100, "n_cal": 20000},
     "ciclo_sellado": {"modelos": ["Shrink_Frec#s0", "Frec_EWM#s0", "Markov#s0", "Ridge#s0", "Hawkes_Point#s0"], "control_uniforme": True, "B": 20000, "alpha": 0.05,
                        "sesiones_del_dia": True, "zona_utc": -6, "margen_min": 30},
+    "ciclo_billete": {"metodos": ["control_uniforme", "control_uniforme_b", "frec_digitos", "frio_digitos", "repite_ultimo"], "n_sellar": 10, "B": 20000, "alpha": 0.05, "zona_utc": -6},
+    "auditoria_loteria": {"B": 5000, "B_nist": 1000, "alpha": 0.05, "semilla": 0},
     "ensemble": {"K_externo": 5, "min_train": 0.4, "B_boot": 1000, "modelos": None},
     "metricas": {"ganancia_informacion": True, "reality_check": True, "spa": True, "estabilidad_binomial": True},
     "economia": {"bolsa": 51_600_000, "otros_boletos": 3_000_000, "beta": None, "impuesto": 0.0, "n_boletos": 5,
@@ -1037,6 +1039,16 @@ def main(argv=None):
                          "para el siguiente sorteo de cada juego AL DÍA (corre --pronostico antes para que existan las predicciones)")
     ap.add_argument("--informe_sellos", action="store_true",
                     help="informe estadístico exacto del desempeño de los sellos evaluados contra el azar (resultados/ciclo_sellado/)")
+    ap.add_argument("--ciclo_billete", action="store_true",
+                    help="Superior/Mayor/Zodiaco: baja la lista de premios nueva, evalúa sellos y sella números ex-ante (Data/billete, registros/ DB)")
+    ap.add_argument("--informe_billete", action="store_true",
+                    help="informe estadístico de los sellos de billete evaluados contra el azar (resultados/ciclo_billete/)")
+    ap.add_argument("--auditoria_loteria", metavar="CSV",
+                    help="auditoría de uniformidad/independencia/NIST de sorteos de billete (Superior) desde el CSV de listas_premios.py leer "
+                         "(resultados/auditoria_loteria/)")
+    ap.add_argument("--loteria_nombre", default="Superior", help="con --auditoria_loteria: nombre del sorteo")
+    ap.add_argument("--loteria_espacio", type=int, default=60000,
+                    help="con --auditoria_loteria: cuántos números distintos existen (Superior: 60000 = 00000..59999)")
     ap.add_argument("--latex_2_0", action="store_true",
                     help="arma tesis_output/main_2_0.tex con los CSV de resultados/ de todas las capas")
     ap.add_argument("--pronostico", action="store_true",
@@ -1146,6 +1158,28 @@ def main(argv=None):
         if a.informe_sellos:
             import ciclo_sellado as cs
             r = cs.informe(cfg["db"], cfg, juegos, os.path.join(cfg["salida_dir"], "ciclo_sellado"))
+            print(r["md"])
+            return
+        if a.ciclo_billete or a.informe_billete:
+            import sellado_billete as sb
+            if a.ciclo_billete:
+                r = sb.ciclo(cfg["db"], os.path.join(cfg["data_dir"], "billete"), os.path.join(cfg["salida_dir"], "billete_pdfs"), cfg=cfg,
+                             seed=cfg.get("seed", 0))
+                print(json.dumps({k: v for k, v in r.items() if k != "actualizados"}, ensure_ascii=False, indent=1, default=str))
+                for j, u in r["actualizados"].items():
+                    print(f"{j}: nuevos={u['nuevos']} huecos={u['huecos']}")
+            if a.informe_billete:
+                print(sb.informe(cfg["db"], cfg, os.path.join(cfg["salida_dir"], "ciclo_billete"))["md"])
+            return
+        if a.auditoria_loteria:
+            import auditoria_loteria as al
+            cal = cfg.get("auditoria_loteria") or {}
+            _args = (os.path.join(cfg["salida_dir"], "auditoria_loteria"), int(cal.get("B", 5000)),
+                     int(cal.get("B_nist", 1000)), int(cal.get("semilla", 0)), float(cal.get("alpha", 0.05)))
+            if "signo" in open(a.auditoria_loteria, encoding="utf-8").readline():      # CSV largo del Zodiaco
+                r = al.informe_zodiaco(a.auditoria_loteria, a.loteria_nombre, *_args)
+            else:
+                r = al.informe(a.auditoria_loteria, a.loteria_nombre, a.loteria_espacio, *_args)
             print(r["md"])
             return
         if a.latex_2_0:
