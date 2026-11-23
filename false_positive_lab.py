@@ -77,6 +77,15 @@ def correr_nulos(juego, N=1500, reps=100, B=99, seed=0, cfg_sd=None, progreso=No
             filas.append({"juego": sp.clave, "rep": r, "modulo": x["modulo"], "prueba": x["prueba"], "p_mc": float(x["p_mc"]),
                           "q_BH": float(x["q_BH"]) if np.isfinite(x["q_BH"]) else np.nan, "primaria": bool(x["primaria"]),
                           "p_min_posible": float(x["p_min_posible"]), "estado": x["estado"]})
+        # Ventaja fuera de muestra (EWMA, GNN_SAGE): "rechazo" = ventaja_medible (IC95 de la ganancia de información > 0 en marginal y conjunta).
+        # No es un p-valor: se codifica 0.0 (rechazo) / 1.0 (no) y NO es primaria; KS y ECE de estas filas no tienen sentido.
+        vent = res.get("ventaja_oos")
+        if vent is not None and len(vent):
+            for _, x in vent.iterrows():
+                mod = "gnn" if str(x["modelo"]).upper().startswith("GNN") else "ventaja_oos"
+                filas.append({"juego": sp.clave, "rep": r, "modulo": mod, "prueba": f"{x['modelo']}: ventaja OOS medible",
+                              "p_mc": 0.0 if bool(x["ventaja_medible"]) else 1.0, "q_BH": np.nan, "primaria": False,
+                              "p_min_posible": 0.0, "estado": "NA"})
         if progreso:
             progreso((r + 1) / reps, f"{sp.clave}: historial nulo {r + 1}/{reps}")
     return pd.DataFrame(filas)

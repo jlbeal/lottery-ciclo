@@ -5002,6 +5002,31 @@ class TestAtribucionOmnibusModulos(unittest.TestCase):
         self.assertNotIn("bayes|x", o)               # sin re-prueba definida: queda NO_EVALUADA en la clasificación
 
 
+class TestLabVentajaOOS(unittest.TestCase):
+    def test_ventaja_oos_y_gnn_entran_a_la_tabla_de_fpr(self):
+        import false_positive_lab as fpl
+        import signal_discovery as sd
+        orig = sd.correr_signal_discovery
+        hall = pd.DataFrame(columns=["modulo", "prueba", "p_mc", "q_BH", "primaria", "p_min_posible", "estado"])
+        calls = {"n": 0}
+
+        def falso(d, sp, cfg=None, seed=0, **k):
+            calls["n"] += 1
+            v = pd.DataFrame([{"modelo": "EWMA", "ventaja_medible": False}, {"modelo": "GNN_SAGE", "ventaja_medible": calls["n"] == 1}])
+            return {"hallazgos": hall, "ventaja_oos": v}
+        sd.correr_signal_discovery = falso
+        try:
+            df = fpl.correr_nulos("Tris", N=50, reps=4, B=19, seed=1)
+        finally:
+            sd.correr_signal_discovery = orig
+        self.assertEqual(set(df["modulo"]), {"ventaja_oos", "gnn"})
+        t = fpl.tabla_fpr(df)
+        g = t[t["modulo"] == "gnn"].iloc[0]
+        self.assertEqual((g["n"], g["rechazos"]), (4, 1))
+        self.assertFalse(bool(g["primaria"]))
+        self.assertEqual(t[t["modulo"] == "ventaja_oos"].iloc[0]["rechazos"], 0)
+
+
 class TestPMonteCarloUnificado(unittest.TestCase):
     @staticmethod
     def _ref(obs, nula, lado="der"):             # copia congelada de anomalias._mc_p previa

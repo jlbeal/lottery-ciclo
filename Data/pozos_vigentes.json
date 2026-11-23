@@ -4,5 +4,11 @@
   "bolsa": 0,
   "otros_boletos": 0,
   "fecha": "AAAA-MM-DD"
+ },
+ "Chispazo": {
+  "bolsa": 319547.8,
+  "otros_boletos": 0,
+  "fecha": "2026-11-22",
+  "_fuente": "1er lugar del sorteo 12390 en loterianacional.gob.mx/Chispazo/Resultados: 2 ganadores x $159,773.90. Es el premio mayor del ULTIMO sorteo jugado (pari-mutuel), no un pozo anunciado. otros_boletos=0 usa el supuesto de la configuracion."
  }
 }
