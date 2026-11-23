@@ -1,0 +1,475 @@
+{
+ "run_id": "20261123-080709",
+ "reps": 100,
+ "B": 199,
+ "N": 1500,
+ "alpha": 0.05,
+ "juegos": {
+  "Melate": {
+   "crt": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "evt": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "geometria": {
+    "estado": "VALIDADO",
+    "detectores": 3,
+    "veredictos": {
+     "CALIBRADO": 3
+    },
+    "anticonservadores": []
+   },
+   "ising": {
+    "estado": "VALIDADO",
+    "detectores": 4,
+    "veredictos": {
+     "CALIBRADO": 4
+    },
+    "anticonservadores": []
+   },
+   "kernel_cpd": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "scan": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "tda": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "wavelet": {
+    "estado": "VALIDADO",
+    "detectores": 5,
+    "veredictos": {
+     "CALIBRADO": 5
+    },
+    "anticonservadores": []
+   }
+  },
+  "Revancha": {
+   "crt": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "evt": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "geometria": {
+    "estado": "VALIDADO",
+    "detectores": 3,
+    "veredictos": {
+     "CALIBRADO": 3
+    },
+    "anticonservadores": []
+   },
+   "ising": {
+    "estado": "VALIDADO",
+    "detectores": 4,
+    "veredictos": {
+     "CALIBRADO": 4
+    },
+    "anticonservadores": []
+   },
+   "kernel_cpd": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "scan": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "tda": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "wavelet": {
+    "estado": "VALIDADO",
+    "detectores": 5,
+    "veredictos": {
+     "CALIBRADO": 5
+    },
+    "anticonservadores": []
+   }
+  },
+  "Revanchita": {
+   "crt": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "evt": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "geometria": {
+    "estado": "VALIDADO",
+    "detectores": 3,
+    "veredictos": {
+     "CALIBRADO": 3
+    },
+    "anticonservadores": []
+   },
+   "ising": {
+    "estado": "VALIDADO",
+    "detectores": 4,
+    "veredictos": {
+     "CALIBRADO": 4
+    },
+    "anticonservadores": []
+   },
+   "kernel_cpd": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "scan": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "tda": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "wavelet": {
+    "estado": "VALIDADO",
+    "detectores": 5,
+    "veredictos": {
+     "CALIBRADO": 5
+    },
+    "anticonservadores": []
+   }
+  },
+  "Melate-Retro": {
+   "crt": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "evt": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "geometria": {
+    "estado": "VALIDADO",
+    "detectores": 3,
+    "veredictos": {
+     "CALIBRADO": 3
+    },
+    "anticonservadores": []
+   },
+   "ising": {
+    "estado": "VALIDADO",
+    "detectores": 4,
+    "veredictos": {
+     "CALIBRADO": 4
+    },
+    "anticonservadores": []
+   },
+   "kernel_cpd": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "scan": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "tda": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "wavelet": {
+    "estado": "VALIDADO",
+    "detectores": 5,
+    "veredictos": {
+     "CALIBRADO": 5
+    },
+    "anticonservadores": []
+   }
+  },
+  "Chispazo": {
+   "crt": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "evt": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "geometria": {
+    "estado": "VALIDADO",
+    "detectores": 3,
+    "veredictos": {
+     "CALIBRADO": 3
+    },
+    "anticonservadores": []
+   },
+   "ising": {
+    "estado": "VALIDADO",
+    "detectores": 4,
+    "veredictos": {
+     "CALIBRADO": 4
+    },
+    "anticonservadores": []
+   },
+   "kernel_cpd": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "scan": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "tda": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "wavelet": {
+    "estado": "ANTICONSERVADOR",
+    "detectores": 5,
+    "veredictos": {
+     "CALIBRADO": 4,
+     "ANTICONSERVADOR": 1
+    },
+    "anticonservadores": [
+     "dwt_energia_fina"
+    ]
+   }
+  },
+  "Tris": {
+   "crt": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "evt": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "geometria": {
+    "estado": "VALIDADO",
+    "detectores": 3,
+    "veredictos": {
+     "CALIBRADO": 3
+    },
+    "anticonservadores": []
+   },
+   "ising": {
+    "estado": "VALIDADO",
+    "detectores": 4,
+    "veredictos": {
+     "CALIBRADO": 4
+    },
+    "anticonservadores": []
+   },
+   "kernel_cpd": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "scan": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "tda": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "wavelet": {
+    "estado": "VALIDADO",
+    "detectores": 5,
+    "veredictos": {
+     "CALIBRADO": 5
+    },
+    "anticonservadores": []
+   }
+  },
+  "Gana-Gato": {
+   "crt": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "evt": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "geometria": {
+    "estado": "VALIDADO",
+    "detectores": 3,
+    "veredictos": {
+     "CALIBRADO": 3
+    },
+    "anticonservadores": []
+   },
+   "ising": {
+    "estado": "VALIDADO",
+    "detectores": 4,
+    "veredictos": {
+     "CALIBRADO": 4
+    },
+    "anticonservadores": []
+   },
+   "kernel_cpd": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "scan": {
+    "estado": "VALIDADO",
+    "detectores": 2,
+    "veredictos": {
+     "CALIBRADO": 2
+    },
+    "anticonservadores": []
+   },
+   "tda": {
+    "estado": "VALIDADO",
+    "detectores": 8,
+    "veredictos": {
+     "CALIBRADO": 8
+    },
+    "anticonservadores": []
+   },
+   "wavelet": {
+    "estado": "VALIDADO",
+    "detectores": 5,
+    "veredictos": {
+     "CALIBRADO": 5
+    },
+    "anticonservadores": []
+   }
+  }
+ },
+ "criterio": "VALIDADO = sin anticonservadores ni sin-resolución con reps>=100 y B>=199; no prueba calibración fina."
+}
