@@ -71,3 +71,8 @@ Contratos de datos con procedencia (medido/simulado/declarado), unidades e incer
 - `atribucion_sesgo.py`: `atribuir_estadistico`, `estadistico_ventana`, `estadistico_omnibus`; `ventana[k]` ya no es NO_EVALUADA.
 - `multiplicidad.p_mc(obs, nula, lado)` con `der|izq|bilateral`; `anomalias._mc_p` delega en él. Decisión del caso bilateral: p = min(1, 2·min(der, izq)). Cambio frente al código anterior: el bilateral de TDA ya no puede pasar de 1 (valores ≤1 idénticos); los demás p no cambian (prueba de equivalencia).
 - Pruebas nuevas: `TestAtribucionEstadistico` (4), `TestPMonteCarloUnificado` (2) y las de laboratorio.
+
+## Atribución de hallazgos omnibus de módulos
+- `atribucion_sesgo.atribuir_modulo` y `atribuciones_para_modulos` (EVT, Ising, geometría, wavelet, TDA, KernelCPD, CRT) por re-prueba con permutación libre y estratificada por factor; `forense_investigacion` guarda `atribucion_omnibus` y lo pasa a `clasificar_hallazgos`.
+- Validación de detectores pesados (corrida local, 100 reps, B=199, N=1500, 7 juegos): todos VALIDADO; `dwt_energia_fina` en Chispazo salió ANTICONSERVADOR con 100 reps (11/100) y CALIBRADO con 300 reps (17/300, IC95 0.033–0.089). Resultado en `Data/validacion_detectores.json`. GNN pendiente (requiere torch/TensorFlow).
+- Pruebas nuevas: `TestAtribucionOmnibusModulos` (3).

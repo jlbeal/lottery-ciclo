@@ -321,6 +321,18 @@ def _perm_estadistico(Y, estadistico, B, rng, estratos=None):
     return obs, (k + 1) / (B + 1)
 
 
+def _veredicto_estratos(pg, filas, alpha):
+    """(estado, factor, texto) a partir del p global y de las filas por factor de una re-prueba estratificada."""
+    expl = [g["factor"] for g in filas if g["estado"] == "EXPLICADO_POR_FACTOR"]
+    if not filas:
+        return "NO_EVALUADA", None, "ningún factor con ≥2 niveles de tamaño suficiente"
+    if pg > alpha:
+        return "SIN_EVIDENCIA", None, "el estadístico del hallazgo no supera al azar en esta prueba: no hay nada que atribuir"
+    if expl:
+        return "ATRIBUIBLE", (expl[0] if len(expl) == 1 else expl), "el hallazgo desaparece al conservar la mezcla de: " + ", ".join(expl)
+    return "NO_EXPLICADO", None, "el hallazgo persiste al estratificar por todos los factores disponibles"
+
+
 def atribuir_estadistico(draws, sp, estadistico, nombre="hallazgo", cfg=None, registros=None, seed=0, B=None, alpha=0.05, Y=None):
     """Atribución de un hallazgo que NO es un suceso binario (ventana[k], omnibus): se vuelve a calcular SU PROPIO estadístico
     `estadistico(Y)->float` (mayor = más raro) bajo una permutación ESTRATIFICADA por cada factor.
@@ -365,16 +377,8 @@ def atribuir_estadistico(draws, sp, estadistico, nombre="hallazgo", cfg=None, re
             estado = "NO_EXPLICADO_POR_FACTOR"
         filas.append({"factor": nom, "n": int(m.sum()), "niveles": [str(x) for x in validos], "p_global": pgm, "p_estratos": pe,
                       "estado": estado, "p_min_posible": 1.0 / (B + 1.0), "inferencia": "ASOCIACION"})
-    expl = [g["factor"] for g in filas if g["estado"] == "EXPLICADO_POR_FACTOR"]
-    if not filas:
-        est_g, txt = "NO_EVALUADA", "ningún factor con ≥2 niveles de tamaño suficiente"
-    elif pg > alpha:
-        est_g, txt = "SIN_EVIDENCIA", "el estadístico del hallazgo no supera al azar en esta prueba: no hay nada que atribuir"
-    elif expl:
-        est_g, txt = "ATRIBUIBLE", "el hallazgo desaparece al conservar la mezcla de: " + ", ".join(expl)
-    else:
-        est_g, txt = "NO_EXPLICADO", "el hallazgo persiste al estratificar por todos los factores disponibles"
-    return {"hallazgo": nombre, "estado": est_g, "factor": expl[0] if len(expl) == 1 else (None if not expl else expl),
+    est_g, fac, txt = _veredicto_estratos(pg, filas, alpha)
+    return {"hallazgo": nombre, "estado": est_g, "factor": fac,
             "p_global": pg, "estadistico": obs, "B": B, "factores": filas, "avisos": avisos, "inferencia": "ASOCIACION",
             "p_holm": None, "confundido_con": [], "resumen": txt}
 
@@ -410,6 +414,159 @@ def estadistico_omnibus(sp, tipo="scan_multivariado", ventanas=None):
     raise ValueError(f"omnibus desconocido: {tipo}")
 
 
+def _tabla_obs(df, col):
+    return {str(r[col]): float(r["obs"]) for _, r in df.iterrows() if np.isfinite(float(r["obs"]))}
+
+
+def _obs_evt(d, sp, seed):
+    import evt_avanzado as ev
+    return _tabla_obs(ev.correr_evt(d, sp, B=2, seed=seed), "medida")
+
+
+def _obs_ising(d, sp, seed):
+    import fisica_estadistica as fe
+    return _tabla_obs(fe.prueba_ising(d, sp, B=2, seed=seed), "estadistico")
+
+
+def _obs_geometria(d, sp, seed):
+    import geometria_info as gi
+    return _tabla_obs(gi.prueba_geometrica(d, sp, B=2, seed=seed), "estadistico")
+
+
+def _obs_wavelet(d, sp, seed):
+    import espectral_wavelet as ew
+    return _tabla_obs(ew.correr_wavelet(d, sp, B=2, seed=seed)["tabla"], "estadistico")
+
+
+def _obs_tda(d, sp, seed):
+    import tda_avanzado as ta
+    return _tabla_obs(ta.correr_tda_avanzado(d, sp, B=2, seed=seed)["tabla"], "resumen")
+
+
+def _obs_kernel(d, sp, seed):
+    import cambios_kernel as ck
+    return {"ganancia máx. 1 corte (RBF)": float(ck.correr_kernel_cpd(d, sp, B=2, seed=seed)["ganancia_obs"])}
+
+
+def _obs_crt(d, sp, seed):
+    import signal_discovery as sd
+    return {"crt_ewma|frecuencia": float(sd.crt_ewma_dado_frecuencia(d, sp, B=2, seed=seed)["estadistico"]),
+            "crt_gap|frecuencia": float(sd.crt_gap_dado_frecuencia(d, sp, B=2, seed=seed)["estadistico"])}
+
+
+# módulo -> (función que devuelve {prueba: estadístico observado}, lado de la prueba: 'der' o 'bilateral' como en el propio módulo)
+MODULOS_OMNIBUS = {"evt": (_obs_evt, "der"), "ising": (_obs_ising, "bilateral"), "geometria": (_obs_geometria, "der"),
+                   "wavelet": (_obs_wavelet, "der"), "tda": (_obs_tda, "bilateral"), "kernel_cpd": (_obs_kernel, "der"),
+                   "crt": (_obs_crt, "der")}
+
+
+def _rareza(obs, mu, lado):
+    return obs if lado == "der" else abs(obs - mu)
+
+
+def atribuir_modulo(draws, sp, modulo, cfg=None, registros=None, seed=0, B=None, alpha=0.05, obs_fn=None, lado=None):
+    """Atribución de TODOS los estadísticos de un módulo omnibus (EVT, Ising, geometría, wavelet, TDA, KernelCPD, CRT) con una sola serie de
+    re-pruebas: el módulo se vuelve a calcular sobre historiales con el orden permutado (a) libremente y (b) dentro de los niveles de cada
+    factor. Devuelve {prueba: resumen} con el mismo formato que `atribuir_estadistico`.
+    Si el hallazgo persiste al conservar la mezcla del factor, el factor NO lo explica; si desaparece, queda asociado a él (asociación, no causa).
+    Costo: (1 + nº de factores) · B ejecuciones del módulo con B interno mínimo. Límite: solo estructura GRUESA (época, sesión) puede ser absorbida."""
+    if obs_fn is None:
+        if modulo not in MODULOS_OMNIBUS:
+            raise ValueError(f"módulo omnibus desconocido: {modulo}")
+        obs_fn, lado_def = MODULOS_OMNIBUS[modulo]
+        lado = lado or lado_def
+    lado = lado or "der"
+    sp = gs.spec(sp)
+    cfg = cfg or {}
+    B = int(B or cfg.get("B_omnibus", 99))
+    minn = int(cfg.get("min_sorteos_por_nivel", 30))
+    d = draws.reset_index(drop=True)
+    N = len(d)
+    rng = np.random.default_rng(seed)
+    obs0 = obs_fn(d, sp, seed)
+    pruebas = sorted(obs0)
+    Fdf, avisos = construir_factores(d, sp, cfg, registros)
+
+    def corrida(perm_fun):
+        v = {p: [] for p in pruebas}
+        for b in range(B):
+            o = obs_fn(d.iloc[perm_fun()].reset_index(drop=True), sp, seed + 1 + b)
+            for p in pruebas:
+                v[p].append(o.get(p, np.nan))
+        return {p: np.asarray(x, float) for p, x in v.items()}
+
+    libre = corrida(lambda: rng.permutation(N))
+    mu = {p: float(np.nanmean(libre[p])) for p in pruebas}
+    r_obs = {p: _rareza(obs0[p], mu[p], lado) for p in pruebas}
+
+    def pval(nula, p):
+        x = np.array([_rareza(v, mu[p], lado) for v in nula[p] if np.isfinite(v)])
+        return (1 + int((x >= r_obs[p] - 1e-12).sum())) / (len(x) + 1)
+
+    pg = {p: pval(libre, p) for p in pruebas}
+    filas = {p: [] for p in pruebas}
+    for nom in Fdf.columns:
+        s = Fdf[nom]
+        vc = s.dropna().value_counts()
+        validos = vc[vc >= minn].index
+        if len(validos) < 2:
+            avisos.append(f"{nom}: <2 niveles con ≥{minn} sorteos; factor omitido")
+            continue
+        ok = s.isin(validos).to_numpy()
+        idx_ok = np.where(ok)[0]
+        est = pd.Categorical(s[ok]).codes.astype(int)
+        grupos = [idx_ok[est == v] for v in np.unique(est)]
+
+        def perm_est(grupos=grupos, idx_ok=idx_ok):
+            perm = np.arange(N)
+            for ix in grupos:
+                perm[ix] = ix[rng.permutation(len(ix))]
+            return perm
+        nula = corrida(perm_est)
+        for p in pruebas:
+            pe = pval(nula, p)
+            estado = "SIN_HALLAZGO" if pg[p] > alpha else ("EXPLICADO_POR_FACTOR" if pe > alpha else "NO_EXPLICADO_POR_FACTOR")
+            filas[p].append({"factor": nom, "n": int(ok.sum()), "niveles": [str(x) for x in validos], "p_global": pg[p], "p_estratos": pe,
+                             "estado": estado, "inferencia": "ASOCIACION"})
+    out = {}
+    for p in pruebas:
+        est_g, fac, txt = _veredicto_estratos(pg[p], filas[p], alpha)
+        out[p] = {"estado": est_g, "factor": fac, "p_holm": None, "confundido_con": [], "inferencia": "ASOCIACION", "resumen": txt,
+                  "p_global": pg[p], "B": B, "factores": filas[p], "avisos": avisos}
+    return out
+
+
+def atribuciones_para_modulos(draws, sp, hallazgos, cfg=None, registros=None, seed=0, B=None, alpha=0.05):
+    """{'modulo|prueba': resumen} para los hallazgos omnibus de la tabla unificada. Solo se re-calcula un módulo si alguno de sus hallazgos
+    primarios tiene p crudo ≤ alpha (para el resto no hay nada que atribuir: SIN_EVIDENCIA sin costo). Módulos sin re-prueba definida
+    (bayes, conformal...) no aparecen y quedan NO_EVALUADA."""
+    out = {}
+    if hallazgos is None or not len(hallazgos):
+        return out
+    for mod, g in hallazgos.groupby("modulo"):
+        if mod not in MODULOS_OMNIBUS:
+            continue
+        sig = g[(g["p_mc"].astype(float) <= alpha) & (g.get("primaria", True) != False) & (g.get("estado", "") != "DESCARTADA")]  # noqa: E712
+        for _, r in g.iterrows():
+            if r["p_mc"] == r["p_mc"] and float(r["p_mc"]) > alpha:
+                out[f"{mod}|{r['prueba']}"] = {"estado": "SIN_EVIDENCIA", "factor": None, "p_holm": None, "confundido_con": [],
+                                               "inferencia": "ASOCIACION", "resumen": "p crudo > alpha: nada que atribuir"}
+        if not len(sig):
+            continue
+        try:
+            res = atribuir_modulo(draws, sp, mod, cfg, registros, seed, B, alpha)
+        except Exception as e:                                        # un módulo que falla no tumba el resto
+            for _, r in sig.iterrows():
+                out[f"{mod}|{r['prueba']}"] = {"estado": "NO_EVALUADA", "factor": None, "p_holm": None, "confundido_con": [],
+                                               "inferencia": "ASOCIACION", "motivo": f"{type(e).__name__}: {e}"}
+            continue
+        for _, r in sig.iterrows():
+            k = str(r["prueba"])
+            out[f"{mod}|{k}"] = res.get(k) or {"estado": "NO_EVALUADA", "factor": None, "p_holm": None, "confundido_con": [],
+                                               "inferencia": "ASOCIACION", "motivo": "la prueba no es re-evaluable"}
+    return out
+
+
 MIN_SORTEOS_SESION = 60
 
 
@@ -438,7 +595,7 @@ def atribuir_sesion(draws, sp, s, k, nombre=None, cfg=None, registros=None, seed
 def atribuciones_para_motor(draws, sp, tabla_motor, cfg=None, registros=None, seed=0, B=None, alpha=0.05, solo_no_descartadas=True):
     """
     Una atribución INDEPENDIENTE por cada hipótesis candidata del motor (frecuencia/par). Devuelve {hipotesis: resumen_hallazgo}.
-    sesion[s,k] se atribuye solo con los sorteos de esa sesión (`atribuir_sesion`). ventana[k] se atribuye con `atribuir_estadistico` (re-prueba estratificada de su propio estadístico; los omnibus con `estadistico_omnibus`). Los tipos no mapeables quedan 'NO_EVALUADA' (nunca heredan la atribución de otro hallazgo).
+    sesion[s,k] se atribuye solo con los sorteos de esa sesión (`atribuir_sesion`). ventana[k] se atribuye con `atribuir_estadistico` (re-prueba estratificada de su propio estadístico; los omnibus con `estadistico_omnibus`). los omnibus de módulos (EVT, Ising, geometría, wavelet, TDA, KernelCPD, CRT) con `atribuciones_para_modulos`. Los tipos no mapeables quedan 'NO_EVALUADA' (nunca heredan la atribución de otro hallazgo).
     """
     out = {}
     if tabla_motor is None or not len(tabla_motor):

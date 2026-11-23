@@ -4954,6 +4954,54 @@ class TestLaboratorioPesado(unittest.TestCase):
                 self.assertEqual(len(_j.load(fh)["corridas"]), 2)
 
 
+class TestAtribucionOmnibusModulos(unittest.TestCase):
+    """Atribución de hallazgos omnibus (EVT, Ising, geometría, wavelet, TDA, KernelCPD, CRT) por re-prueba estratificada."""
+
+    @staticmethod
+    def _sesgar(d, a, b, seed=0):
+        rng = np.random.default_rng(seed)
+        w = np.ones(28)
+        w[:10] = 2.5
+        w /= w.sum()
+        for i in range(a, b):
+            d.loc[i, ["n1", "n2", "n3", "n4", "n5"]] = [int(x) for x in np.sort(rng.choice(28, 5, replace=False, p=w) + 1)]
+        return d
+
+    def test_cambio_de_epoca_queda_asociado_a_periodo_y_nulo_no_atribuye(self):
+        import atribucion_sesgo as ab
+        d = self._sesgar(gs.simular_sorteos("Chispazo", 1000, seed=2).reset_index(drop=True), 500, 1000)
+        r = ab.atribuir_modulo(d, "Chispazo", "kernel_cpd", {"n_epocas": 4}, seed=1, B=39)["ganancia máx. 1 corte (RBF)"]
+        self.assertEqual(r["estado"], "ATRIBUIBLE")
+        self.assertEqual(r["factor"], "periodo")
+        self.assertEqual(r["inferencia"], "ASOCIACION")
+        nulo = gs.simular_sorteos("Chispazo", 600, seed=5)
+        for v in ab.atribuir_modulo(nulo, "Chispazo", "wavelet", {}, seed=1, B=29).values():
+            self.assertEqual(v["estado"], "SIN_EVIDENCIA")
+
+    def test_todos_los_modulos_registrados_devuelven_estadisticos(self):
+        import atribucion_sesgo as ab
+        d = gs.simular_sorteos("Chispazo", 400, seed=3)
+        sp = gs.spec("Chispazo")
+        for mod, (fn, lado) in ab.MODULOS_OMNIBUS.items():
+            obs = fn(d, sp, 0)
+            self.assertTrue(obs and all(np.isfinite(v) for v in obs.values()), mod)
+            self.assertIn(lado, ("der", "bilateral"))
+        with self.assertRaises(ValueError):
+            ab.atribuir_modulo(d, "Chispazo", "inexistente")
+
+    def test_para_modulos_filtra_por_p_y_respeta_modulos_sin_reprueba(self):
+        import atribucion_sesgo as ab
+        d = self._sesgar(gs.simular_sorteos("Chispazo", 1000, seed=2).reset_index(drop=True), 500, 1000)
+        h = pd.DataFrame([
+            {"modulo": "kernel_cpd", "prueba": "ganancia máx. 1 corte (RBF)", "p_mc": 0.001, "primaria": True, "estado": "EXPLORATORIA"},
+            {"modulo": "wavelet", "prueba": "cwt_max_potencia", "p_mc": 0.6, "primaria": True, "estado": "DESCARTADA"},
+            {"modulo": "bayes", "prueba": "x", "p_mc": 0.001, "primaria": True, "estado": "EXPLORATORIA"}])
+        o = ab.atribuciones_para_modulos(d, "Chispazo", h, {"n_epocas": 4}, B=29, seed=1)
+        self.assertEqual(o["kernel_cpd|ganancia máx. 1 corte (RBF)"]["estado"], "ATRIBUIBLE")
+        self.assertEqual(o["wavelet|cwt_max_potencia"]["estado"], "SIN_EVIDENCIA")
+        self.assertNotIn("bayes|x", o)               # sin re-prueba definida: queda NO_EVALUADA en la clasificación
+
+
 class TestPMonteCarloUnificado(unittest.TestCase):
     @staticmethod
     def _ref(obs, nula, lado="der"):             # copia congelada de anomalias._mc_p previa

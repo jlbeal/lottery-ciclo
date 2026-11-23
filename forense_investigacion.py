@@ -175,6 +175,10 @@ def investigar(draws, sp, cfg=None, perfil=None, db=None, run_id="", seed=None, 
         tm = ((res.get("descubrimiento") or {}).get("motor") or {}).get("tabla")
         res["atribucion_hallazgos"] = paso("atribucion_por_hallazgo",
                                            lambda: ab.atribuciones_para_motor(d_uso, sp, tm, ba, regs, seed, alpha=alpha), 0.62) or {}
+        # 5.0: atribución de los hallazgos omnibus (EVT, Ising, geometría, wavelet, TDA, KernelCPD, CRT) por re-prueba estratificada
+        hall_o = (res.get("descubrimiento") or {}).get("hallazgos")
+        res["atribucion_omnibus"] = paso("atribucion_omnibus",
+                                         lambda: ab.atribuciones_para_modulos(d_uso, sp, hall_o, ba, regs, seed, alpha=alpha), 0.64) or {}
     if hipotesis_lab:
         import forensic_hypothesis_lab as fhl
         tmh = ((res.get("descubrimiento") or {}).get("motor") or {}).get("tabla")
@@ -208,7 +212,7 @@ def investigar(draws, sp, cfg=None, perfil=None, db=None, run_id="", seed=None, 
                   bool(any(x.get("p_holm", 1) < alpha for x in res["fisico"]["bolas"].get("resultados", []))))
     hall_c = res["descubrimiento"]["hallazgos"] if res.get("descubrimiento") else None
     tm_c = ((res.get("descubrimiento") or {}).get("motor") or {}).get("tabla")
-    cls = (cl.clasificar_hallazgos(hall_c, res.get("atribucion"), ok_integ, alpha, ev_fis)
+    cls = (cl.clasificar_hallazgos(hall_c, res.get("atribucion"), ok_integ, alpha, ev_fis, res.get("atribucion_omnibus"))
            + cl.clasificar_motor(tm_c, res.get("atribucion_hallazgos"), ok_integ, alpha, ev_fis)
            + cl.clasificar_factores(res.get("atribucion"), ok_integ, alpha, ev_fis))
     res["clasificacion"] = cls
