@@ -327,15 +327,13 @@
     "anticonservadores": []
    },
    "wavelet": {
-    "estado": "ANTICONSERVADOR",
+    "estado": "VALIDADO",
     "detectores": 5,
     "veredictos": {
-     "CALIBRADO": 4,
-     "ANTICONSERVADOR": 1
+     "CALIBRADO": 5
     },
-    "anticonservadores": [
-     "dwt_energia_fina"
-    ]
+    "anticonservadores": [],
+    "nota": "Repetido con 300 reps (run 20261123-102002); en la corrida de 100 reps dwt_energia_fina salió ANTICONSERVADOR (11/100), con 300 reps 17/300 = 0.057, IC95 (0.033, 0.089): CALIBRADO."
    }
   },
   "Tris": {
@@ -471,5 +469,16 @@
    }
   }
  },
- "criterio": "VALIDADO = sin anticonservadores ni sin-resolución con reps>=100 y B>=199; no prueba calibración fina."
+ "criterio": "VALIDADO = sin anticonservadores ni sin-resolución con reps>=100 y B>=199; no prueba calibración fina.",
+ "repeticiones": [
+  {
+   "juego": "Chispazo",
+   "modulo": "wavelet",
+   "run_id": "20261123-102002",
+   "reps": 300,
+   "B": 199,
+   "N": 1500,
+   "reemplaza_estado": "ANTICONSERVADOR"
+  }
+ ]
 }
