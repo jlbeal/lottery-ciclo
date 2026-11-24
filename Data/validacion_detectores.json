@@ -334,6 +334,60 @@
     },
     "anticonservadores": [],
     "nota": "Repetido con 300 reps (run 20261123-102002); en la corrida de 100 reps dwt_energia_fina salió ANTICONSERVADOR (11/100), con 300 reps 17/300 = 0.057, IC95 (0.033, 0.089): CALIBRADO."
+   },
+   "gnn": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": [],
+    "nota": "Corrida local 20261123-165814 (100 reps, B=199, N=1500) solo en Chispazo. 'Rechazo' = ventaja OOS medible; 0/100, IC95 (0, 0.036). Mide falsos positivos, NO potencia.",
+    "potencia": {
+     "sesgo_leve_bola": {
+      "detectadas": 33,
+      "reps": 40,
+      "potencia": 0.825
+     },
+     "sesgo_fuerte_bola": {
+      "detectadas": 40,
+      "reps": 40,
+      "potencia": 1.0
+     },
+     "dependencia_pares": {
+      "detectadas": 40,
+      "reps": 40,
+      "potencia": 1.0
+     }
+    },
+    "potencia_nota": "Chispazo, N=1500, 40 reps por escenario, semilla 11; efecto real plantado."
+   },
+   "ventaja_oos": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": [],
+    "nota": "Corrida local 20261123-165814 (100 reps, B=199, N=1500) solo en Chispazo. 'Rechazo' = ventaja OOS medible; 0/100, IC95 (0, 0.036). Mide falsos positivos, NO potencia.",
+    "potencia": {
+     "sesgo_leve_bola": {
+      "detectadas": 39,
+      "reps": 40,
+      "potencia": 0.975
+     },
+     "sesgo_fuerte_bola": {
+      "detectadas": 40,
+      "reps": 40,
+      "potencia": 1.0
+     },
+     "dependencia_pares": {
+      "detectadas": 40,
+      "reps": 40,
+      "potencia": 1.0
+     }
+    },
+    "potencia_nota": "Chispazo, N=1500, 40 reps por escenario, semilla 11; efecto real plantado."
    }
   },
   "Tris": {
@@ -479,6 +533,15 @@
    "B": 199,
    "N": 1500,
    "reemplaza_estado": "ANTICONSERVADOR"
+  },
+  {
+   "juego": "Chispazo",
+   "modulo": "gnn+ventaja_oos",
+   "run_id": "20261123-165814",
+   "reps": 100,
+   "B": 199,
+   "N": 1500,
+   "reemplaza_estado": null
   }
  ]
 }

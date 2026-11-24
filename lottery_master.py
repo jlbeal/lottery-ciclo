@@ -967,7 +967,17 @@ def imprimir_estado(estados):
     print(df.to_string(index=False))
 
 
+def _consola_segura():
+    """En Windows la salida redirigida (Measure-Command, | tee, >) usa cp1252 y no puede imprimir α, ≥, ·: se imprime con '?' en vez de abortar."""
+    for flujo in (sys.stdout, sys.stderr):
+        try:
+            flujo.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv=None):
+    _consola_segura()
     ap = argparse.ArgumentParser(description="Auditoría forense de loterías mexicanas (7 juegos)")
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--juegos", nargs="+", choices=list(gs.GAMES))

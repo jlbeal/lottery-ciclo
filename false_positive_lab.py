@@ -291,6 +291,34 @@ def retardo_deteccion(juego="Chispazo", N=1500, reps=40, intensidad=4.0, ventana
 # ----------------------------------------------------------------------------------------------
 # Orquestación e informe
 # ----------------------------------------------------------------------------------------------
+ESCENARIOS_POTENCIA_OOS = ("sesgo_leve_bola", "sesgo_fuerte_bola", "dependencia_pares")
+
+
+def potencia_ventaja_oos(juego="Chispazo", N=1500, reps=30, seed=0, cfg_sd=None, escenarios=ESCENARIOS_POTENCIA_OOS):
+    """POTENCIA de la ventaja fuera de muestra: en historiales con un efecto real plantado (sesgo leve 2x, fuerte 6x en una bola, o pares que
+    salen juntos) ¿con qué frecuencia cada modelo (EWMA, GNN_SAGE si cfg_sd['gnn']) declara `ventaja_medible`? Complementa el FPR: un modelo
+    que nunca declara ventaja tendría FPR 0 pero potencia 0. -> DataFrame (escenario, modelo, detectadas, reps, potencia, IC95)."""
+    import signal_discovery as sd
+    import simulador_escenarios as se
+    sp = gs.spec(juego)
+    c = dict(sd.CFG_SD_DEF)
+    c.update(cfg_sd or {})
+    filas = []
+    for esc in escenarios:
+        cuenta, vistos = {}, 0
+        for r in range(reps):
+            g = se.generar(esc, juego=sp.clave, N=N, seed=seed + 43 * (r + 1))
+            v = sd._ventaja_oos(g["draws"], sp, c, seed + r)
+            vistos += 1
+            for _, x in v.iterrows():
+                cuenta[x["modelo"]] = cuenta.get(x["modelo"], 0) + int(bool(x["ventaja_medible"]))
+        for mod, k in cuenta.items():
+            lo, hi = ic_clopper_pearson(k, vistos)
+            filas.append({"escenario": esc, "modelo": mod, "detectadas": k, "reps": vistos, "potencia": k / vistos,
+                          "IC95": (round(lo, 3), round(hi, 3))})
+    return pd.DataFrame(filas)
+
+
 def _laboratorio_juego(args):
     """Todo el laboratorio de UN juego (unidad de reparto entre núcleos). `sub` solo existe en modo serial."""
     j, N, reps, B, seed, alpha, cfg_sd, ra, sub, anuncio = args
@@ -305,6 +333,7 @@ def _laboratorio_juego(args):
                                 if gs.spec(j).tipo == "subset" else {"estado": "NO_APLICA (juego posicional)"})
     anuncio(0.88, f"{j}: potencia y retardo")
     r["potencia"] = potencia_mezcla(j, N, ra, B, seed, cfg_sd) if gs.spec(j).tipo == "subset" else pd.DataFrame()
+    r["potencia_oos"] = (potencia_ventaja_oos(j, N, ra, seed, cfg_sd) if gs.spec(j).tipo == "subset" else pd.DataFrame())
     r["retardo"] = (retardo_deteccion(j, N, ra, seed=seed, alpha=alpha)
                     if gs.spec(j).tipo == "subset" else {"estado": "NO_APLICA (juego posicional)"})
     return r
@@ -394,6 +423,14 @@ def resumen_validacion(out, min_reps=100, min_B=199):
                 est = "VALIDADO"
             mods[mod] = {"estado": est, "detectores": int(len(g)), "veredictos": {k: int(x) for k, x in v.items()},
                          "anticonservadores": g.loc[g["veredicto"] == "ANTICONSERVADOR", "prueba"].tolist()}
+        po = r.get("potencia_oos")
+        if po is not None and len(po):
+            for mod, patron in (("gnn", "GNN"), ("ventaja_oos", "EWMA")):
+                g2 = po[po["modelo"].str.upper().str.startswith(patron)]
+                if mod in mods and len(g2):
+                    mods[mod]["potencia"] = {x["escenario"]: {"detectadas": int(x["detectadas"]), "reps": int(x["reps"]),
+                                                              "potencia": round(float(x["potencia"]), 3), "IC95": list(x["IC95"])}
+                                             for _, x in g2.iterrows()}
         res[j] = mods
     return {"run_id": out["run_id"], "reps": out["reps"], "B": out["B"], "N": out["N"], "alpha": out["alpha"], "juegos": res,
             "criterio": f"VALIDADO = sin anticonservadores ni sin-resolución con reps>={min_reps} y B>={min_B}; no prueba calibración fina."}
@@ -450,6 +487,11 @@ def informe_md(out):
             for _, x in r["potencia"].iterrows():
                 M.append(f"- {x['escenario']}: potencia {x['potencia_sensibilidad']:.2f} (IC95 {x['IC95_potencia']}), especificidad {x['especificidad']:.2f}, "
                          f"FDR de la mezcla 50/50 {x['FDR_mezcla_50_50']:.2f}.")
+        po = r.get("potencia_oos")
+        if po is not None and len(po):
+            M.append("\n### Potencia de la ventaja fuera de muestra (efecto real plantado)\n")
+            for _, x in po.iterrows():
+                M.append(f"- {x['escenario']} · {x['modelo']}: {x['detectadas']}/{x['reps']} = {x['potencia']:.2f} (IC95 {x['IC95']}).")
         rt = r["retardo"]
         if "retardo_mediano" in rt:
             M.append(f"\n### Retardo de detección (detector de referencia)\n- {rt['detectadas']}/{rt['reps']} detectadas, {rt['falsas_alarmas_previas']} falsas alarmas antes del cambio, "
@@ -474,6 +516,7 @@ def guardar(out, carpeta):
     resumen = {"run_id": rid, "N": out["N"], "reps": out["reps"], "B": out["B"], "seed": out["seed"], "alpha": out["alpha"],
                "juegos": {j: {"fpr": r["fpr"].to_dict("records"), "fwer": r["fwer"].to_dict("records"), "ventanas": r["ventanas"],
                               "atribucion_nula": r["atribucion_nula"].to_dict("records"), "atribucion_conocida": r["atribucion_conocida"],
-                              "retardo": r["retardo"], "potencia": r["potencia"].to_dict("records")} for j, r in out["juegos"].items()}}
+                              "retardo": r["retardo"], "potencia": r["potencia"].to_dict("records"),
+                              "potencia_oos": r["potencia_oos"].to_dict("records") if "potencia_oos" in r else []} for j, r in out["juegos"].items()}}
     with open(os.path.join(carpeta, f"resumen_{rid}.json"), "w", encoding="utf-8") as f:
         json.dump(resumen, f, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))

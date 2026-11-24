@@ -5027,6 +5027,34 @@ class TestLabVentajaOOS(unittest.TestCase):
         self.assertEqual(t[t["modulo"] == "ventaja_oos"].iloc[0]["rechazos"], 0)
 
 
+class TestPotenciaVentajaOOS(unittest.TestCase):
+    def test_potencia_cuenta_por_escenario_y_modelo_y_entra_al_resumen(self):
+        import false_positive_lab as fpl
+        import signal_discovery as sd
+        orig = sd._ventaja_oos
+        n = {"i": 0}
+
+        def falso(d, sp, c, seed):
+            n["i"] += 1
+            return pd.DataFrame([{"modelo": "EWMA", "ventaja_medible": True}, {"modelo": "GNN_SAGE", "ventaja_medible": n["i"] % 2 == 0}])
+        sd._ventaja_oos = falso
+        try:
+            po = fpl.potencia_ventaja_oos("Chispazo", N=80, reps=4, seed=1, escenarios=("sesgo_fuerte_bola", "dependencia_pares"))
+        finally:
+            sd._ventaja_oos = orig
+        self.assertEqual(len(po), 4)
+        e = po[(po["escenario"] == "sesgo_fuerte_bola") & (po["modelo"] == "EWMA")].iloc[0]
+        self.assertEqual((e["detectadas"], e["reps"], e["potencia"]), (4, 4, 1.0))
+        g = po[(po["escenario"] == "sesgo_fuerte_bola") & (po["modelo"] == "GNN_SAGE")].iloc[0]
+        self.assertEqual(g["detectadas"], 2)
+        fpr = pd.DataFrame([{"modulo": "gnn", "prueba": "GNN_SAGE: ventaja OOS medible", "veredicto": "CALIBRADO"},
+                            {"modulo": "ventaja_oos", "prueba": "EWMA: ventaja OOS medible", "veredicto": "CALIBRADO"}])
+        out = {"run_id": "t", "reps": 100, "B": 199, "N": 1500, "alpha": 0.05, "juegos": {"Chispazo": {"fpr": fpr, "potencia_oos": po}}}
+        v = fpl.resumen_validacion(out)["juegos"]["Chispazo"]
+        self.assertEqual(v["gnn"]["potencia"]["sesgo_fuerte_bola"]["detectadas"], 2)
+        self.assertEqual(v["ventaja_oos"]["potencia"]["dependencia_pares"]["potencia"], 1.0)
+
+
 class TestPMonteCarloUnificado(unittest.TestCase):
     @staticmethod
     def _ref(obs, nula, lado="der"):             # copia congelada de anomalias._mc_p previa
