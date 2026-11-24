@@ -211,6 +211,80 @@
      "CALIBRADO": 5
     },
     "anticonservadores": []
+   },
+   "gnn": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": [],
+    "potencia": {
+     "sesgo_leve_bola": {
+      "detectadas": 15,
+      "reps": 33,
+      "potencia": 0.455,
+      "IC95": [
+       0.281,
+       0.636
+      ]
+     },
+     "sesgo_fuerte_bola": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     },
+     "dependencia_pares": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     }
+    }
+   },
+   "ventaja_oos": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": [],
+    "potencia": {
+     "sesgo_leve_bola": {
+      "detectadas": 26,
+      "reps": 33,
+      "potencia": 0.788,
+      "IC95": [
+       0.611,
+       0.91
+      ]
+     },
+     "sesgo_fuerte_bola": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     },
+     "dependencia_pares": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     }
+    }
    }
   },
   "Revanchita": {
@@ -277,6 +351,80 @@
      "CALIBRADO": 5
     },
     "anticonservadores": []
+   },
+   "gnn": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": [],
+    "potencia": {
+     "sesgo_leve_bola": {
+      "detectadas": 15,
+      "reps": 33,
+      "potencia": 0.455,
+      "IC95": [
+       0.281,
+       0.636
+      ]
+     },
+     "sesgo_fuerte_bola": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     },
+     "dependencia_pares": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     }
+    }
+   },
+   "ventaja_oos": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": [],
+    "potencia": {
+     "sesgo_leve_bola": {
+      "detectadas": 26,
+      "reps": 33,
+      "potencia": 0.788,
+      "IC95": [
+       0.611,
+       0.91
+      ]
+     },
+     "sesgo_fuerte_bola": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     },
+     "dependencia_pares": {
+      "detectadas": 33,
+      "reps": 33,
+      "potencia": 1.0,
+      "IC95": [
+       0.894,
+       1.0
+      ]
+     }
+    }
    }
   },
   "Melate-Retro": {
@@ -690,6 +838,22 @@
      "CALIBRADO": 5
     },
     "anticonservadores": []
+   },
+   "gnn": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
+   },
+   "ventaja_oos": {
+    "estado": "VALIDADO",
+    "detectores": 1,
+    "veredictos": {
+     "CALIBRADO": 1
+    },
+    "anticonservadores": []
    }
   }
  },
@@ -725,6 +889,20 @@
    "B": 199,
    "N": 1500,
    "reemplaza_estado": null
+  },
+  {
+   "run_id": "20261124-111536",
+   "reps": 100,
+   "B": 199,
+   "juegos": [
+    "Revancha",
+    "Revanchita",
+    "Gana-Gato"
+   ],
+   "modulos": [
+    "gnn",
+    "ventaja_oos"
+   ]
   }
  ]
 }
