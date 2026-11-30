@@ -1,6 +1,6 @@
 # Ciclo sellado de billetes (Superior, Mayor, Zodiaco)
 
-- Protocolo `24e0f36ff977`: métodos ['control_uniforme', 'control_uniforme_b', 'frec_digitos', 'frio_digitos', 'repite_ultimo'], 10 números por método y sorteo. Estados de sellos: {'SELLADO': 15, 'EVALUADO': 10}.
+- Protocolo `24e0f36ff977`: métodos ['control_uniforme', 'control_uniforme_b', 'frec_digitos', 'frio_digitos', 'repite_ultimo'], 10 números por método y sorteo. Estados de sellos: {'EVALUADO': 15, 'SELLADO': 15}.
 - Prueba: Monte Carlo exacto bajo el nulo (azar uniforme, sin reposición entre premios); BH entre métodos (los controles aparte).
 - No concluir antes de ~100 sorteos por juego: con 10 números por sorteo el acierto exacto esperado es ~0.0002 por premio y sorteo en Mayor/Superior, así que las métricas parciales (terminación, dígitos) son las que tienen alguna potencia.
 
@@ -25,28 +25,28 @@
 | mayor   | repite_ultimo      | exacto       |         1 |           0 |           0     | 1       | False     |      1 |
 | mayor   | repite_ultimo      | terminacion2 |         1 |           0 |           0.091 | 1       | False     |      1 |
 | mayor   | repite_ultimo      | digitos      |         1 |           4 |           3.443 | 0.4663  | False     |      1 |
-| zodiaco | control_uniforme   | exacto       |         1 |           0 |           0.001 | 1       | True      |        |
-| zodiaco | control_uniforme   | terminacion2 |         1 |           0 |           0.101 | 1       | True      |        |
-| zodiaco | control_uniforme   | digitos      |         1 |           8 |           4.008 | 0.0756  | True      |        |
-| zodiaco | control_uniforme   | exacto_7     |         1 |           0 |           0.008 | 1       | True      |        |
-| zodiaco | control_uniforme   | signo        |         1 |           0 |           0.081 | 1       | True      |        |
-| zodiaco | control_uniforme_b | exacto       |         1 |           0 |           0.001 | 1       | True      |        |
-| zodiaco | control_uniforme_b | terminacion2 |         1 |           1 |           0.098 | 0.0985  | True      |        |
-| zodiaco | control_uniforme_b | digitos      |         1 |           6 |           4.009 | 0.2391  | True      |        |
-| zodiaco | control_uniforme_b | exacto_7     |         1 |           0 |           0.007 | 1       | True      |        |
-| zodiaco | control_uniforme_b | signo        |         1 |           0 |           0.083 | 1       | True      |        |
-| zodiaco | frec_digitos       | exacto       |         1 |           0 |           0.001 | 1       | False     |      1 |
-| zodiaco | frec_digitos       | terminacion2 |         1 |           0 |           0.097 | 1       | False     |      1 |
-| zodiaco | frec_digitos       | digitos      |         1 |           2 |           4.025 | 0.6021  | False     |      1 |
-| zodiaco | frec_digitos       | exacto_7     |         1 |           0 |           0.007 | 1       | False     |      1 |
-| zodiaco | frec_digitos       | signo        |         1 |           0 |           0.086 | 1       | False     |      1 |
-| zodiaco | frio_digitos       | exacto       |         1 |           0 |           0.001 | 1       | False     |      1 |
-| zodiaco | frio_digitos       | terminacion2 |         1 |           0 |           0.1   | 1       | False     |      1 |
-| zodiaco | frio_digitos       | digitos      |         1 |           0 |           4     | 1       | False     |      1 |
-| zodiaco | frio_digitos       | exacto_7     |         1 |           0 |           0.008 | 1       | False     |      1 |
-| zodiaco | frio_digitos       | signo        |         1 |           0 |           0.083 | 1       | False     |      1 |
-| zodiaco | repite_ultimo      | exacto       |         1 |           0 |           0.001 | 1       | False     |      1 |
-| zodiaco | repite_ultimo      | terminacion2 |         1 |           0 |           0.067 | 1       | False     |      1 |
-| zodiaco | repite_ultimo      | digitos      |         1 |           2 |           2.775 | 0.7085  | False     |      1 |
-| zodiaco | repite_ultimo      | exacto_7     |         1 |           0 |           0.005 | 1       | False     |      1 |
-| zodiaco | repite_ultimo      | signo        |         1 |           0 |           0.08  | 1       | False     |      1 |
+| zodiaco | control_uniforme   | exacto       |         2 |           0 |           0.002 | 1       | True      |        |
+| zodiaco | control_uniforme   | terminacion2 |         2 |           1 |           0.205 | 0.1752  | True      |        |
+| zodiaco | control_uniforme   | digitos      |         2 |          14 |           7.996 | 0.0319  | True      |        |
+| zodiaco | control_uniforme   | exacto_7     |         2 |           0 |           0.016 | 1       | True      |        |
+| zodiaco | control_uniforme   | signo        |         2 |           0 |           0.167 | 1       | True      |        |
+| zodiaco | control_uniforme_b | exacto       |         2 |           0 |           0.002 | 1       | True      |        |
+| zodiaco | control_uniforme_b | terminacion2 |         2 |           1 |           0.203 | 0.1926  | True      |        |
+| zodiaco | control_uniforme_b | digitos      |         2 |           9 |           8.003 | 0.4146  | True      |        |
+| zodiaco | control_uniforme_b | exacto_7     |         2 |           0 |           0.013 | 1       | True      |        |
+| zodiaco | control_uniforme_b | signo        |         2 |           0 |           0.163 | 1       | True      |        |
+| zodiaco | frec_digitos       | exacto       |         2 |           0 |           0.002 | 1       | False     |      1 |
+| zodiaco | frec_digitos       | terminacion2 |         2 |           0 |           0.21  | 1       | False     |      1 |
+| zodiaco | frec_digitos       | digitos      |         2 |           6 |           8.026 | 0.5688  | False     |      1 |
+| zodiaco | frec_digitos       | exacto_7     |         2 |           0 |           0.014 | 1       | False     |      1 |
+| zodiaco | frec_digitos       | signo        |         2 |           0 |           0.17  | 1       | False     |      1 |
+| zodiaco | frio_digitos       | exacto       |         2 |           0 |           0.002 | 1       | False     |      1 |
+| zodiaco | frio_digitos       | terminacion2 |         2 |           0 |           0.203 | 1       | False     |      1 |
+| zodiaco | frio_digitos       | digitos      |         2 |           8 |           8.039 | 0.4728  | False     |      1 |
+| zodiaco | frio_digitos       | exacto_7     |         2 |           0 |           0.015 | 1       | False     |      1 |
+| zodiaco | frio_digitos       | signo        |         2 |           1 |           0.17  | 0.1625  | False     |      1 |
+| zodiaco | repite_ultimo      | exacto       |         2 |           0 |           0.002 | 1       | False     |      1 |
+| zodiaco | repite_ultimo      | terminacion2 |         2 |           0 |           0.142 | 1       | False     |      1 |
+| zodiaco | repite_ultimo      | digitos      |         2 |           5 |           5.616 | 0.6617  | False     |      1 |
+| zodiaco | repite_ultimo      | exacto_7     |         2 |           0 |           0.011 | 1       | False     |      1 |
+| zodiaco | repite_ultimo      | signo        |         2 |           0 |           0.167 | 1       | False     |      1 |
