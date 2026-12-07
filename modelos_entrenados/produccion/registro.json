@@ -946,10 +946,10 @@
  },
  "Tris": {
   "Frecuencia": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Frecuencia.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -957,10 +957,10 @@
    "seg_entrenar": 0.0
   },
   "Frec_EWM": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Frec_EWM.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -968,10 +968,10 @@
    "seg_entrenar": 0.0
   },
   "Markov": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Markov.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -979,10 +979,10 @@
    "seg_entrenar": 0.0
   },
   "NaiveBayes_Forensic": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "NaiveBayes_Forensic.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -990,10 +990,10 @@
    "seg_entrenar": 0.0
   },
   "Shrink_Frec": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Shrink_Frec.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1001,10 +1001,10 @@
    "seg_entrenar": 0.0
   },
   "Hazard_Atraso": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Hazard_Atraso.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1012,21 +1012,21 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
    },
-   "seg_entrenar": 0.0
+   "seg_entrenar": 0.1
   },
   "Poly_Drift": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Poly_Drift.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1034,10 +1034,10 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1045,10 +1045,10 @@
    "seg_entrenar": 0.0
   },
   "KMeans_regimen": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "KMeans_regimen.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1056,10 +1056,10 @@
    "seg_entrenar": 0.0
   },
   "AR_lags": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "AR_lags.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1067,10 +1067,10 @@
    "seg_entrenar": 0.0
   },
   "VAR_Chambers": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "VAR_Chambers.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1078,10 +1078,10 @@
    "seg_entrenar": 0.0
   },
   "HoltWinters_Drift": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "HoltWinters_Drift.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1089,10 +1089,10 @@
    "seg_entrenar": 0.0
   },
   "Kalman_Drift": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Kalman_Drift.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1100,10 +1100,10 @@
    "seg_entrenar": 0.0
   },
   "Hawkes_Point": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Hawkes_Point.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1111,10 +1111,10 @@
    "seg_entrenar": 0.0
   },
   "HierBayes_Session": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "HierBayes_Session.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1122,10 +1122,10 @@
    "seg_entrenar": 0.0
   },
   "Tensor_CP": {
-   "N": 25920,
-   "ultimo_concurso": 36952,
+   "N": 26020,
+   "ultimo_concurso": 37052,
    "archivo": "Tensor_CP.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-07T12:05:45",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
