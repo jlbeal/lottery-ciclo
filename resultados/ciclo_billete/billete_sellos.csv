@@ -24,11 +24,11 @@ SELLOB-superior-2906-control_uniforme_b-0e5791d8,2026-11-28T05:06:08Z,superior,2
 SELLOB-superior-2906-frec_digitos-5bd041d4,2026-11-28T05:06:09Z,superior,2906,frec_digitos,EVALUADO,5bd041d4d26ed1a9171f81629f0c38ed1ae691a1b4def6f0d7dc00fc3d4a3442
 SELLOB-superior-2906-frio_digitos-fc789613,2026-11-28T05:06:09Z,superior,2906,frio_digitos,EVALUADO,fc789613c0de2b8a2c058f274c0098755a08b1dae19755b491fef476b9a9b137
 SELLOB-superior-2906-repite_ultimo-27e445d4,2026-11-28T05:06:09Z,superior,2906,repite_ultimo,EVALUADO,27e445d4f01db5ba81a6b09d08e596f22c435437b9664b3bab5e7aad0ecacd51
-SELLOB-zodiaco-1771-control_uniforme-21779e25,2026-11-30T05:06:24Z,zodiaco,1771,control_uniforme,SELLADO,21779e25fe6894a6ab71590c1c5e15ed485b13f1ffde300f166f7c219f86ece1
-SELLOB-zodiaco-1771-control_uniforme_b-20ddbf25,2026-11-30T05:06:24Z,zodiaco,1771,control_uniforme_b,SELLADO,20ddbf252c004b8f8fa233ae84c7d09021b1769383ed06bb0a0155c10f318e70
-SELLOB-zodiaco-1771-frec_digitos-1c8c141b,2026-11-30T05:06:24Z,zodiaco,1771,frec_digitos,SELLADO,1c8c141b6775fe973989cbcdb3bc0f569ce3acb2f52327e24935c097ba8efc1d
-SELLOB-zodiaco-1771-frio_digitos-c1151be2,2026-11-30T05:06:24Z,zodiaco,1771,frio_digitos,SELLADO,c1151be2a6ab57ccbaddd282b79dcafca926a75faf493c0a4bf5b7d136c13775
-SELLOB-zodiaco-1771-repite_ultimo-59619941,2026-11-30T05:06:24Z,zodiaco,1771,repite_ultimo,SELLADO,596199413a06b88f0034da7018da66cce6c61cc5edd4499163df78dd492365e6
+SELLOB-zodiaco-1771-control_uniforme-21779e25,2026-11-30T05:06:24Z,zodiaco,1771,control_uniforme,EVALUADO,21779e25fe6894a6ab71590c1c5e15ed485b13f1ffde300f166f7c219f86ece1
+SELLOB-zodiaco-1771-control_uniforme_b-20ddbf25,2026-11-30T05:06:24Z,zodiaco,1771,control_uniforme_b,EVALUADO,20ddbf252c004b8f8fa233ae84c7d09021b1769383ed06bb0a0155c10f318e70
+SELLOB-zodiaco-1771-frec_digitos-1c8c141b,2026-11-30T05:06:24Z,zodiaco,1771,frec_digitos,EVALUADO,1c8c141b6775fe973989cbcdb3bc0f569ce3acb2f52327e24935c097ba8efc1d
+SELLOB-zodiaco-1771-frio_digitos-c1151be2,2026-11-30T05:06:24Z,zodiaco,1771,frio_digitos,EVALUADO,c1151be2a6ab57ccbaddd282b79dcafca926a75faf493c0a4bf5b7d136c13775
+SELLOB-zodiaco-1771-repite_ultimo-59619941,2026-11-30T05:06:24Z,zodiaco,1771,repite_ultimo,EVALUADO,596199413a06b88f0034da7018da66cce6c61cc5edd4499163df78dd492365e6
 SELLOB-mayor-4039-control_uniforme-a0e86b5c,2026-12-02T05:06:13Z,mayor,4039,control_uniforme,SELLADO,a0e86b5c03f8b36f9a359d6e71d9274c9a5f5ffc9f892a0ec53960dcc25063b7
 SELLOB-mayor-4039-control_uniforme_b-ed758b75,2026-12-02T05:06:13Z,mayor,4039,control_uniforme_b,SELLADO,ed758b758cb472520303e0b0d1411f703891aa1694108382cd31dbfc92a2225a
 SELLOB-mayor-4039-frec_digitos-f0648320,2026-12-02T05:06:13Z,mayor,4039,frec_digitos,SELLADO,f0648320d47827bd37b8aa047d2bb0c456a440a8326a0f7a215a5a1f641c9d01
@@ -39,3 +39,8 @@ SELLOB-superior-2907-control_uniforme_b-ebb7abef,2026-12-05T05:06:08Z,superior,2
 SELLOB-superior-2907-frec_digitos-64b83b93,2026-12-05T05:06:08Z,superior,2907,frec_digitos,SELLADO,64b83b93d8faba73293770afe987a4452675a078adbccb0de1d878165459bd9c
 SELLOB-superior-2907-frio_digitos-8a146272,2026-12-05T05:06:08Z,superior,2907,frio_digitos,SELLADO,8a146272101007ea450999a4b8d1e1cd2066d866a8eb61f822b41aeb099c080f
 SELLOB-superior-2907-repite_ultimo-1589f0bf,2026-12-05T05:06:08Z,superior,2907,repite_ultimo,SELLADO,1589f0bfbc5904c0a333f4dbe0e2eb739ac922d31ee5d131610288f132a22451
+SELLOB-zodiaco-1772-control_uniforme-d0d940d2,2026-12-07T05:06:13Z,zodiaco,1772,control_uniforme,SELLADO,d0d940d28da2f8e1d41de6069653bbdea4d344644e3c3a5fcbe8013802ec6ffd
+SELLOB-zodiaco-1772-control_uniforme_b-6d6bfacd,2026-12-07T05:06:13Z,zodiaco,1772,control_uniforme_b,SELLADO,6d6bfacd2c41cf348c7acd48984183319ed9e18c7bc64bd724e7614ad6233af4
+SELLOB-zodiaco-1772-frec_digitos-ecdfcedb,2026-12-07T05:06:13Z,zodiaco,1772,frec_digitos,SELLADO,ecdfcedb31ca07d54a6725cb79d61dade605d3a4c98d930f02c3a7133017d8dd
+SELLOB-zodiaco-1772-frio_digitos-d7617078,2026-12-07T05:06:13Z,zodiaco,1772,frio_digitos,SELLADO,d761707820ab598c1f5cc6fdd077135a89eb27f941eb0612fdce88992ea4ba24
+SELLOB-zodiaco-1772-repite_ultimo-6564fdc6,2026-12-07T05:06:13Z,zodiaco,1772,repite_ultimo,SELLADO,6564fdc64988e77a78f24252a678a5d92d2f276a8bf1c48cc95f0fc1256ddd49
