@@ -34,11 +34,11 @@ SELLOB-mayor-4039-control_uniforme_b-ed758b75,2026-12-02T05:06:13Z,mayor,4039,co
 SELLOB-mayor-4039-frec_digitos-f0648320,2026-12-02T05:06:13Z,mayor,4039,frec_digitos,EVALUADO,f0648320d47827bd37b8aa047d2bb0c456a440a8326a0f7a215a5a1f641c9d01
 SELLOB-mayor-4039-frio_digitos-2124e622,2026-12-02T05:06:13Z,mayor,4039,frio_digitos,EVALUADO,2124e62246709b9d077987397820faf9756cf53103db021e1999205ef1f335db
 SELLOB-mayor-4039-repite_ultimo-b01a367d,2026-12-02T05:06:13Z,mayor,4039,repite_ultimo,EVALUADO,b01a367d06c044d20894cc406757e918cf3f2e37d39147b873a444ade3645b77
-SELLOB-superior-2907-control_uniforme-1f8f109e,2026-12-05T05:06:08Z,superior,2907,control_uniforme,SELLADO,1f8f109e923032fc07bde167b86283bcdf02a577977f5fcbb619f94c0684fbfa
-SELLOB-superior-2907-control_uniforme_b-ebb7abef,2026-12-05T05:06:08Z,superior,2907,control_uniforme_b,SELLADO,ebb7abef0e663a17dce2660ec5d328dad5a1d722ca72475a0d20e050290446e9
-SELLOB-superior-2907-frec_digitos-64b83b93,2026-12-05T05:06:08Z,superior,2907,frec_digitos,SELLADO,64b83b93d8faba73293770afe987a4452675a078adbccb0de1d878165459bd9c
-SELLOB-superior-2907-frio_digitos-8a146272,2026-12-05T05:06:08Z,superior,2907,frio_digitos,SELLADO,8a146272101007ea450999a4b8d1e1cd2066d866a8eb61f822b41aeb099c080f
-SELLOB-superior-2907-repite_ultimo-1589f0bf,2026-12-05T05:06:08Z,superior,2907,repite_ultimo,SELLADO,1589f0bfbc5904c0a333f4dbe0e2eb739ac922d31ee5d131610288f132a22451
+SELLOB-superior-2907-control_uniforme-1f8f109e,2026-12-05T05:06:08Z,superior,2907,control_uniforme,EVALUADO,1f8f109e923032fc07bde167b86283bcdf02a577977f5fcbb619f94c0684fbfa
+SELLOB-superior-2907-control_uniforme_b-ebb7abef,2026-12-05T05:06:08Z,superior,2907,control_uniforme_b,EVALUADO,ebb7abef0e663a17dce2660ec5d328dad5a1d722ca72475a0d20e050290446e9
+SELLOB-superior-2907-frec_digitos-64b83b93,2026-12-05T05:06:08Z,superior,2907,frec_digitos,EVALUADO,64b83b93d8faba73293770afe987a4452675a078adbccb0de1d878165459bd9c
+SELLOB-superior-2907-frio_digitos-8a146272,2026-12-05T05:06:08Z,superior,2907,frio_digitos,EVALUADO,8a146272101007ea450999a4b8d1e1cd2066d866a8eb61f822b41aeb099c080f
+SELLOB-superior-2907-repite_ultimo-1589f0bf,2026-12-05T05:06:08Z,superior,2907,repite_ultimo,EVALUADO,1589f0bfbc5904c0a333f4dbe0e2eb739ac922d31ee5d131610288f132a22451
 SELLOB-zodiaco-1772-control_uniforme-d0d940d2,2026-12-07T05:06:13Z,zodiaco,1772,control_uniforme,SELLADO,d0d940d28da2f8e1d41de6069653bbdea4d344644e3c3a5fcbe8013802ec6ffd
 SELLOB-zodiaco-1772-control_uniforme_b-6d6bfacd,2026-12-07T05:06:13Z,zodiaco,1772,control_uniforme_b,SELLADO,6d6bfacd2c41cf348c7acd48984183319ed9e18c7bc64bd724e7614ad6233af4
 SELLOB-zodiaco-1772-frec_digitos-ecdfcedb,2026-12-07T05:06:13Z,zodiaco,1772,frec_digitos,SELLADO,ecdfcedb31ca07d54a6725cb79d61dade605d3a4c98d930f02c3a7133017d8dd
@@ -54,3 +54,8 @@ SELLOB-mayor-4041-control_uniforme_b-a669d615,2026-12-16T05:06:15Z,mayor,4041,co
 SELLOB-mayor-4041-frec_digitos-2ec9d5d2,2026-12-16T05:06:15Z,mayor,4041,frec_digitos,SELLADO,2ec9d5d2d5833e9035dc245bc3f5f3f4368ddbd2c59d93f6cc0bbdef99732c81
 SELLOB-mayor-4041-frio_digitos-618de2ae,2026-12-16T05:06:15Z,mayor,4041,frio_digitos,SELLADO,618de2ae501f1a432f7aab6f4406ce0393da8ff7bc3c7556ed54b17bae6de1cf
 SELLOB-mayor-4041-repite_ultimo-3cf48a61,2026-12-16T05:06:15Z,mayor,4041,repite_ultimo,SELLADO,3cf48a612d24d1f8c518fc03f3d1d97076da84654f845e17e1ac0d44eb296905
+SELLOB-superior-2908-control_uniforme-a84e13b1,2026-12-19T05:06:04Z,superior,2908,control_uniforme,SELLADO,a84e13b18f10d22fb4bf408692b265a395bd5a6d5f8fdff66855799053d462ab
+SELLOB-superior-2908-control_uniforme_b-055d50a4,2026-12-19T05:06:04Z,superior,2908,control_uniforme_b,SELLADO,055d50a4865b457b513728cbc02df3c2384a5575d7fa611eb74fcfb97dd5dd2f
+SELLOB-superior-2908-frec_digitos-830a7590,2026-12-19T05:06:04Z,superior,2908,frec_digitos,SELLADO,830a7590db6ddcbfe9d199d00b666bfda1ada3b3109fb998157370c3fc1aa207
+SELLOB-superior-2908-frio_digitos-a6acb6c5,2026-12-19T05:06:04Z,superior,2908,frio_digitos,SELLADO,a6acb6c5a3417b0a038618899bc6367a6ead022bb783bcfd7309c04e960ef112
+SELLOB-superior-2908-repite_ultimo-03b75528,2026-12-19T05:06:04Z,superior,2908,repite_ultimo,SELLADO,03b755281ad46a00ba8207c194a6c33803ba3a39e408546784df3296a252f87a
