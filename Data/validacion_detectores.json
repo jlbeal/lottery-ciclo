@@ -12,7 +12,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "evt": {
     "estado": "VALIDADO",
@@ -44,7 +46,9 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "scan": {
     "estado": "VALIDADO",
@@ -52,7 +56,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "tda": {
     "estado": "VALIDADO",
@@ -144,7 +150,13 @@
       ]
      }
     },
-    "nota": "Corrida local 20261124-075850 (100 reps, B=199, N=1500): 0/100 falsos positivos, IC95 (0, 0.036). Potencia medida con efecto plantado (33 reps por escenario)."
+    "nota": "Corrida local 20261124-075850 (100 reps, B=199, N=1500): 0/100 falsos positivos, IC95 (0, 0.036). Potencia medida con efecto plantado (33 reps por escenario).",
+    "confirmacion_300_reps": {
+     "veredictos": {
+      "CONSERVADOR": 1
+     },
+     "nota": "0/300 rechazos: criterio de ventaja medible (IC95>0) es conservador; no es un p-valor."
+    }
    }
   },
   "Revancha": {
@@ -154,7 +166,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "evt": {
     "estado": "VALIDADO",
@@ -186,7 +200,9 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "scan": {
     "estado": "VALIDADO",
@@ -194,7 +210,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "tda": {
     "estado": "VALIDADO",
@@ -284,6 +302,12 @@
        1.0
       ]
      }
+    },
+    "confirmacion_300_reps": {
+     "veredictos": {
+      "CONSERVADOR": 1
+     },
+     "nota": "0/300 rechazos: criterio de ventaja medible (IC95>0) es conservador; no es un p-valor."
     }
    }
   },
@@ -294,7 +318,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "evt": {
     "estado": "VALIDADO",
@@ -326,7 +352,9 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "scan": {
     "estado": "VALIDADO",
@@ -334,7 +362,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "tda": {
     "estado": "VALIDADO",
@@ -424,6 +454,12 @@
        1.0
       ]
      }
+    },
+    "confirmacion_300_reps": {
+     "veredictos": {
+      "CONSERVADOR": 1
+     },
+     "nota": "0/300 rechazos: criterio de ventaja medible (IC95>0) es conservador; no es un p-valor."
     }
    }
   },
@@ -434,7 +470,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "evt": {
     "estado": "VALIDADO",
@@ -466,7 +504,9 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "scan": {
     "estado": "VALIDADO",
@@ -474,7 +514,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "tda": {
     "estado": "VALIDADO",
@@ -566,7 +608,13 @@
       ]
      }
     },
-    "nota": "Corrida local 20261124-075850 (100 reps, B=199, N=1500): 0/100 falsos positivos, IC95 (0, 0.036). Potencia medida con efecto plantado (33 reps por escenario)."
+    "nota": "Corrida local 20261124-075850 (100 reps, B=199, N=1500): 0/100 falsos positivos, IC95 (0, 0.036). Potencia medida con efecto plantado (33 reps por escenario).",
+    "confirmacion_300_reps": {
+     "veredictos": {
+      "CONSERVADOR": 1
+     },
+     "nota": "0/300 rechazos: criterio de ventaja medible (IC95>0) es conservador; no es un p-valor."
+    }
    }
   },
   "Chispazo": {
@@ -576,7 +624,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "evt": {
     "estado": "VALIDADO",
@@ -608,7 +658,9 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "scan": {
     "estado": "VALIDADO",
@@ -616,7 +668,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "tda": {
     "estado": "VALIDADO",
@@ -687,7 +741,13 @@
       "potencia": 1.0
      }
     },
-    "potencia_nota": "Chispazo, N=1500, 40 reps por escenario, semilla 11; efecto real plantado."
+    "potencia_nota": "Chispazo, N=1500, 40 reps por escenario, semilla 11; efecto real plantado.",
+    "confirmacion_300_reps": {
+     "veredictos": {
+      "CONSERVADOR": 1
+     },
+     "nota": "0/300 rechazos: criterio de ventaja medible (IC95>0) es conservador; no es un p-valor."
+    }
    }
   },
   "Tris": {
@@ -697,7 +757,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "evt": {
     "estado": "VALIDADO",
@@ -729,7 +791,9 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "scan": {
     "estado": "VALIDADO",
@@ -737,7 +801,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "tda": {
     "estado": "VALIDADO",
@@ -771,7 +837,13 @@
      "CALIBRADO": 1
     },
     "anticonservadores": [],
-    "nota": "Corrida local 20261124-075850 (100 reps, B=199, N=1500): 0/100 falsos positivos, IC95 (0, 0.036). Juego posicional: potencia no medida."
+    "nota": "Corrida local 20261124-075850 (100 reps, B=199, N=1500): 0/100 falsos positivos, IC95 (0, 0.036). Juego posicional: potencia no medida.",
+    "confirmacion_300_reps": {
+     "veredictos": {
+      "CONSERVADOR": 1
+     },
+     "nota": "0/300 rechazos: criterio de ventaja medible (IC95>0) es conservador; no es un p-valor."
+    }
    }
   },
   "Gana-Gato": {
@@ -781,7 +853,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "evt": {
     "estado": "VALIDADO",
@@ -813,7 +887,9 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "scan": {
     "estado": "VALIDADO",
@@ -821,7 +897,9 @@
     "veredictos": {
      "CALIBRADO": 2
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "reps": 300,
+    "B": 199
    },
    "tda": {
     "estado": "VALIDADO",
@@ -853,7 +931,13 @@
     "veredictos": {
      "CALIBRADO": 1
     },
-    "anticonservadores": []
+    "anticonservadores": [],
+    "confirmacion_300_reps": {
+     "veredictos": {
+      "CONSERVADOR": 1
+     },
+     "nota": "0/300 rechazos: criterio de ventaja medible (IC95>0) es conservador; no es un p-valor."
+    }
    }
   }
  },
@@ -903,6 +987,19 @@
     "gnn",
     "ventaja_oos"
    ]
+  },
+  {
+   "run_id": "20261124-083454",
+   "reps": 300,
+   "B": 199,
+   "juegos": "todos",
+   "modulos": [
+    "scan",
+    "crt",
+    "kernel_cpd",
+    "ventaja_oos"
+   ],
+   "resultado": "sin anticonservadores; scan multivariado 109/2100 pooled (sobre 5 historiales distintos 79/1500)"
   }
  ]
 }
