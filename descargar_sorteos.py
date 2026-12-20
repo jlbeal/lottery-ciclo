@@ -161,7 +161,7 @@ def dias_de_sorteo(draws, ultimos=60):
 def fecha_esperada(draws, sp, ahora=None):
     """Fecha del sorteo más reciente que YA debería estar publicado a `ahora` (hora local)."""
     sp = gs.spec(sp)
-    ahora = ahora or datetime.datetime.now()
+    ahora = ahora or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).replace(tzinfo=None)
     dias = dias_de_sorteo(draws)
     h_pub = (max(sp.horas) + 2) if sp.horas else 23  # margen de publicación tras el último sorteo del día
     d = ahora.date()

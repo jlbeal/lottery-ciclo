@@ -30,15 +30,15 @@ jobs:
       - run: pip install -r requirements-ciclo.txt
       - name: Ciclo (actualizar, pronostico, sellar, informe)
         run: |
+          set -o pipefail
           mkdir -p logs_ciclo
-          python lottery_master.py --actualizar 2>&1 | tee logs_ciclo/1_actualizar.log || true
-          python lottery_master.py --pronostico 2>&1 | tee logs_ciclo/2_pronostico.log || true
-          python lottery_master.py --ciclo_sellado 2>&1 | tee logs_ciclo/3_ciclo_sellado.log || true
-          python lottery_master.py --informe_sellos 2>&1 | tee logs_ciclo/4_informe_sellos.log || true
-          python lottery_master.py --ciclo_billete 2>&1 | tee logs_ciclo/5_ciclo_billete.log || true
-          python lottery_master.py --informe_billete 2>&1 | tee logs_ciclo/6_informe_billete.log || true
-          python lottery_master.py --auditoria_billete 2>&1 | tee logs_ciclo/7_auditoria_billete.log || true
-          python lottery_master.py --economia 2>&1 | tee logs_ciclo/8_economia.log || true
+          python lottery_master.py --actualizar 2>&1 | tee logs_ciclo/1_actualizar.log
+          python lottery_master.py --pronostico --sin_auto_actualizar 2>&1 | tee logs_ciclo/2_pronostico.log
+          python lottery_master.py --ciclo_sellado --sin_auto_actualizar 2>&1 | tee logs_ciclo/3_ciclo_sellado.log
+          python lottery_master.py --informe_sellos 2>&1 | tee logs_ciclo/4_informe_sellos.log
+          python lottery_master.py --ciclo_billete --informe_billete 2>&1 | tee logs_ciclo/5_billete.log
+          python lottery_master.py --auditoria_billete 2>&1 | tee logs_ciclo/7_auditoria_billete.log
+          python lottery_master.py --economia 2>&1 | tee logs_ciclo/8_economia.log
       - name: Guardar estado (base de sellos, datos, modelos de produccion, informe)
         if: always()
         run: |

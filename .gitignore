@@ -23,3 +23,14 @@ Data/backup/
 loteria_pdfs/mayor/
 loteria_pdfs/superior/
 loteria_pdfs/zodiaco/
+
+*.zip
+Data/01_raw_inmutable/
+Data/02_validated/
+Data/03_derived/
+Data/04_features/
+registros/corridas/
+registros/monitor/
+registros/*.log
+loteria_pdfs/lectura/
+ganadores_*.csv
