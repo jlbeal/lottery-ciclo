@@ -89,15 +89,15 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 2204,
-   "ultimo_concurso": 4292,
+   "N": 2218,
+   "ultimo_concurso": 4306,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-11-17T11:47:21",
+   "fecha": "2026-12-21T04:15:59",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
    },
-   "seg_entrenar": 0.0
+   "seg_entrenar": 0.1
   },
   "KMeans_regimen": {
    "N": 2204,
@@ -278,10 +278,10 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 2204,
-   "ultimo_concurso": 4292,
+   "N": 2218,
+   "ultimo_concurso": 4306,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-11-17T11:47:21",
+   "fecha": "2026-12-21T04:15:59",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -467,10 +467,10 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 1922,
-   "ultimo_concurso": 4292,
+   "N": 1936,
+   "ultimo_concurso": 4306,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-11-17T11:47:22",
+   "fecha": "2026-12-21T04:15:59",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -656,10 +656,10 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 1686,
-   "ultimo_concurso": 1686,
+   "N": 1696,
+   "ultimo_concurso": 1696,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-11-17T11:47:22",
+   "fecha": "2026-12-21T04:15:59",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -845,10 +845,10 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 11006,
-   "ultimo_concurso": 12378,
+   "N": 11072,
+   "ultimo_concurso": 12444,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-11-17T11:47:22",
+   "fecha": "2026-12-21T04:16:00",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1034,10 +1034,10 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 26020,
-   "ultimo_concurso": 37052,
+   "N": 26085,
+   "ultimo_concurso": 37117,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-12-07T12:05:45",
+   "fecha": "2026-12-21T04:16:00",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1223,10 +1223,10 @@
    "seg_entrenar": 0.0
   },
   "DecisionTree_Rules": {
-   "N": 3088,
-   "ultimo_concurso": 3088,
+   "N": 3103,
+   "ultimo_concurso": 3103,
    "archivo": "DecisionTree_Rules.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-21T04:16:00",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
