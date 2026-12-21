@@ -447,10 +447,10 @@ class Ridge(Modelo):
     nombre = "Ridge"
 
     def fit(self, F, S, Y):
-        from sklearn.linear_model import Ridge as R
+        from sklearn.linear_model import RidgeCV
         X = _X_red(self, F, S)
         self.mu, self.sd = X.mean(0), np.clip(X.std(0), 1e-9, None)
-        self.m = R(alpha=2000.0).fit((X - self.mu) / self.sd, Y)
+        self.m = RidgeCV(alphas=(2000.0, 10000.0, 50000.0, 200000.0, 1000000.0, 5000000.0)).fit((X - self.mu) / self.sd, Y)
         return self
 
     def predict(self, F, S):
