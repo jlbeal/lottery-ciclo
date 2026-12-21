@@ -67,10 +67,10 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 2204,
-   "ultimo_concurso": 4292,
+   "N": 2218,
+   "ultimo_concurso": 4306,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-11-17T11:47:21",
+   "fecha": "2026-12-20T22:26:24",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -256,10 +256,10 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 2204,
-   "ultimo_concurso": 4292,
+   "N": 2218,
+   "ultimo_concurso": 4306,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-11-17T11:47:21",
+   "fecha": "2026-12-20T22:26:24",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -445,10 +445,10 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 1922,
-   "ultimo_concurso": 4292,
+   "N": 1936,
+   "ultimo_concurso": 4306,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-11-17T11:47:22",
+   "fecha": "2026-12-20T22:26:24",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -634,10 +634,10 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 1686,
-   "ultimo_concurso": 1686,
+   "N": 1696,
+   "ultimo_concurso": 1696,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-11-17T11:47:22",
+   "fecha": "2026-12-20T22:26:24",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -823,10 +823,10 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 11006,
-   "ultimo_concurso": 12378,
+   "N": 11072,
+   "ultimo_concurso": 12444,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-11-17T11:47:22",
+   "fecha": "2026-12-20T22:26:24",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
@@ -1012,15 +1012,15 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 26020,
-   "ultimo_concurso": 37052,
+   "N": 26085,
+   "ultimo_concurso": 37117,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-12-07T12:05:45",
+   "fecha": "2026-12-20T22:26:25",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
    },
-   "seg_entrenar": 0.1
+   "seg_entrenar": 0.0
   },
   "Poly_Drift": {
    "N": 26020,
@@ -1201,10 +1201,10 @@
    "seg_entrenar": 0.0
   },
   "Ridge": {
-   "N": 3088,
-   "ultimo_concurso": 3088,
+   "N": 3103,
+   "ultimo_concurso": 3103,
    "archivo": "Ridge.joblib",
-   "fecha": "2026-11-17T11:47:23",
+   "fecha": "2026-12-20T22:26:25",
    "firma": {
     "avanzadas": false,
     "ventana": 1500
