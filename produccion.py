@@ -181,6 +181,16 @@ def ejecutar(cfg, juegos, nombres=None, modo="auto", run_id=None, draws_por_jueg
                 entrenar = (modo == "forzar") or (modo == "auto" and est != "AL DÍA")
                 fila = {"juego": sp.clave, "modelo": nom, "N": N, "objetivo": obj, "detalle": ""}
                 try:
+                    if not entrenar and existe and est != "CONFIG CAMBIÓ":
+                        try:
+                            mod = _cargar_modelo(cfg, sp.clave, ent["archivo"])
+                            fila["accion"] = "cargado"
+                            fila["detalle"] = f"entrenado en N={ent['N']} ({N - ent['N']} sorteos nuevos)"
+                        except Exception as e_load:
+                            if modo != "auto":
+                                raise
+                            entrenar = True
+                            fila["detalle"] = f"reentrenado tras error al cargar ({type(e_load).__name__})"
                     if entrenar:
                         lo = max(0, N - firma["ventana"])
                         mod = cls(sp, seed=0).fit(ds["F"][lo:N], ds["S"][lo:N], Y[lo:N])
@@ -190,11 +200,7 @@ def ejecutar(cfg, juegos, nombres=None, modo="auto", run_id=None, draws_por_jueg
                                      "seg_entrenar": round(time.time() - t0, 1)}
                         guardar_registro(cfg, reg)
                         fila["accion"] = "entrenado"
-                    elif existe and est != "CONFIG CAMBIÓ":
-                        mod = _cargar_modelo(cfg, sp.clave, ent["archivo"])
-                        fila["accion"] = "cargado"
-                        fila["detalle"] = f"entrenado en N={ent['N']} ({N - ent['N']} sorteos nuevos)"
-                    else:
+                    elif not fila.get("accion"):
                         fila["accion"] = "omitido"
                         fila["detalle"] = f"{est}: modo 'nunca' no entrena"
                         fila["seg"] = round(time.time() - t0, 2)
