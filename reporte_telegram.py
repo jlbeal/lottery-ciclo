@@ -122,21 +122,35 @@ def _conteo_sellos_hoy(db, hoy_mx):
     return out
 
 
-def estado_gpu(cfg, juegos, draws_por_juego=None, ahora=None):
-    """Calcula cuándo fue la última corrida pesada/GPU y si ya toca correr modelos en la GPU local."""
+def estado_gpu(cfg, juegos, draws_por_juego=None, ahora=None, tasas=None):
+    """Calcula cuándo fue la última corrida pesada/GPU, el countdown por juego y por tamaño de ventana."""
     ahora = _ahora_mx(ahora, (cfg.get("ciclo_sellado") or {}).get("zona_utc", -6))
     tcfg = cfg.get("telegram") or {}
+    cal = tcfg.get("gpu_calendario") or {}
     cada_dias = int(tcfg.get("gpu_cada_dias", 14))
     umbral_sorteos = int(tcfg.get("gpu_sorteos_umbral", 100))
+    larga_cada = int(cal.get("larga_cada_dias", 90))
+    v_corta = int(cal.get("corta_ventana", 300))
+    v_med = int(cal.get("mediana_ventana", 800))
+    v_larga = int(cal.get("larga_ventana", 1500))
+    umb_map = dict(cal.get("umbral_por_juego") or {})
     db = cfg["db"]
     ts_lista = []
+    ts_por_vent = {}
     if os.path.exists(db):
         with adb.conectar(db) as con:
-            for r in con.execute("SELECT ts, modo FROM runs ORDER BY id DESC LIMIT 200").fetchall():
+            for r in con.execute("SELECT ts, modo, params_json FROM runs ORDER BY id DESC LIMIT 300").fetchall():
                 m = str(r["modo"] or "").lower()
                 if any(k in m for k in _MODOS_GPU):
                     ts_lista.append(r["ts"])
-                    break
+                    v_run = None
+                    try:
+                        pj = json.loads(r["params_json"] or "{}")
+                        v_run = int((pj.get("modelos") or {}).get("ventana"))
+                    except Exception:
+                        v_run = None
+                    if v_run is not None and v_run not in ts_por_vent:
+                        ts_por_vent[v_run] = r["ts"]
             for tbl in ("deep_audit_windows", "capa4_modelos", "forense_resultados"):
                 try:
                     r = con.execute(f"SELECT MAX(ts) t FROM {tbl}").fetchone()
@@ -148,45 +162,79 @@ def estado_gpu(cfg, juegos, draws_por_juego=None, ahora=None):
     for p in glob.glob(os.path.join(sal, "capa4", "*.csv")):
         ts_lista.append(datetime.datetime.fromtimestamp(os.path.getmtime(p)).isoformat(timespec="seconds"))
 
-    ult_dt = None
-    for s in ts_lista:
+    def _parse_dt(s):
         try:
-            dt = pd.to_datetime(s).to_pydatetime().replace(tzinfo=None)
-            if ult_dt is None or dt > ult_dt:
-                ult_dt = dt
+            return pd.to_datetime(s).to_pydatetime().replace(tzinfo=None)
         except Exception:
-            pass
+            return None
+
+    ult_dt = max((dt for dt in (_parse_dt(s) for s in ts_lista) if dt is not None), default=None)
+    ult_larga_dt = _parse_dt(ts_por_vent.get(v_larga)) if v_larga in ts_por_vent else ult_dt
+    dias_larga = (ahora.date() - ult_larga_dt.date()).days if ult_larga_dt is not None else None
+    faltan_larga = max(0, larga_cada - dias_larga) if dias_larga is not None else 0
 
     df_plan = prod.plan(cfg, juegos, draws_por_juego=draws_por_juego)
-    max_nuevos, juego_max = 0, "-"
+    nuevos_por_juego = {}
     if len(df_plan) and df_plan["sorteos_nuevos"].notna().any():
-        idx = df_plan["sorteos_nuevos"].astype(float).idxmax()
-        max_nuevos = int(df_plan.loc[idx, "sorteos_nuevos"])
-        juego_max = str(df_plan.loc[idx, "juego"])
+        for j_nom, grp in df_plan.groupby("juego"):
+            vals = grp["sorteos_nuevos"].dropna().astype(float)
+            if len(vals):
+                nuevos_por_juego[str(j_nom)] = int(vals.max())
+
+    max_nuevos, juego_max = (0, "-")
+    if nuevos_por_juego:
+        juego_max = max(nuevos_por_juego, key=nuevos_por_juego.get)
+        max_nuevos = nuevos_por_juego[juego_max]
+
+    por_juego = []
+    for j in juegos:
+        clave = gs.spec(j).clave
+        nv = nuevos_por_juego.get(clave, 0)
+        umb = int(umb_map.get(clave, umbral_sorteos))
+        falt = max(0, umb - nv)
+        tasa = (tasas or {}).get(j) or (tasas or {}).get(clave)
+        dias_f = int(round(falt / tasa)) if (falt > 0 and tasa and tasa > 0) else (0 if falt == 0 else None)
+        por_juego.append({"juego": clave, "nuevos": nv, "umbral": umb, "faltan": falt, "dias_faltan": dias_f,
+                          "toca": nv >= umb})
+    por_juego.sort(key=lambda x: (0 if x["toca"] else 1, x["dias_faltan"] if x["dias_faltan"] is not None else 9999, x["faltan"]))
+    juegos_toca = [x["juego"] for x in por_juego if x["toca"]]
+
     pendientes_prod = bool(prod.hay_algo_por_entrenar(df_plan))
     dias = (ahora.date() - ult_dt.date()).days if ult_dt is not None else None
-    toca = (dias is None) or (dias >= cada_dias) or (max_nuevos >= umbral_sorteos) or pendientes_prod
+    toca = (dias is None) or (dias >= cada_dias) or (max_nuevos >= umbral_sorteos) or bool(juegos_toca) or pendientes_prod
     motivos = []
     if dias is None:
         motivos.append("sin corrida GPU previa")
     elif dias >= cada_dias:
         motivos.append(f"{dias}d sin GPU (cada {cada_dias}d)")
-    if max_nuevos >= umbral_sorteos:
+    if juegos_toca:
+        motivos.append(f"umbral alcanzado: {', '.join(juegos_toca)}")
+    elif max_nuevos >= umbral_sorteos:
         motivos.append(f"{juego_max} +{max_nuevos} (umbral {umbral_sorteos})")
     if pendientes_prod:
         motivos.append("producción TOCA")
     faltan_d = max(0, cada_dias - dias) if dias is not None else 0
+    cmd_corta = f"python lottery_master.py --reentrenar --ventana {v_corta} --features_avanzadas" + (f" --juegos {' '.join(juegos_toca)}" if juegos_toca else "")
+    cmd_med = f"python lottery_master.py --reentrenar --ventana {v_med} --features_avanzadas"
+    cmd_larga = f"python lottery_master.py --reentrenar --ventana {v_larga} --features_avanzadas"
     return {
         "ultima_gpu": ult_dt.strftime("%Y-%m-%d") if ult_dt else "nunca",
+        "ultima_larga": ult_larga_dt.strftime("%Y-%m-%d") if ult_larga_dt else "nunca",
         "dias_desde_gpu": dias,
         "cada_dias": cada_dias,
         "faltan_dias": faltan_d,
+        "larga_cada_dias": larga_cada,
+        "faltan_larga_dias": faltan_larga,
         "max_sorteos_nuevos": max_nuevos,
         "juego_max_nuevos": juego_max,
         "umbral_sorteos": umbral_sorteos,
         "toca_gpu": toca,
         "motivo": " · ".join(motivos) if motivos else f"en {faltan_d}d o +{umbral_sorteos} sorteos",
-        "comando": "python lottery_master.py --reentrenar --ventana 300 --features_avanzadas",
+        "por_juego": por_juego,
+        "juegos_toca": juegos_toca,
+        "comando": cmd_corta,
+        "comando_mediana": cmd_med,
+        "comando_larga": cmd_larga,
         "comando_profundo": "python lottery_master.py --capa4 --profundo",
     }
 
@@ -263,7 +311,7 @@ def construir_reporte(cfg, juegos=None, logs_dir="logs_ciclo", ahora=None):
     hoy_s = _conteo_sellos_hoy(db, ahora)
     df_inf, meta = cs.tabla_informe(db, cfg, juegos)
     t_bil = sb.tabla(db, cfg)
-    gpu = estado_gpu(cfg, juegos, draws_por_juego=draws_map, ahora=ahora)
+    gpu = estado_gpu(cfg, juegos, draws_por_juego=draws_map, ahora=ahora, tasas=tasas)
     pozos_est = eco.estado_pozos_vigentes(data_dir, max_dias=7, ahora=ahora)
 
     al_dia = [e["juego"] for e in estados if e["estado"] == "AL DÍA"]
@@ -311,12 +359,20 @@ def construir_reporte(cfg, juegos=None, logs_dir="logs_ciclo", ahora=None):
     html_lines.append("")
     badge_gpu = "TOCA CORRER GPU" if gpu["toca_gpu"] else "EN ESPERA"
     ico_gpu = "🔴" if gpu["toca_gpu"] else "🟢"
+    larga_txt = "🔴 TOCA" if gpu["faltan_larga_dias"] == 0 else f"⏳ ~{gpu['faltan_larga_dias']}d"
     txt_lines.append(f"Recordatorio GPU: {badge_gpu} ({gpu['ultima_gpu']} · {gpu['motivo']})")
-    txt_lines.append(f"- Corto/todos: {gpu['comando']}")
-    txt_lines.append(f"- Profundo/Capa4: {gpu['comando_profundo']}")
+    txt_lines.append(f"Ventana larga (1500, cada {gpu['larga_cada_dias']}d): {larga_txt} (ult {gpu['ultima_larga']})")
     html_lines.append(f"🖥️ <b>GPU: {ico_gpu} {badge_gpu}</b> <i>({html.escape(gpu['motivo'])})</i>")
-    html_lines.append(f"• Corto (7 juegos):\n<code>{html.escape(gpu['comando'])}</code>")
-    html_lines.append(f"• Profundo/Capa4:\n<code>{html.escape(gpu['comando_profundo'])}</code>")
+    html_lines.append(f"• Larga (1500, c/{gpu['larga_cada_dias']}d): <b>{larga_txt}</b> (ult {html.escape(gpu['ultima_larga'])})")
+    for g in gpu["por_juego"]:
+        g_est = "🔴 TOCA" if g["toca"] else (f"~{g['dias_faltan']}d" if g["dias_faltan"] is not None else f"-{g['faltan']}")
+        lbl = f"{g['juego']:<12} +{g['nuevos']:>3}/{g['umbral']:<3}"
+        txt_lines.append(f"  {lbl} {g_est}")
+        html_lines.append(f"  <code>{html.escape(lbl)}</code> {html.escape(g_est)}")
+    txt_lines.append(f"- Corta/toca: {gpu['comando']}")
+    txt_lines.append(f"- Profundo/Capa4: {gpu['comando_profundo']}")
+    html_lines.append(f"• Corta (300):\n<code>{html.escape(gpu['comando'])}</code>")
+    html_lines.append(f"• Larga (1500):\n<code>{html.escape(gpu['comando_larga'])}</code>")
 
     venc = [p for p in pozos_est if p["vencido"]]
     if venc:

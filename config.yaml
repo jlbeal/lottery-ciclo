@@ -181,5 +181,18 @@ data_engineering:
 telegram:
   activar: true                # reporte al final del ciclo diario vía TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID
   solo_si_cambios: true        # evita repetir el mismo mensaje si corren varios crons sin cambios ni errores
-  gpu_cada_dias: 14            # recordatorio de correr modelos pesados/GPU en local
-  gpu_sorteos_umbral: 100      # o cuando algún juego acumule >= N sorteos nuevos en producción
+  gpu_cada_dias: 14            # recordatorio base de correr modelos pesados/GPU en local
+  gpu_sorteos_umbral: 100      # respaldo global si un juego no está en umbral_por_juego
+  gpu_calendario:
+    corta_ventana: 300         # detecta deriva reciente
+    mediana_ventana: 800       # balance sesgo/varianza
+    larga_ventana: 1500        # auditoría estacionaria trimestral
+    larga_cada_dias: 90        # ventana larga cada trimestre
+    umbral_por_juego:          # sorteos nuevos significativos según frecuencia real de cada juego
+      Tris: 150                # ~5/día -> ~30 días
+      Chispazo: 60             # ~2/día -> ~30 días
+      Gana-Gato: 40            # ~3/semana -> ~90 días
+      Melate: 30               # ~3/semana -> ~70 días
+      Revancha: 30             # ~3/semana -> ~70 días
+      Revanchita: 30           # ~3/semana -> ~70 días
+      Melate-Retro: 25         # ~2/semana -> ~85 días
