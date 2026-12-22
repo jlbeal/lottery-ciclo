@@ -1,0 +1,27 @@
+Lotería AI · Reporte 2026-12-22 11:32 (UTC-6)
+Juegos (7/7 AL DÍA): Melate, Revancha, Revanchita, Melate-Retro, Chispazo, Tris, Gana-Gato
+Pasos corridos: 7 | 0 errores en logs
+Actividad hoy: +42 sellados, +42 evaluados (billete: +0 sellados, +0 eval.)
+
+Muestra sellada (meta: detectar +10% con 80% potencia):
+Veredicto: Sin ventaja sobre azar (q_BH mín=0.670)
+- Melate: n=14/781 (faltan 767 (~4.8 a)) | mejor Shrink_Frec#s0 1.556x (p=0.053, q=0.670) | ctrl 0.667x
+- Revancha: n=14/781 (faltan 767 (~4.8 a)) | mejor Ridge#s0 1.222x (p=0.275, q=0.670) | ctrl 1.111x
+- Revanchita: n=14/781 (faltan 767 (~4.8 a)) | mejor Hawkes_Point#s0 1.222x (p=0.281, q=0.670) | ctrl 1.333x
+- Melate-Retro: n=9/493 (faltan 484 (~4.7 a)) | mejor Markov#s0 1.444x (p=0.099, q=0.670) | ctrl 0.602x
+- Chispazo: n=64/485 (faltan 421 (~6.9 m)) | mejor Hawkes_Point#s0 1.137x (p=0.123, q=0.670) | ctrl 0.980x
+- Tris: n=159/1113 (faltan 954 (~6.2 m)) | mejor Markov#s0 0.956x (p=0.678, q=0.974) | ctrl 1.195x
+- Gana-Gato: n=14/310 (faltan 296 (~1.9 a)) | mejor Ridge#s0 1.205x (p=0.169, q=0.670) | ctrl 1.161x
+
+Billetes (meta ~100 sorteos/juego):
+- superior: n=2/100 (faltan 98) | ult=2907 (2026-12-18) | p_min=0.078, q_min=0.857
+- mayor: n=4/100 (faltan 96) | ult=4040 (2026-12-15) | p_min=0.032, q_min=0.709
+- zodiaco: n=3/100 (faltan 97) | ult=1771 (2026-12-06) | p_min=0.233, q_min=1.000
+
+Recordatorio GPU: TOCA CORRER GPU
+- Última corrida GPU/pesada: 2026-11-17 | máx nuevos prod: +75 (Tris)
+- Motivo: 35 d desde última corrida (umbral 14 d)
+- Backtest/entreno corto: python lottery_master.py --reentrenar --ventana 300 --features_avanzadas --juegos Chispazo Tris
+- Profundo/Capa4: python lottery_master.py --capa4 --profundo --juegos Chispazo Tris
+
+Economía (Capa 5): actualizar Data/pozos_vigentes.json -> vencidos: Chispazo (2026-11-22, 30 d)
