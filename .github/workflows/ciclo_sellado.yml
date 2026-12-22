@@ -21,8 +21,8 @@ jobs:
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -56,14 +56,18 @@ jobs:
           git config user.email "ciclo-sellado-bot@users.noreply.github.com"
           git status --short | head -20
           git add -A Data registros modelos_entrenados/produccion resultados/ciclo_sellado resultados/ciclo_billete resultados/auditoria_billete resultados/economia
-          if git diff --cached --quiet; then
+          STAGED="$(git diff --cached --name-only)"
+          if [ -z "$STAGED" ]; then
             echo "Sin cambios"
+          elif [ "$STAGED" = "registros/auditoria_ejecuciones.db" ]; then
+            echo "Solo cambio DB sin datos/sellos nuevos; omitiendo commit"
+            git reset -q
           else
             git commit -m "Ciclo sellado $(date -u +%F)"
             git pull --rebase --autostash
             git push
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ciclo-${{ github.run_number }}

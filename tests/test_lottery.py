@@ -6463,6 +6463,21 @@ class TestReporteTelegram(unittest.TestCase):
             self.assertFalse(g["toca_gpu"])
             self.assertEqual(g["faltan_dias"], 12)
 
+    def test_solo_si_cambios_evita_duplicados(self):
+        import datetime
+        import reporte_telegram as rt
+        from unittest import mock
+        cfg = lm._merge(lm.cargar_config("config.yaml"), {"telegram": {"activar": True, "solo_si_cambios": True, "bot_token": "tok", "chat_id": "123"}})
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(rt, "enviar_telegram", return_value={"enviado": True, "motivo": "ok", "mensajes": 1}) as m_env:
+            r1 = rt.ejecutar_reporte(cfg, juegos=["Tris"], salida_dir=td, ahora=datetime.datetime(2026, 12, 22, 6, 0))
+            self.assertTrue(r1["envio"]["enviado"])
+            r2 = rt.ejecutar_reporte(cfg, juegos=["Tris"], salida_dir=td, ahora=datetime.datetime(2026, 12, 22, 8, 0))
+            self.assertFalse(r2["envio"]["enviado"])
+            self.assertIn("sin cambios", r2["envio"]["motivo"])
+            r3 = rt.ejecutar_reporte(cfg, juegos=["Tris"], salida_dir=td, forzar=True, ahora=datetime.datetime(2026, 12, 22, 8, 5))
+            self.assertTrue(r3["envio"]["enviado"])
+            self.assertEqual(m_env.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

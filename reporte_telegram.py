@@ -372,16 +372,39 @@ def enviar_telegram(html_text, token=None, chat_id=None, timeout=20, post_fn=Non
     return {"enviado": True, "motivo": "ok", "mensajes": len(chunks)}
 
 
-def ejecutar_reporte(cfg, juegos=None, logs_dir="logs_ciclo", salida_dir=None, enviar=True, ahora=None):
+def _huella_reporte(texto):
+    """Normaliza el reporte para detectar cambios reales (ignora la hora HH:MM del encabezado)."""
+    lineas = []
+    for ln in texto.splitlines():
+        if ln.startswith("Lotería AI · "):
+            lineas.append(ln[:23])  # conserva fecha YYYY-MM-DD, ignora HH:MM
+        elif ln.startswith("Datos: "):
+            lineas.append(ln.split(" | ")[0])
+        else:
+            lineas.append(ln)
+    return "\n".join(lineas).strip()
+
+
+def ejecutar_reporte(cfg, juegos=None, logs_dir="logs_ciclo", salida_dir=None, enviar=True, forzar=False, ahora=None):
     """Genera el reporte, lo guarda en `salida_dir/reporte_telegram.txt` y lo envía si hay credenciales."""
     rep = construir_reporte(cfg, juegos=juegos, logs_dir=logs_dir, ahora=ahora)
-    if salida_dir:
+    ruta_prev = os.path.join(salida_dir, "reporte_telegram.txt") if salida_dir else None
+    prev_texto = None
+    if ruta_prev and os.path.exists(ruta_prev):
+        try:
+            with open(ruta_prev, encoding="utf-8", errors="replace") as fh:
+                prev_texto = fh.read()
+        except OSError:
+            prev_texto = None
+    cambio_reporte = (prev_texto is None) or (_huella_reporte(prev_texto) != _huella_reporte(rep["texto"]))
+    if salida_dir and (cambio_reporte or forzar):
         os.makedirs(salida_dir, exist_ok=True)
-        with open(os.path.join(salida_dir, "reporte_telegram.txt"), "w", encoding="utf-8") as f:
+        with open(ruta_prev, "w", encoding="utf-8") as f:
             f.write(rep["texto"] + "\n")
     tcfg = cfg.get("telegram") or {}
-    if enviar and tcfg.get("activar", True):
-        env = enviar_telegram(rep["html"], token=tcfg.get("bot_token"), chat_id=tcfg.get("chat_id"))
-    else:
-        env = {"enviado": False, "motivo": "envío desactivado", "mensajes": 0}
+    if not (enviar and tcfg.get("activar", True)):
+        return {**rep, "envio": {"enviado": False, "motivo": "envío desactivado", "mensajes": 0}}
+    if tcfg.get("solo_si_cambios", False) and not forzar and not rep["meta"]["errores_logs"] and not cambio_reporte:
+        return {**rep, "envio": {"enviado": False, "motivo": "sin cambios desde el último reporte", "mensajes": 0}}
+    env = enviar_telegram(rep["html"], token=tcfg.get("bot_token"), chat_id=tcfg.get("chat_id"))
     return {**rep, "envio": env}

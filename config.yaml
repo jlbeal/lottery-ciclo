@@ -180,5 +180,6 @@ data_engineering:
   version_reglas: reglas-2.x-games_spec
 telegram:
   activar: true                # reporte al final del ciclo diario vía TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID
+  solo_si_cambios: true        # evita repetir el mismo mensaje si corren varios crons sin cambios ni errores
   gpu_cada_dias: 14            # recordatorio de correr modelos pesados/GPU en local
   gpu_sorteos_umbral: 100      # o cuando algún juego acumule >= N sorteos nuevos en producción

@@ -91,7 +91,7 @@ CFG_DEFECTO = {
     "econometria": {"B": 40},
     "modelos": {"conjunto": "rapidos", "backtest": 600, "refit_cada": 100, "ventana": 1500, "eta_hedge": 5.0,
                 "piso_hedge": 0.05, "lambda_ensamble": 5.0, "semillas": 1, "backtest_auto": False},
-    "telegram": {"activar": True, "gpu_cada_dias": 14, "gpu_sorteos_umbral": 100},
+    "telegram": {"activar": True, "solo_si_cambios": True, "gpu_cada_dias": 14, "gpu_sorteos_umbral": 100},
     "persistir_modelos": False, "modelos_dir": "modelos_entrenados",
     "produccion": {"periodo_sorteos": 0, "por_juego": {}, "por_modelo": {}},
     "tesis": {"n_sim_placebo": 200, "potencia": 0.8},
@@ -1083,6 +1083,8 @@ def main(argv=None):
     ap.add_argument("--info_gpu", action="store_true", help="muestra el estado de PyTorch/CUDA/VRAM y termina")
     ap.add_argument("--reporte_telegram", action="store_true",
                     help="genera el reporte de muestra/avance/recordatorio GPU y lo envía por Telegram si hay credenciales")
+    ap.add_argument("--forzar_telegram", action="store_true",
+                    help="con --reporte_telegram: envía aunque no haya cambios respecto al último reporte")
     ap.add_argument("--logs_ciclo", default="logs_ciclo", help="con --reporte_telegram: carpeta de logs del ciclo")
     a = ap.parse_args(argv)
     cfg = cargar_config(a.config)
@@ -1204,7 +1206,8 @@ def main(argv=None):
         if a.reporte_telegram:
             import reporte_telegram as rt
             r = rt.ejecutar_reporte(cfg, juegos=juegos, logs_dir=a.logs_ciclo,
-                                    salida_dir=os.path.join(cfg["salida_dir"], "ciclo_sellado"))
+                                    salida_dir=os.path.join(cfg["salida_dir"], "ciclo_sellado"),
+                                    forzar=a.forzar_telegram)
             print(r["texto"])
             print(f"\n[telegram] enviado={r['envio']['enviado']} ({r['envio']['motivo']})")
             return
