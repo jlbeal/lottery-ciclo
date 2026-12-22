@@ -324,7 +324,7 @@ def backtest_modelos(draws, sp, cfg, db, nombres=None, progreso=None):
 
         def sub(fr, i=i, et=et):
             if progreso:
-                progreso((i + fr) / nt, f"{sp.clave}: modelo {et} ({100 * fr:.0f}%)")
+                progreso((i + fr) / nt, f"{sp.clave}: modelo ({i + 1}/{nt}) {et} ({100 * fr:.0f}%)")
         estado = "ok"
         try:
             P = mf.walk_forward(cls, ds, sp, start, int(mc["refit_cada"]), int(mc["ventana"]), db, seed=k,
@@ -340,7 +340,7 @@ def backtest_modelos(draws, sp, cfg, db, nombres=None, progreso=None):
                             + (f" delta_ll={dll:.4f}" if dll is not None else ""))
         bb.registrar_tiempo(sp.clave, et, tiempos[et], estado, bt)
         if progreso:
-            progreso((i + 1) / nt, f"{sp.clave}: modelo {et} listo")
+            progreso((i + 1) / nt, f"{sp.clave}: modelo ({i + 1}/{nt}) {et} listo")
     cand = [n for n in Ptest if mf.base_nombre(n) != "Uniforme"]
     if len(cand) >= 2:
         w = mf.aprender_pesos([Ptest[n] for n in cand], Y[start:], sp, float(mc["lambda_ensamble"]))
@@ -851,11 +851,12 @@ def correr_auditoria(cfg, juegos=None, progreso=None, graficas=True):
     out = {}
     with (cn if cn is not None else contextlib.nullcontext()):
         for i, j in enumerate(juegos):
-            def prog(fr, msg, i=i):
+            def prog(fr, msg, i=i, j=j):
                 # los "(NN%)" de cada modelo solo actualizan estado.json; el log recibe INICIO/FIN por modelo
-                bb.etapa(msg, (i + fr) / len(juegos), registrar=not msg.endswith("%)"))
+                msg_idx = msg.replace(f"{j}:", f"{j} ({i + 1}/{len(juegos)}):", 1) if msg.startswith(f"{j}:") else f"({i + 1}/{len(juegos)}) {msg}"
+                bb.etapa(msg_idx, (i + fr) / len(juegos), registrar=not msg.endswith("%)"))
                 if progreso:
-                    progreso((i + fr) / len(juegos), msg)
+                    progreso((i + fr) / len(juegos), msg_idx)
             out[j] = auditar_juego(j, cfg, run_id, prog, graficas)
     audit_db.log_run(run_id, ",".join(juegos), "auditoria", cfg, audit_db.hash_codigo(CODIGO),
                      {j: r.get("veredicto") for j, r in out.items()}, db)
@@ -1420,8 +1421,10 @@ def main(argv=None):
             print(r.drop(columns=["objetivo"]).to_string(index=False))
             print("\nAcciones:", r["accion"].value_counts().to_dict())
             return
+        t0_aud = time.time()
         run_id, res = correr_auditoria(cfg, validos, progreso=lambda f, m: print(f"[{f * 100:5.1f}%] {m}"),
                                        graficas=not a.sin_graficas)
+        dur_aud = time.time() - t0_aud
         print(f"\nrun_id = {run_id}")
         for j, r in res.items():
             print(f"\n## {j}: {r.get('veredicto')}")
@@ -1440,6 +1443,16 @@ def main(argv=None):
             tab.to_csv(os.path.join(carpeta, "reentrenamiento_resumen.csv"), index=False)
         if a.tesis:
             print("\nTesis:", exportar_tesis(cfg, res))
+        try:
+            import reporte_telegram as rt
+            tit = "Reentrenamiento GPU" if a.reentrenar else "Auditoría completa"
+            env = rt.notificar_fin_corrida(cfg, run_id, res, duracion_s=dur_aud, titulo=tit)
+            if env["enviado"]:
+                print("[telegram] notificación de fin (100%) enviada")
+            else:
+                print(f"[telegram] fin (100%) sin enviar ({env['motivo']})")
+        except Exception as e_tg:
+            sys.stderr.write(f"[AVISO][telegram] no se pudo notificar fin: {e_tg}\n")
     except SystemExit:
         raise
     except Exception as e:

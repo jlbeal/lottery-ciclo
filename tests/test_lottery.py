@@ -6478,6 +6478,22 @@ class TestReporteTelegram(unittest.TestCase):
             self.assertTrue(r3["envio"]["enviado"])
             self.assertEqual(m_env.call_count, 2)
 
+    def test_notificar_fin_corrida(self):
+        import reporte_telegram as rt
+        from unittest import mock
+        cfg = {"telegram": {"activar": True, "bot_token": "tok", "chat_id": "123"}}
+        ev = pd.DataFrame({"delta_ll": [0.0001, 0.0]}, index=["Torch_LSTM#s0", "Uniforme#s0"])
+        det = pd.DataFrame({"p_bonf": [1.0]}, index=["Torch_LSTM#s0"])
+        res = {"Melate": {"errores": [], "backtest": {"gate": "CERRADA", "eval": ev, "detalle_gate": det}}}
+        with mock.patch.object(rt, "enviar_telegram", return_value={"enviado": True, "motivo": "ok", "mensajes": 1}) as m_env:
+            out = rt.notificar_fin_corrida(cfg, "run123", res, duracion_s=5729, titulo="Reentrenamiento GPU")
+            self.assertTrue(out["enviado"])
+            msg = m_env.call_args[0][0]
+            self.assertIn("100%", msg)
+            self.assertIn("Torch_LSTM#s0", msg)
+            self.assertIn("CERRADA", msg)
+            self.assertIn("1h 35m", msg)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

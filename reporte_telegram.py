@@ -464,3 +464,45 @@ def ejecutar_reporte(cfg, juegos=None, logs_dir="logs_ciclo", salida_dir=None, e
         return {**rep, "envio": {"enviado": False, "motivo": "sin cambios desde el último reporte", "mensajes": 0}}
     env = enviar_telegram(rep["html"], token=tcfg.get("bot_token"), chat_id=tcfg.get("chat_id"))
     return {**rep, "envio": env}
+
+
+def notificar_fin_corrida(cfg, run_id, res, duracion_s=None, titulo="Corrida completa"):
+    """Envía una notificación visual por Telegram al llegar al 100% de una corrida larga/GPU."""
+    tcfg = cfg.get("telegram") or {}
+    if not tcfg.get("activar", True):
+        return {"enviado": False, "motivo": "telegram desactivado", "mensajes": 0}
+    n_juegos = len(res)
+    n_err = sum(len(r.get("errores") or []) for r in res.values())
+    dur_txt = ""
+    if duracion_s is not None:
+        s = int(round(float(duracion_s)))
+        h, rem = divmod(s, 3600)
+        m, sec = divmod(rem, 60)
+        dur_txt = f" · ⏱ {h}h {m:02d}m" if h else (f" · ⏱ {m}m {sec:02d}s" if m else f" · ⏱ {sec}s")
+    ico_top = "✅" if n_err == 0 else "⚠️"
+    lines = [
+        f"{ico_top} <b>Lotería AI · {html.escape(titulo)} (100%)</b>",
+        f"🆔 <code>{html.escape(str(run_id))}</code> · 🎮 {n_juegos}/{n_juegos}{dur_txt}",
+    ]
+    if n_err:
+        lines.append(f"🔴 Errores registrados: <b>{n_err}</b>")
+    abiertas = 0
+    for j, r in res.items():
+        bt = r.get("backtest") or {}
+        gate = bt.get("gate") or "-"
+        if gate == "ABIERTA":
+            abiertas += 1
+        ico_g = "🟢" if gate == "ABIERTA" else "🔴"
+        ev = bt.get("eval")
+        det = bt.get("detalle_gate")
+        if ev is not None and len(ev):
+            sub = ev.drop(index=[x for x in ev.index if str(x).startswith("Uniforme")], errors="ignore")
+            if len(sub):
+                best = sub["delta_ll"].idxmax()
+                dll = float(sub.loc[best, "delta_ll"])
+                pb = float(det.loc[best, "p_bonf"]) if (det is not None and best in det.index and "p_bonf" in det.columns) else float("nan")
+                lines.append(f"• <b>{html.escape(str(j))}</b>: <code>{html.escape(str(best))}</code> · ΔLL={dll:+.5f} · p={pb:.2f} · {ico_g} {gate}")
+                continue
+        lines.append(f"• <b>{html.escape(str(j))}</b>: {ico_g} {html.escape(str(gate))}")
+    lines.append(f"\n📌 Honesty Gates abiertas: <b>{abiertas}/{n_juegos}</b>")
+    return enviar_telegram("\n".join(lines), token=tcfg.get("bot_token"), chat_id=tcfg.get("chat_id"))
