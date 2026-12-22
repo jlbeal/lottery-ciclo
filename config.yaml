@@ -178,3 +178,7 @@ data_engineering:
   base: Data                   # raíz de las 6 capas (01_raw_inmutable ... 06_observed_outcomes)
   estricto: false              # true = aborta si el esquema encuentra filas inválidas
   version_reglas: reglas-2.x-games_spec
+telegram:
+  activar: true                # reporte al final del ciclo diario vía TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID
+  gpu_cada_dias: 14            # recordatorio de correr modelos pesados/GPU en local
+  gpu_sorteos_umbral: 100      # o cuando algún juego acumule >= N sorteos nuevos en producción

@@ -41,6 +41,14 @@ jobs:
           python lottery_master.py --auditoria_billete 2>&1 | tee logs_ciclo/7_auditoria_billete.log || rc=1
           python lottery_master.py --economia 2>&1 | tee logs_ciclo/8_economia.log || rc=1
           exit $rc
+      - name: Reporte diario por Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -o pipefail
+          python lottery_master.py --reporte_telegram --sin_auto_actualizar 2>&1 | tee logs_ciclo/9_telegram.log
       - name: Guardar estado (base de sellos, datos, modelos de produccion, informe)
         if: always()
         run: |

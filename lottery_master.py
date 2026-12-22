@@ -54,7 +54,7 @@ CODIGO = ["games_spec.py", "audit_db.py", "acciones.py", "false_positive_lab.py"
           "signal_discovery.py", "evt_avanzado.py", "bayes_jerarquico.py", "tda_avanzado.py", "espectral_wavelet.py",
           "geometria_info.py", "cambios_kernel.py", "gnn_temporal.py", "online_conformal.py", "data_engineering.py",
           "config_forense.py", "mc_adaptativo.py", "integridad_datos.py", "atribucion_sesgo.py", "forense_fisico.py",
-          "clasificacion_forense.py", "simulador_escenarios.py", "forense_investigacion.py", "reporte_forense.py"]
+          "clasificacion_forense.py", "simulador_escenarios.py", "forense_investigacion.py", "reporte_forense.py", "reporte_telegram.py"]
 
 CFG_DEFECTO = {
     "juegos": list(gs.GAMES), "data_dir": "Data", "db": audit_db.DB_DEFECTO, "salida_dir": "resultados",
@@ -91,6 +91,7 @@ CFG_DEFECTO = {
     "econometria": {"B": 40},
     "modelos": {"conjunto": "rapidos", "backtest": 600, "refit_cada": 100, "ventana": 1500, "eta_hedge": 5.0,
                 "piso_hedge": 0.05, "lambda_ensamble": 5.0, "semillas": 1, "backtest_auto": False},
+    "telegram": {"activar": True, "gpu_cada_dias": 14, "gpu_sorteos_umbral": 100},
     "persistir_modelos": False, "modelos_dir": "modelos_entrenados",
     "produccion": {"periodo_sorteos": 0, "por_juego": {}, "por_modelo": {}},
     "tesis": {"n_sim_placebo": 200, "potencia": 0.8},
@@ -988,6 +989,7 @@ def main(argv=None):
     ap.add_argument("--validar_pipeline", action="store_true")
     ap.add_argument("--tesis", action="store_true", help="exporta MDE/placebo/tablas LaTeX a tesis_output/")
     ap.add_argument("--backtest", type=int)
+    ap.add_argument("--ventana", type=int, help="sobrescribe modelos.ventana (ej. 300 para probar ventanas cortas)")
     ap.add_argument("--modelos", choices=["rapidos", "todos"])
     ap.add_argument("--modelo", nargs="+", metavar="NOMBRE",
                     help="corre solo estos modelos (p. ej. --modelo Torch_LSTM ElasticNet); Uniforme se agrega siempre. "
@@ -1078,12 +1080,17 @@ def main(argv=None):
                     help="actualiza los archivos de ganadores y prueba la anti-selección con coganadores reales")
     ap.add_argument("--aplicar_pesos", action="store_true", help="con --ganadores: guarda Data/pesos_popularidad.json")
     ap.add_argument("--info_gpu", action="store_true", help="muestra el estado de PyTorch/CUDA/VRAM y termina")
+    ap.add_argument("--reporte_telegram", action="store_true",
+                    help="genera el reporte de muestra/avance/recordatorio GPU y lo envía por Telegram si hay credenciales")
+    ap.add_argument("--logs_ciclo", default="logs_ciclo", help="con --reporte_telegram: carpeta de logs del ciclo")
     a = ap.parse_args(argv)
     cfg = cargar_config(a.config)
     if a.rapido:
         cfg = _merge(cfg, {"forense": {"B": 40, "incluir_pesados": False}, "outliers": {"n_calibracion": 20000}})
     if a.backtest:
         cfg["modelos"]["backtest"] = a.backtest
+    if a.ventana:
+        cfg["modelos"]["ventana"] = a.ventana
     if a.modelos:
         cfg["modelos"]["conjunto"] = a.modelos
     if a.modelo:
@@ -1179,6 +1186,13 @@ def main(argv=None):
             import ciclo_sellado as cs
             r = cs.informe(cfg["db"], cfg, juegos, os.path.join(cfg["salida_dir"], "ciclo_sellado"))
             print(r["md"])
+            return
+        if a.reporte_telegram:
+            import reporte_telegram as rt
+            r = rt.ejecutar_reporte(cfg, juegos=juegos, logs_dir=a.logs_ciclo,
+                                    salida_dir=os.path.join(cfg["salida_dir"], "ciclo_sellado"))
+            print(r["texto"])
+            print(f"\n[telegram] enviado={r['envio']['enviado']} ({r['envio']['motivo']})")
             return
         if a.auditoria_billete:
             import sellado_billete as sb

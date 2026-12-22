@@ -275,11 +275,65 @@ def generar_anticrowding(sp, scores, n_cand=1500, ancho=ANCHO_REJILLA, rng=None)
     return {"boleto": b, **indice_anticrowding(sp, b, ancho), "candidatos": int(n_cand)}
 
 
+def ventas_estimadas_ganadores(juego, data_dir="Data", ultimos=20):
+    """Estima boletos vendidos recientes desde `Data/ganadores_canonico.csv` usando categorías bajas de `ganadores.py`.
+    Devuelve `(mediana_entera, fuente)` o `(None, None)` si no hay datos."""
+    import os
+    ruta = os.path.join(data_dir, "ganadores_canonico.csv")
+    if not os.path.exists(ruta):
+        return None, None
+    try:
+        import ganadores as gan_mod
+        if juego not in gan_mod.EXPOSICION:
+            return None, None
+        gan = gan_mod.cargar_ganadores(data_dir)
+        W = gan_mod.matriz_ganadores(gan, juego)
+        S = gan_mod.estimar_ventas(W, juego).dropna().sort_index()
+        if not len(S):
+            return None, None
+        rec = S.tail(int(ultimos))
+        med = int(round(float(rec.median())))
+        if med <= 0:
+            return None, None
+        return med, f"mediana ventas estimadas de ganadores_canonico.csv (últimos {len(rec)}, hasta conc. {int(rec.index[-1])})"
+    except Exception:
+        return None, None
+
+
+def estado_pozos_vigentes(data_dir="Data", max_dias=7, ahora=None):
+    """Revisa antigüedad de entradas activas en `Data/pozos_vigentes.json`."""
+    import datetime
+    import json
+    import os
+    ruta = os.path.join(data_dir, "pozos_vigentes.json")
+    if not os.path.exists(ruta):
+        return []
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            datos = json.load(fh) or {}
+    except (OSError, ValueError):
+        return []
+    hoy = (ahora or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).replace(tzinfo=None)).date()
+    out = []
+    for k, v in datos.items():
+        if str(k).startswith("_") or not isinstance(v, dict) or not v.get("bolsa"):
+            continue
+        f_txt = str(v.get("fecha") or "")
+        dias = None
+        if f_txt:
+            try:
+                dias = (hoy - datetime.date.fromisoformat(f_txt[:10])).days
+            except ValueError:
+                dias = None
+        out.append({"juego": k, "fecha": f_txt, "dias": dias, "vencido": (dias is None or dias > int(max_dias)), "bolsa": float(v["bolsa"])})
+    return out
+
+
 def bolsa_vigente(juego, data_dir="Data", cfg_econ=None, bolsa_cli=None, otros_cli=None):
     """Pozo y boletos ajenos a usar para `juego`, con la fuente DICHA (nunca se presenta como vigente lo que no lo es).
     Prioridad de la bolsa: argumento --bolsa > Data/pozos_vigentes.json[juego].bolsa (el pozo anunciado del PRÓXIMO sorteo, lo escribes tú)
     > último BOLSA > 0 del CSV del juego (pozo del último sorteo YA jugado: aproximación) > economia.bolsa de la configuración.
-    Boletos ajenos: --otros_boletos > pozos_vigentes.json[juego].otros_boletos > economia.otros_boletos.
+    Boletos ajenos: --otros_boletos > pozos_vigentes.json[juego].otros_boletos > ventas reales estimadas (ganadores_canonico.csv) > economia.otros_boletos.
     Devuelve (bolsa, otros_boletos, fuente_bolsa, fuente_otros)."""
     import json
     import os
@@ -293,8 +347,13 @@ def bolsa_vigente(juego, data_dir="Data", cfg_econ=None, bolsa_cli=None, otros_c
                 reg = (json.load(fh) or {}).get(juego, {}) or {}
         except (OSError, ValueError):
             reg = {}
-    otros, fo = (int(otros_cli), "--otros_boletos") if otros_cli else \
-        ((int(reg["otros_boletos"]), "pozos_vigentes.json") if reg.get("otros_boletos") else (otros_def, "supuesto de la configuración"))
+    if otros_cli:
+        otros, fo = int(otros_cli), "--otros_boletos"
+    elif reg.get("otros_boletos"):
+        otros, fo = int(reg["otros_boletos"]), "pozos_vigentes.json"
+    else:
+        est, f_est = ventas_estimadas_ganadores(juego, data_dir)
+        otros, fo = (est, f_est) if est else (otros_def, "supuesto de la configuración")
     if bolsa_cli:
         return float(bolsa_cli), otros, "--bolsa", fo
     if reg.get("bolsa"):

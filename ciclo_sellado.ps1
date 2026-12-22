@@ -20,7 +20,8 @@ $pasos = @(
   @("1_actualizar",      "--actualizar$sj"),
   @("2_pronostico",      "--pronostico$sj"),
   @("3_ciclo_sellado",   "--ciclo_sellado$sj"),
-  @("4_informe_sellos",  "--informe_sellos$sj")
+  @("4_informe_sellos",  "--informe_sellos$sj"),
+  @("5_reporte_telegram","--reporte_telegram --logs_ciclo `"$logs`"$sj")
 )
 foreach ($p in $pasos) {
   $t0 = Get-Date

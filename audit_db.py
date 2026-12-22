@@ -18,7 +18,7 @@ from contextlib import contextmanager
 
 import pandas as pd
 
-DB_DEFECTO = os.path.join("registros", "auditoria_ejecuciones.db")
+DB_DEFECTO = "registros/auditoria_ejecuciones.db"
 
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS db_updates(

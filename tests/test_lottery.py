@@ -6377,6 +6377,65 @@ class TestBolsaVigente(unittest.TestCase):
         b, _, fb, _ = eco.bolsa_vigente("Melate", self.w, {})
         self.assertEqual(b, 120_000_000.0)
 
+    def test_estado_pozos_vigentes_y_ventas_ganadores(self):
+        import datetime
+        import economia as eco
+        with open(os.path.join(self.w, "pozos_vigentes.json"), "w", encoding="utf-8") as f:
+            json.dump({"Chispazo": {"bolsa": 300000, "fecha": "2026-11-22"}, "Melate": {"bolsa": 50000000, "fecha": "2026-12-19"}}, f)
+        est = {r["juego"]: r for r in eco.estado_pozos_vigentes(self.w, max_dias=7, ahora=datetime.datetime(2026, 12, 22, 12, 0))}
+        self.assertTrue(est["Chispazo"]["vencido"])
+        self.assertFalse(est["Melate"]["vencido"])
+        if os.path.exists(os.path.join("Data", "ganadores_canonico.csv")):
+            med, src = eco.ventas_estimadas_ganadores("Melate", "Data")
+            self.assertGreater(med, 100_000)
+            self.assertIn("ganadores_canonico.csv", src)
+
+
+class TestReporteTelegram(unittest.TestCase):
+    def test_construir_reporte_y_recordatorio_gpu(self):
+        import datetime
+        import reporte_telegram as rt
+        cfg = lm.cargar_config("config.yaml")
+        rep = rt.construir_reporte(cfg, juegos=["Melate", "Chispazo", "Tris"], ahora=datetime.datetime(2026, 12, 22, 11, 0))
+        txt = rep["texto"]
+        self.assertIn("Muestra sellada", txt)
+        self.assertIn("Billetes", txt)
+        self.assertIn("Recordatorio GPU", txt)
+        self.assertIn("Tris", txt)
+        self.assertIn("Chispazo", txt)
+        self.assertIn("--reentrenar", txt)
+
+    def test_envio_telegram_sin_credenciales_y_con_mock(self):
+        import reporte_telegram as rt
+        r0 = rt.enviar_telegram("hola", token="", chat_id="")
+        self.assertFalse(r0["enviado"])
+        enviados = []
+        largo = "\n".join(f"linea {i} " + ("x" * 90) for i in range(60))
+        r1 = rt.enviar_telegram(largo, token="tok", chat_id="123", post_fn=lambda u, p: enviados.append((u, len(p))))
+        self.assertTrue(r1["enviado"])
+        self.assertGreaterEqual(r1["mensajes"], 2)
+        self.assertEqual(len(enviados), r1["mensajes"])
+
+    def test_gpu_en_espera_cuando_hay_corrida_reciente(self):
+        import datetime
+        import reporte_telegram as rt
+        db = tmp_db()
+        cfg = lm._merge(lm.CFG_DEFECTO, {"db": db, "salida_dir": tempfile.mkdtemp(), "telegram": {"gpu_cada_dias": 14, "gpu_sorteos_umbral": 500}})
+        audit_db.log_run("r_gpu", "Tris", "reentrenar", cfg, ruta=db)
+        draws = {"Tris": gs.cargar_sorteos("Tris", "Data")}
+        with tempfile.TemporaryDirectory() as td:
+            cfg["modelos_dir"] = td
+            import produccion as prod
+            reg = {"Tris": {nom: {"N": len(draws["Tris"]), "archivo": f"{nom}.joblib", "firma": prod._firma(cfg)}
+                            for nom in prod._nombres(cfg, gs.spec("Tris"))[0]}}
+            os.makedirs(os.path.join(td, "produccion", "Tris"), exist_ok=True)
+            for nom in reg["Tris"]:
+                open(os.path.join(td, "produccion", "Tris", f"{nom}.joblib"), "wb").close()
+            prod.guardar_registro(cfg, reg)
+            g = rt.estado_gpu(cfg, ["Tris"], draws_por_juego=draws, ahora=datetime.datetime.now() + datetime.timedelta(days=2))
+            self.assertFalse(g["toca_gpu"])
+            self.assertEqual(g["faltan_dias"], 12)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
