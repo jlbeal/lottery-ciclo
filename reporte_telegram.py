@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-reporte_telegram.py - Resumen diario de corridas, avance de muestra y recordatorio GPU para Telegram.
+reporte_telegram.py - Resumen diario visual de corridas, avance de muestra y recordatorio GPU para Telegram.
 
 Se ejecuta al final del ciclo diario (GitHub Actions o local) con `python lottery_master.py --reporte_telegram`.
 Siempre guarda el reporte en `resultados/ciclo_sellado/reporte_telegram.txt` y lo envía por Telegram si están
@@ -14,11 +14,8 @@ import glob
 import html
 import json
 import os
-import re
-import urllib.error
 import urllib.request
 
-import numpy as np
 import pandas as pd
 
 import audit_db as adb
@@ -30,6 +27,13 @@ import produccion as prod
 import sellado_billete as sb
 
 _MODOS_GPU = ("reentrenar", "profundo", "capa4", "forense_4_0", "auditoria")
+_ALIAS_METODO = {
+    "Shrink_Frec#s0": "Shrink",
+    "Frec_EWM#s0": "FrecEWM",
+    "Markov#s0": "Markov",
+    "Ridge#s0": "Ridge",
+    "Hawkes_Point#s0": "Hawkes",
+}
 
 
 def _ahora_mx(ahora=None, zona_utc=-6):
@@ -56,15 +60,21 @@ def _cadencia_diaria(draws, dias_ventana=60):
 
 def _fmt_plazo(faltan, tasa_dia):
     if faltan <= 0:
-        return "meta alcanzada"
+        return "lista"
     if not tasa_dia or tasa_dia <= 0:
-        return f"faltan {faltan}"
+        return f"-{faltan}"
     dias = int(round(faltan / tasa_dia))
     if dias <= 90:
-        return f"faltan {faltan} (~{dias} d)"
+        return f"~{dias}d"
     if dias <= 540:
-        return f"faltan {faltan} (~{dias / 30.4:.1f} m)"
-    return f"faltan {faltan} (~{dias / 365.25:.1f} a)"
+        return f"~{dias / 30.4:.1f}m"
+    return f"~{dias / 365.25:.1f}a"
+
+
+def _barra(n, meta, ancho=8):
+    frac = max(0.0, min(1.0, n / max(1, meta)))
+    llenos = int(round(frac * ancho))
+    return ("█" * llenos) + ("░" * (ancho - llenos)), int(round(frac * 100))
 
 
 def _estado_logs(logs_dir):
@@ -158,13 +168,13 @@ def estado_gpu(cfg, juegos, draws_por_juego=None, ahora=None):
     toca = (dias is None) or (dias >= cada_dias) or (max_nuevos >= umbral_sorteos) or pendientes_prod
     motivos = []
     if dias is None:
-        motivos.append("sin registro previo")
+        motivos.append("sin corrida GPU previa")
     elif dias >= cada_dias:
-        motivos.append(f"{dias} d desde última corrida (umbral {cada_dias} d)")
+        motivos.append(f"{dias}d sin GPU (cada {cada_dias}d)")
     if max_nuevos >= umbral_sorteos:
-        motivos.append(f"{juego_max} +{max_nuevos} sorteos (umbral {umbral_sorteos})")
+        motivos.append(f"{juego_max} +{max_nuevos} (umbral {umbral_sorteos})")
     if pendientes_prod:
-        motivos.append("modelos de producción marcados TOCA/PENDIENTE")
+        motivos.append("producción TOCA")
     faltan_d = max(0, cada_dias - dias) if dias is not None else 0
     return {
         "ultima_gpu": ult_dt.strftime("%Y-%m-%d") if ult_dt else "nunca",
@@ -175,22 +185,73 @@ def estado_gpu(cfg, juegos, draws_por_juego=None, ahora=None):
         "juego_max_nuevos": juego_max,
         "umbral_sorteos": umbral_sorteos,
         "toca_gpu": toca,
-        "motivo": "; ".join(motivos) if motivos else f"en {faltan_d} d o al llegar a +{umbral_sorteos} sorteos",
-        "comando": "python lottery_master.py --reentrenar --ventana 300 --features_avanzadas --juegos Chispazo Tris",
-        "comando_profundo": "python lottery_master.py --capa4 --profundo --juegos Chispazo Tris",
+        "motivo": " · ".join(motivos) if motivos else f"en {faltan_d}d o +{umbral_sorteos} sorteos",
+        "comando": "python lottery_master.py --reentrenar --ventana 300 --features_avanzadas",
+        "comando_profundo": "python lottery_master.py --capa4 --profundo",
     }
 
 
+def _bloque_muestra(df_inf, meta, juegos, tasas):
+    """Ordena los 7 juegos por % de avance y construye líneas compactas (texto, html)."""
+    if not len(df_inf):
+        return (["Sin sellos evaluados todavía."], ["<i>Sin sellos evaluados todavía.</i>"])
+    mod = df_inf[df_inf["tipo"] == "modelo"]
+    sig = mod[mod["q_BH"] < meta["alpha"]] if len(mod) else mod
+    min_q = float(mod["q_BH"].min()) if len(mod) and mod["q_BH"].notna().any() else float("nan")
+    if len(sig):
+        ver_t = f"SEÑAL q_BH<{meta['alpha']} ({len(sig)})"
+        ver_h = f"🟢 Veredicto: <b>SEÑAL q_BH&lt;{meta['alpha']} ({len(sig)})</b>"
+    else:
+        ver_t = f"Sin ventaja sobre azar (q mín {min_q:.3f})"
+        ver_h = f"🛡️ Veredicto: <b>Sin ventaja sobre azar</b> (q mín <code>{min_q:.3f}</code>)"
+
+    filas = []
+    for j in juegos:
+        clave = gs.spec(j).clave
+        sub = df_inf[df_inf["juego"] == clave]
+        if not len(sub):
+            filas.append((-1.0, j, None, None, None))
+            continue
+        m_sub = sub[sub["tipo"] == "modelo"]
+        c_sub = sub[sub["tipo"] == "control"]
+        best = m_sub.sort_values("p_unilateral").iloc[0] if len(m_sub) else sub.iloc[0]
+        ctrl = c_sub.iloc[0] if len(c_sub) else None
+        pct = float(best["n_sorteos"]) / max(1.0, float(best["sorteos_para_detectar_+10%"]))
+        filas.append((pct, clave, best, ctrl, tasas.get(j)))
+    filas.sort(key=lambda x: x[0], reverse=True)
+
+    txt_out, html_out = [ver_t], [ver_h, ""]
+    for pct, clave, best, ctrl, tasa in filas:
+        if best is None:
+            txt_out.append(f"- {clave}: sin sellos evaluados")
+            html_out.append(f"⚪ <b>{html.escape(clave)}</b>: sin sellos evaluados")
+            continue
+        n_act, n_obj = int(best["n_sorteos"]), int(best["sorteos_para_detectar_+10%"])
+        bar, p_int = _barra(n_act, n_obj)
+        plazo = _fmt_plazo(max(0, n_obj - n_act), tasa)
+        m_nom = _ALIAS_METODO.get(str(best["metodo"]), str(best["metodo"]))
+        r_m = float(best["razon_obs_esp"])
+        r_c = float(ctrl["razon_obs_esp"]) if ctrl is not None else 1.0
+        q_val = float(best["q_BH"])
+        ico = "🟢" if q_val < meta["alpha"] else ("🟡" if r_m > max(1.0, r_c) else "⚪")
+        top_t = f"{clave:<12} {n_act:>3}/{n_obj:<4} {p_int:>2}% {bar} {plazo}"
+        sub_t = f"  {ico} {m_nom} {r_m:.2f}x | ctrl {r_c:.2f}x | q={q_val:.2f}"
+        txt_out.extend([top_t, sub_t])
+        top_h = f"<code>{html.escape(f'{clave:<12} {n_act:>3}/{n_obj:<4} {p_int:>2}%')}</code> {bar} ⏳{html.escape(plazo)}"
+        sub_h = f"  {ico} Mejor <code>{html.escape(m_nom)}</code> {r_m:.2f}x · ctrl {r_c:.2f}x · q=<code>{q_val:.2f}</code>"
+        html_out.extend([top_h, sub_h])
+    return txt_out, html_out
+
+
 def construir_reporte(cfg, juegos=None, logs_dir="logs_ciclo", ahora=None):
-    """Construye el reporte diario en texto plano y HTML seguro para Telegram."""
+    """Construye el reporte diario visual en texto plano y HTML seguro para Telegram."""
     zona = (cfg.get("ciclo_sellado") or {}).get("zona_utc", -6)
     ahora = _ahora_mx(ahora, zona)
     juegos = juegos or list(cfg.get("juegos") or gs.GAMES)
     data_dir, db = cfg["data_dir"], cfg["db"]
 
     estados = [dl.estado_datos(j, data_dir, ahora=ahora) for j in juegos]
-    draws_map = {}
-    tasas = {}
+    draws_map, tasas = {}, {}
     for e in estados:
         j = e["juego"]
         if e["estado"] in ("AL DÍA", "DESACTUALIZADO"):
@@ -207,94 +268,68 @@ def construir_reporte(cfg, juegos=None, logs_dir="logs_ciclo", ahora=None):
 
     al_dia = [e["juego"] for e in estados if e["estado"] == "AL DÍA"]
     atras = [f"{e['juego']} ({e['estado']})" for e in estados if e["estado"] != "AL DÍA"]
+    ok_datos = len(al_dia) == len(estados) and not logs["errores"]
 
-    lineas = [f"Lotería AI · Reporte {ahora.strftime('%Y-%m-%d %H:%M')} (UTC{zona:+d})"]
-    lineas.append(f"Juegos ({len(al_dia)}/{len(estados)} AL DÍA): {', '.join(al_dia) if al_dia else 'ninguno'}")
+    txt_lines = [
+        f"Lotería AI · {ahora.strftime('%Y-%m-%d %H:%M')} (UTC{zona:+d})",
+        f"Datos: {len(al_dia)}/{len(estados)} al día" + (f" | {len(logs['pasos'])} pasos, {len(logs['errores'])} errores" if logs["presente"] else ""),
+    ]
+    html_lines = [
+        f"🎰 <b>Lotería AI · {ahora.strftime('%Y-%m-%d %H:%M')}</b>",
+        f"{'🟢' if ok_datos else '🟡'} <b>Datos:</b> {len(al_dia)}/{len(estados)} al día"
+        + (f" · {len(logs['pasos'])} pasos · {len(logs['errores'])} errores" if logs["presente"] else ""),
+    ]
     if atras:
-        lineas.append(f"Atención datos: {', '.join(atras)}")
-    if logs["presente"]:
-        err_txt = f" | ERRORES en: {', '.join(logs['errores'])}" if logs["errores"] else " | 0 errores en logs"
-        lineas.append(f"Pasos corridos: {len(logs['pasos'])}{err_txt}")
-    lineas.append(
-        f"Actividad hoy: +{hoy_s['sellados_hoy']} sellados, +{hoy_s['evaluados_hoy']} evaluados "
-        f"(billete: +{hoy_s['billete_sellados']} sellados, +{hoy_s['billete_evaluados']} eval.)"
-    )
+        txt_lines.append(f"Atención datos: {', '.join(atras)}")
+        html_lines.append(f"⚠️ <b>Atrasados:</b> {html.escape(', '.join(atras))}")
+    if logs["errores"]:
+        txt_lines.append(f"Errores en logs: {', '.join(logs['errores'])}")
+        html_lines.append(f"🔴 <b>Errores en logs:</b> <code>{html.escape(', '.join(logs['errores']))}</code>")
 
-    lineas.append("")
-    lineas.append("Muestra sellada (meta: detectar +10% con 80% potencia):")
-    if len(df_inf):
-        mod = df_inf[df_inf["tipo"] == "modelo"]
-        sig = mod[mod["q_BH"] < meta["alpha"]] if len(mod) else mod
-        min_q = float(mod["q_BH"].min()) if len(mod) and mod["q_BH"].notna().any() else float("nan")
-        ver = f"SEÑAL q_BH<{meta['alpha']} ({len(sig)})" if len(sig) else f"Sin ventaja sobre azar (q_BH mín={min_q:.3f})"
-        lineas.append(f"Veredicto: {ver}")
-        for j in juegos:
-            sub = df_inf[df_inf["juego"] == gs.spec(j).clave]
-            if not len(sub):
-                lineas.append(f"- {j}: sin sellos evaluados aún")
-                continue
-            m_sub = sub[sub["tipo"] == "modelo"]
-            c_sub = sub[sub["tipo"] == "control"]
-            best = m_sub.sort_values("p_unilateral").iloc[0] if len(m_sub) else sub.iloc[0]
-            ctrl = c_sub.iloc[0] if len(c_sub) else None
-            n_act = int(best["n_sorteos"])
-            n_obj = int(best["sorteos_para_detectar_+10%"])
-            plazo = _fmt_plazo(max(0, n_obj - n_act), tasas.get(j))
-            ctrl_txt = f" | ctrl {ctrl['razon_obs_esp']:.3f}x" if ctrl is not None else ""
-            lineas.append(
-                f"- {j}: n={n_act}/{n_obj} ({plazo}) | mejor {best['metodo']} "
-                f"{best['razon_obs_esp']:.3f}x (p={best['p_unilateral']:.3f}, q={best['q_BH']:.3f}){ctrl_txt}"
-            )
-    else:
-        lineas.append("Sin sellos evaluados todavía.")
+    hoy_t = f"Hoy: +{hoy_s['sellados_hoy']} sellados · +{hoy_s['evaluados_hoy']} eval. (billete: +{hoy_s['billete_sellados']}/+{hoy_s['billete_evaluados']})"
+    txt_lines.extend([hoy_t, "", "Muestra sellada (meta +10% con 80% potencia):"])
+    html_lines.extend([f"📌 <b>Hoy:</b> +{hoy_s['sellados_hoy']} sellados · +{hoy_s['evaluados_hoy']} eval. (billete +{hoy_s['billete_sellados']}/+{hoy_s['billete_evaluados']})",
+                       "", "📊 <b>Muestra sellada</b> <i>(meta +10%, 80% pot.)</i>"])
 
-    lineas.append("")
-    lineas.append("Billetes (meta ~100 sorteos/juego):")
-    for j in ("superior", "mayor", "zodiaco"):
+    m_txt, m_html = _bloque_muestra(df_inf, meta, juegos, tasas)
+    txt_lines.extend(m_txt)
+    html_lines.extend(m_html)
+
+    txt_lines.extend(["", "Billetes (meta 100):"])
+    html_lines.extend(["", "🎫 <b>Billetes</b> <i>(meta 100)</i>"])
+    for j in ("mayor", "zodiaco", "superior"):
         h = sb.cargar_historial(os.path.join(data_dir, "billete"), j)
-        ult_s = f"{int(h['sorteo'].max())} ({h['fecha'].iloc[-1]})" if len(h) else "sin datos"
+        ult_s = f"{int(h['sorteo'].max())} · {str(h['fecha'].iloc[-1])[5:]}" if len(h) else "sin datos"
         sub = t_bil[t_bil["juego"] == j] if len(t_bil) else pd.DataFrame()
-        if len(sub):
-            n_b = int(sub["sorteos"].max())
-            m_b = sub[~sub["control"]]
-            min_p = float(m_b["p"].min()) if len(m_b) else 1.0
-            min_q = float(m_b["q_BH"].min()) if len(m_b) and m_b["q_BH"].notna().any() else 1.0
-            lineas.append(f"- {j}: n={n_b}/100 (faltan {max(0, 100 - n_b)}) | ult={ult_s} | p_min={min_p:.3f}, q_min={min_q:.3f}")
-        else:
-            lineas.append(f"- {j}: n=0/100 | ult={ult_s}")
+        n_b = int(sub["sorteos"].max()) if len(sub) else 0
+        m_b = sub[~sub["control"]] if len(sub) else sub
+        min_q = float(m_b["q_BH"].min()) if len(m_b) and m_b["q_BH"].notna().any() else 1.0
+        txt_lines.append(f"- {j.capitalize()}: {n_b}/100 (ult {ult_s}) · q={min_q:.2f}")
+        html_lines.append(f"• <b>{j.capitalize()}:</b> <code>{n_b}/100</code> ({html.escape(ult_s)}) · q=<code>{min_q:.2f}</code>")
 
-    lineas.append("")
-    estado_txt = "TOCA CORRER GPU" if gpu["toca_gpu"] else f"EN ESPERA ({gpu['motivo']})"
-    lineas.append(f"Recordatorio GPU: {estado_txt}")
-    lineas.append(
-        f"- Última corrida GPU/pesada: {gpu['ultima_gpu']} | máx nuevos prod: +{gpu['max_sorteos_nuevos']} ({gpu['juego_max_nuevos']})"
-    )
-    if gpu["toca_gpu"]:
-        lineas.append(f"- Motivo: {gpu['motivo']}")
-    lineas.append(f"- Backtest/entreno corto: {gpu['comando']}")
-    lineas.append(f"- Profundo/Capa4: {gpu['comando_profundo']}")
+    txt_lines.append("")
+    html_lines.append("")
+    badge_gpu = "TOCA CORRER GPU" if gpu["toca_gpu"] else "EN ESPERA"
+    ico_gpu = "🔴" if gpu["toca_gpu"] else "🟢"
+    txt_lines.append(f"Recordatorio GPU: {badge_gpu} ({gpu['ultima_gpu']} · {gpu['motivo']})")
+    txt_lines.append(f"- Corto/todos: {gpu['comando']}")
+    txt_lines.append(f"- Profundo/Capa4: {gpu['comando_profundo']}")
+    html_lines.append(f"🖥️ <b>GPU: {ico_gpu} {badge_gpu}</b> <i>({html.escape(gpu['motivo'])})</i>")
+    html_lines.append(f"• Corto (7 juegos):\n<code>{html.escape(gpu['comando'])}</code>")
+    html_lines.append(f"• Profundo/Capa4:\n<code>{html.escape(gpu['comando_profundo'])}</code>")
 
     venc = [p for p in pozos_est if p["vencido"]]
     if venc:
-        det = ", ".join(f"{p['juego']} ({p['fecha']}, {p['dias']} d)" for p in venc)
-        lineas.append("")
-        lineas.append(f"Economía (Capa 5): actualizar Data/pozos_vigentes.json -> vencidos: {det}")
+        det = ", ".join(f"{p['juego']} ({p['dias']}d)" for p in venc)
+        txt_lines.extend(["", f"Economía (Capa 5): actualizar Data/pozos_vigentes.json -> vencidos: {det}"])
+        html_lines.extend(["", f"💰 <b>Economía:</b> ⚠️ pozos vencidos: {html.escape(det)}"])
+    elif pozos_est:
+        det = ", ".join(f"{p['juego']} {str(p['fecha'])[5:]}" for p in pozos_est)
+        txt_lines.extend(["", f"Economía: pozos al día ({det})"])
+        html_lines.extend(["", f"💰 <b>Economía:</b> pozos al día ({html.escape(det)})"])
 
-    texto = "\n".join(lineas)
-    html_lines = []
-    for ln in lineas:
-        esc = html.escape(ln)
-        if ln.startswith("Lotería AI"):
-            html_lines.append(f"<b>{esc}</b>")
-        elif ln.startswith(("Muestra sellada", "Billetes", "Recordatorio GPU")):
-            html_lines.append(f"<b>{esc}</b>")
-        elif ln.startswith(("- Backtest/entreno corto:", "- Profundo/Capa4:")):
-            pref, cmd = ln.split(": ", 1)
-            html_lines.append(f"{html.escape(pref)}: <code>{html.escape(cmd)}</code>")
-        else:
-            html_lines.append(esc)
     return {
-        "texto": texto,
+        "texto": "\n".join(txt_lines),
         "html": "\n".join(html_lines),
         "meta": {"fecha_mx": ahora.strftime("%Y-%m-%d"), "gpu": gpu, "errores_logs": logs["errores"], "pozos_vencidos": venc},
     }

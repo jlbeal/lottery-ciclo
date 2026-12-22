@@ -1048,6 +1048,7 @@ def main(argv=None):
     ap.add_argument("--curvas_potencia", action="store_true", help="curvas de potencia vs tamaño de efecto (CSV + PNG)")
     ap.add_argument("--economia", action="store_true",
                     help="Capa 5: EV, bolsa de equilibrio y cota de la anti-aglomeración (resultados/economia/)")
+    ap.add_argument("--actualizar_pozos", action="store_true", help="actualiza Data/pozos_vigentes.json desde loterianacional.gob.mx")
     ap.add_argument("--bolsa", type=float, help="con --economia: premio mayor en MXN (por defecto economia.bolsa)")
     ap.add_argument("--otros_boletos", type=int, help="con --economia: boletos de los demás jugadores (supuesto)")
     ap.add_argument("--ciclo_sellado", action="store_true",
@@ -1161,8 +1162,21 @@ def main(argv=None):
                     cur.to_csv(os.path.join(carpeta, f"{j}_potencia.csv"), index=False)
                     print(f"{j}: curva de potencia ->", vneg.graficar_potencia(cur, os.path.join(carpeta, f"{j}_potencia.png")))
             return
+        if a.actualizar_pozos:
+            import economia as eco
+            r = eco.actualizar_pozos_vigentes(cfg["data_dir"])
+            print(f"[pozos] actualizados={r['actualizados']} -> {r['ruta']}")
+            for err in r["errores"]:
+                sys.stderr.write(f"[AVISO][pozos] {err}\n")
+            return
         if a.economia:
             import economia as eco
+            if cfg["auto_actualizar"] and not a.sin_auto_actualizar:
+                rp = eco.actualizar_pozos_vigentes(cfg["data_dir"])
+                if rp["actualizados"]:
+                    print(f"[economia] pozos actualizados: {', '.join(rp['actualizados'])}")
+                for err in rp["errores"]:
+                    sys.stderr.write(f"[AVISO][pozos] {err}\n")
             carpeta = os.path.join(cfg["salida_dir"], "economia")
             os.makedirs(carpeta, exist_ok=True)
             ce = cfg.get("economia", {})

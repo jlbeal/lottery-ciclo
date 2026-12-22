@@ -6390,6 +6390,33 @@ class TestBolsaVigente(unittest.TestCase):
             self.assertGreater(med, 100_000)
             self.assertIn("ganadores_canonico.csv", src)
 
+    def test_actualizar_pozos_vigentes_desde_html_oficial(self):
+        import economia as eco
+        html_home = """
+        <div class="card-ConcSort"><img src="../../Imagenes/Logos_Bolsas/Bolsas_Logo_MelateRetro.svg"/>
+          $ 5,100,000.00 22-Dic-2026 | 21:00 h. Sorteo | 1697</div>
+        <div class="card-ConcSort"><img src="../../Imagenes/Logos_Bolsas/Bolsas_Logo_GanaGato.svg"/>
+          $ 1,567,000.00 22-Dic-2026 | 21:00 h. Sorteo | 3104</div>
+        """
+        html_chis = """
+        <table>
+          <tr><th colspan="4">Sorteo: 12448 Fecha 21/12/2026 Combinación ganadora</th></tr>
+          <tr><td>1er.</td><td>5 números</td><td>2</td><td>$174,642.67</td></tr>
+          <tr><td>4to.</td><td>2 números</td><td>45,853</td><td>$10.00</td></tr>
+        </table>
+        """
+        def _fake_get(url):
+            return html_chis if "Chispazo" in url else html_home
+        r = eco.actualizar_pozos_vigentes(self.w, get_fn=_fake_get)
+        self.assertEqual(set(r["actualizados"]), {"Melate-Retro", "Gana-Gato", "Chispazo"})
+        self.assertEqual(r["errores"], [])
+        with open(os.path.join(self.w, "pozos_vigentes.json"), encoding="utf-8") as fh:
+            datos = json.load(fh)
+        self.assertAlmostEqual(datos["Chispazo"]["bolsa"], 349285.34, places=2)
+        self.assertGreater(datos["Chispazo"]["otros_boletos"], 200_000)
+        self.assertEqual(datos["Melate-Retro"]["fecha"], "2026-12-22")
+        self.assertEqual(datos["Gana-Gato"]["bolsa"], 1567000.0)
+
 
 class TestReporteTelegram(unittest.TestCase):
     def test_construir_reporte_y_recordatorio_gpu(self):

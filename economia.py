@@ -300,6 +300,142 @@ def ventas_estimadas_ganadores(juego, data_dir="Data", ultimos=20):
         return None, None
 
 
+_MESES_CORTO = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6, "jul": 7,
+                "ago": 8, "sep": 9, "set": 9, "oct": 10, "nov": 11, "dic": 12}
+
+
+def _fecha_iso(txt):
+    import re
+    s = str(txt or "").strip()
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
+    if m:
+        return f"{int(m.group(3)):04d}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    m = re.search(r"(\d{1,2})-([A-Za-z]{3})-(\d{4})", s)
+    if m and m.group(2).lower() in _MESES_CORTO:
+        return f"{int(m.group(3)):04d}-{_MESES_CORTO[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
+    return ""
+
+
+def _parsear_pozos_home(html_text):
+    """Extrae bolsas anunciadas de `div.card-ConcSort` de loterianacional.gob.mx/."""
+    import re
+    from bs4 import BeautifulSoup
+    logos = {"Bolsas_Logo_MelateRetro.svg": "Melate-Retro", "Bolsas_Logo_GanaGato.svg": "Gana-Gato"}
+    soup = BeautifulSoup(html_text, "html.parser")
+    out = {}
+    for card in soup.find_all("div", class_="card-ConcSort"):
+        imgs = [im.get("src", "").split("/")[-1] for im in card.find_all("img")]
+        juego = next((logos[x] for x in imgs if x in logos), None)
+        if not juego:
+            continue
+        txt = re.sub(r"\s+", " ", card.get_text(" ")).strip()
+        m_bol = re.search(r"\$\s*([\d,]+(?:\.\d+)?)", txt)
+        if not m_bol:
+            continue
+        bolsa = float(m_bol.group(1).replace(",", ""))
+        m_con = re.search(r"Sorteo\s*\|\s*(\d+)", txt, re.I)
+        conc = int(m_con.group(1)) if m_con else None
+        fecha = _fecha_iso(txt)
+        out[juego] = {
+            "bolsa": round(bolsa, 2),
+            "otros_boletos": 0,
+            "fecha": fecha,
+            "_fuente": f"loterianacional.gob.mx (automático{f', sorteo {conc}' if conc else ''})",
+        }
+    return out
+
+
+def _parsear_chispazo_resultados(html_text):
+    """Extrae premio mayor del último Chispazo y estima boletos vendidos desde 4to lugar (2 aciertos)."""
+    import re
+    from math import comb
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html_text, "html.parser")
+    for tb in soup.find_all("table"):
+        txt = re.sub(r"\s+", " ", tb.get_text(" ")).strip()
+        m_hdr = re.search(r"Sorteo:\s*(\d+)\s+Fecha\s+(\d{1,2}/\d{1,2}/\d{4})", txt)
+        if not m_hdr:
+            continue
+        conc, fecha = int(m_hdr.group(1)), _fecha_iso(m_hdr.group(2))
+        bolsa = 0.0
+        otros = 0
+        fuente_extra = ""
+        for tr in tb.find_all("tr"):
+            cols = [re.sub(r"\s+", " ", td.get_text(" ")).strip() for td in tr.find_all(["th", "td"])]
+            if len(cols) < 4:
+                continue
+            lug, gan_s, ind_s = cols[0].lower(), cols[2].replace(",", ""), cols[3].replace("$", "").replace(",", "")
+            try:
+                gan, ind = int(gan_s), float(ind_s)
+            except ValueError:
+                continue
+            if lug.startswith("1er") and gan > 0 and ind > 0:
+                bolsa = round(gan * ind, 2)
+                fuente_extra = f"{gan} ganadores x ${ind:,.2f}"
+            elif lug.startswith("4to") and gan > 0:
+                p2 = comb(5, 2) * comb(23, 3) / comb(28, 5)
+                otros = int(round(gan / p2))
+        if bolsa > 0:
+            return {
+                "bolsa": bolsa,
+                "otros_boletos": otros,
+                "fecha": fecha,
+                "_fuente": f"loterianacional.gob.mx/Chispazo/Resultados (sorteo {conc}: {fuente_extra}; ventas est. por 4to lugar)",
+            }
+    return None
+
+
+def actualizar_pozos_vigentes(data_dir="Data", timeout=20, get_fn=None):
+    """Actualiza `Data/pozos_vigentes.json` con los pozos oficiales vigentes de loterianacional.gob.mx."""
+    import json
+    import os
+    import requests
+
+    def _get(url):
+        if get_fn is not None:
+            return get_fn(url)
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (compatible; lottery-ai/1.0)"}, timeout=timeout)
+        r.raise_for_status()
+        return r.text
+
+    ruta = os.path.join(data_dir, "pozos_vigentes.json")
+    reg = {}
+    if os.path.exists(ruta):
+        try:
+            with open(ruta, encoding="utf-8") as fh:
+                reg = json.load(fh) or {}
+        except (OSError, ValueError):
+            reg = {}
+    actualizados, errores = [], []
+    try:
+        home_pozos = _parsear_pozos_home(_get("https://www.loterianacional.gob.mx/"))
+        for j, d in home_pozos.items():
+            prev_otros = int((reg.get(j) or {}).get("otros_boletos") or 0)
+            if prev_otros and not d.get("otros_boletos"):
+                d["otros_boletos"] = prev_otros
+            reg[j] = d
+            actualizados.append(j)
+    except Exception as e:
+        errores.append(f"home: {type(e).__name__}: {e}")
+    try:
+        ch = _parsear_chispazo_resultados(_get("https://www.loterianacional.gob.mx/Chispazo/Resultados"))
+        if ch:
+            reg["Chispazo"] = ch
+            actualizados.append("Chispazo")
+    except Exception as e:
+        errores.append(f"Chispazo: {type(e).__name__}: {e}")
+    if actualizados:
+        os.makedirs(data_dir, exist_ok=True)
+        tmp = ruta + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(reg, fh, ensure_ascii=False, indent=1)
+        os.replace(tmp, ruta)
+    return {"actualizados": actualizados, "errores": errores, "ruta": ruta}
+
+
 def estado_pozos_vigentes(data_dir="Data", max_dias=7, ahora=None):
     """Revisa antigüedad de entradas activas en `Data/pozos_vigentes.json`."""
     import datetime
