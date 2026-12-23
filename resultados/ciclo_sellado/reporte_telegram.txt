@@ -1,5 +1,6 @@
-Lotería AI · 2026-12-22 11:40 (UTC-6)
-Datos: 7/7 al día | 7 pasos, 0 errores
+Lotería AI · 2026-12-22 23:06 (UTC-6)
+Datos: 3/7 al día | 7 pasos, 0 errores
+Atención datos: Melate-Retro (DESACTUALIZADO), Chispazo (DESACTUALIZADO), Tris (DESACTUALIZADO), Gana-Gato (DESACTUALIZADO)
 Hoy: +42 sellados · +42 eval. (billete: +0/+0)
 
 Muestra sellada (meta +10% con 80% potencia):
@@ -24,8 +25,16 @@ Billetes (meta 100):
 - Zodiaco: 3/100 (ult 1771 · 12-06) · q=1.00
 - Superior: 2/100 (ult 2907 · 12-18) · q=0.86
 
-Recordatorio GPU: TOCA CORRER GPU (2026-11-17 · 35d sin GPU (cada 14d))
-- Corto/todos: python lottery_master.py --reentrenar --ventana 300 --features_avanzadas
+Recordatorio GPU: TOCA CORRER GPU (2026-12-22 · umbral alcanzado: Chispazo)
+Ventana larga (1500, cada 90d): ⏳ ~55d (ult 2026-11-17)
+  Chispazo     + 70/60  🔴 TOCA
+  Tris         + 75/150 ~15d
+  Melate       + 15/30  ~35d
+  Revancha     + 15/30  ~35d
+  Revanchita   + 15/30  ~35d
+  Melate-Retro + 10/25  ~53d
+  Gana-Gato    + 15/40  ~58d
+- Corta/toca: python lottery_master.py --reentrenar --ventana 300 --features_avanzadas --juegos Chispazo
 - Profundo/Capa4: python lottery_master.py --capa4 --profundo
 
 Economía: pozos al día (Chispazo 12-21, Gana-Gato 12-22, Melate-Retro 12-22)
