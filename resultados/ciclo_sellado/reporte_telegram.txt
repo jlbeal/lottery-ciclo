@@ -1,23 +1,23 @@
-Lotería AI · 2026-12-25 11:58 (UTC-6)
+Lotería AI · 2026-12-26 11:00 (UTC-6)
 Datos: 7/7 al día | 7 pasos, 0 errores
-Hoy: +48 sellados · +48 eval. (billete: +0/+0)
+Hoy: +60 sellados · +60 eval. (billete: +0/+0)
 
 Muestra sellada (meta +10% con 80% potencia):
-Sin ventaja sobre azar (q mín 0.705)
-Tris         174/1113 16% █░░░░░░░ ~6.1m
-  ⚪ FrecEWM 0.94x | ctrl 1.17x | q=1.00
-Chispazo      70/485  14% █░░░░░░░ ~6.8m
-  🟡 Shrink 1.15x | ctrl 0.98x | q=0.70
+Sin ventaja sobre azar (q mín 0.717)
+Tris         179/1113 16% █░░░░░░░ ~6.1m
+  ⚪ Hawkes 0.94x | ctrl 1.14x | q=0.97
+Chispazo      72/485  15% █░░░░░░░ ~6.7m
+  🟡 Shrink 1.17x | ctrl 1.00x | q=0.72
 Gana-Gato     16/310   5% ░░░░░░░░ ~1.9a
-  ⚪ Ridge 1.13x | ctrl 1.25x | q=0.70
+  ⚪ Ridge 1.13x | ctrl 1.25x | q=0.72
+Melate        16/781   2% ░░░░░░░░ ~4.9a
+  🟡 Shrink 1.46x | ctrl 0.88x | q=0.72
+Revancha      16/781   2% ░░░░░░░░ ~4.9a
+  🟡 Markov 1.26x | ctrl 1.07x | q=0.72
+Revanchita    16/781   2% ░░░░░░░░ ~4.9a
+  ⚪ FrecEWM 1.36x | ctrl 1.36x | q=0.72
 Melate-Retro  10/493   2% ░░░░░░░░ ~4.6a
-  🟡 Markov 1.41x | ctrl 0.65x | q=0.70
-Melate        15/781   2% ░░░░░░░░ ~5.0a
-  🟡 Shrink 1.56x | ctrl 0.73x | q=0.70
-Revancha      15/781   2% ░░░░░░░░ ~5.0a
-  🟡 Markov 1.35x | ctrl 1.14x | q=0.70
-Revanchita    15/781   2% ░░░░░░░░ ~5.0a
-  ⚪ Hawkes 1.24x | ctrl 1.35x | q=0.70
+  🟡 Markov 1.41x | ctrl 0.65x | q=0.72
 
 Billetes (meta 100):
 - Mayor: 4/100 (ult 4040 · 12-15) · q=0.71
@@ -25,12 +25,12 @@ Billetes (meta 100):
 - Superior: 2/100 (ult 2907 · 12-18) · q=0.86
 
 Recordatorio GPU: TOCA CORRER GPU (2026-12-22 · umbral alcanzado: Chispazo)
-Ventana larga (1500, cada 90d): ⏳ ~52d (ult 2026-11-17)
-  Chispazo     + 76/60  🔴 TOCA
-  Tris         + 90/150 ~12d
-  Melate       + 16/30  ~33d
-  Revancha     + 16/30  ~33d
-  Revanchita   + 16/30  ~33d
+Ventana larga (1500, cada 90d): ⏳ ~51d (ult 2026-11-17)
+  Chispazo     + 78/60  🔴 TOCA
+  Tris         + 95/150 ~11d
+  Melate       + 17/30  ~30d
+  Revancha     + 17/30  ~30d
+  Revanchita   + 17/30  ~30d
   Melate-Retro + 11/25  ~49d
   Gana-Gato    + 17/40  ~53d
 - Corta/toca: python lottery_master.py --reentrenar --ventana 300 --features_avanzadas --juegos Chispazo
