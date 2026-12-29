@@ -1,23 +1,23 @@
-Lotería AI · 2026-12-28 15:43 (UTC-6)
+Lotería AI · 2026-12-29 13:12 (UTC-6)
 Datos: 7/7 al día | 7 pasos, 0 errores
-Hoy: +42 sellados · +60 eval. (billete: +0/+0)
+Hoy: +36 sellados · +24 eval. (billete: +0/+0)
 
 Muestra sellada (meta +10% con 80% potencia):
-Sin ventaja sobre azar (q mín 0.632)
-Tris         189/1113 17% █░░░░░░░ ~6.0m
-  ⚪ Hawkes 0.96x | ctrl 1.10x | q=0.96
-Chispazo      76/485  16% █░░░░░░░ ~6.7m
-  🟡 Shrink 1.15x | ctrl 1.00x | q=0.63
+Sin ventaja sobre azar (q mín 0.622)
+Tris         192/1113 17% █░░░░░░░ ~6.0m
+  ⚪ FrecEWM 1.00x | ctrl 1.11x | q=0.80
+Chispazo      77/485  16% █░░░░░░░ ~6.6m
+  🟡 Shrink 1.15x | ctrl 1.00x | q=0.62
 Gana-Gato     17/310   5% ░░░░░░░░ ~1.9a
   ⚪ Ridge 1.18x | ctrl 1.21x | q=0.63
 Melate-Retro  11/493   2% ░░░░░░░░ ~4.7a
-  🟡 Markov 1.48x | ctrl 0.69x | q=0.63
+  🟡 Markov 1.48x | ctrl 0.69x | q=0.62
 Melate        17/781   2% ░░░░░░░░ ~4.8a
-  🟡 Shrink 1.46x | ctrl 1.01x | q=0.63
+  🟡 Shrink 1.46x | ctrl 1.01x | q=0.62
 Revancha      17/781   2% ░░░░░░░░ ~4.8a
-  🟡 Markov 1.37x | ctrl 1.10x | q=0.63
+  🟡 Markov 1.37x | ctrl 1.10x | q=0.62
 Revanchita    17/781   2% ░░░░░░░░ ~4.8a
-  🟡 FrecEWM 1.37x | ctrl 1.28x | q=0.63
+  🟡 FrecEWM 1.37x | ctrl 1.28x | q=0.62
 
 Billetes (meta 100):
 - Mayor: 4/100 (ult 4040 · 12-15) · q=0.71
@@ -25,9 +25,9 @@ Billetes (meta 100):
 - Superior: 2/100 (ult 2907 · 12-18) · q=0.86
 
 Recordatorio GPU: TOCA CORRER GPU (2026-12-22 · umbral alcanzado: Chispazo)
-Ventana larga (1500, cada 90d): ⏳ ~49d (ult 2026-11-17)
-  Chispazo     + 82/60  🔴 TOCA
-  Tris         + 40/150 ~22d
+Ventana larga (1500, cada 90d): ⏳ ~48d (ult 2026-11-17)
+  Chispazo     + 84/60  🔴 TOCA
+  Tris         + 45/150 ~21d
   Melate       + 18/30  ~28d
   Revancha     + 18/30  ~28d
   Revanchita   + 18/30  ~28d
