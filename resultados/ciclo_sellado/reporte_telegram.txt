@@ -1,4 +1,4 @@
-Lotería AI · 2026-12-29 13:12 (UTC-6)
+Lotería AI · 2026-12-29 15:38 (UTC-6)
 Datos: 7/7 al día | 7 pasos, 0 errores
 Hoy: +36 sellados · +24 eval. (billete: +0/+0)
 
@@ -36,4 +36,4 @@ Ventana larga (1500, cada 90d): ⏳ ~48d (ult 2026-11-17)
 - Corta/toca: python lottery_master.py --reentrenar --ventana 300 --features_avanzadas --juegos Chispazo
 - Profundo/Capa4: python lottery_master.py --capa4 --profundo
 
-Economía: pozos al día (Chispazo 12-28, Gana-Gato 12-29, Melate-Retro 12-29)
+Economía: pozos al día (Chispazo 12-29, Gana-Gato 12-29, Melate-Retro 12-29)
