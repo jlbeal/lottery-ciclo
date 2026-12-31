@@ -1,6 +1,7 @@
-Lotería AI · 2026-12-30 17:21 (UTC-6)
-Datos: 7/7 al día | 7 pasos, 0 errores
-Hoy: +30 sellados · +48 eval. (billete: +0/+0)
+Lotería AI · 2026-12-31 00:15 (UTC-6)
+Datos: 2/7 al día | 7 pasos, 0 errores
+Atención datos: Melate (DESACTUALIZADO), Revancha (DESACTUALIZADO), Revanchita (DESACTUALIZADO), Chispazo (DESACTUALIZADO), Tris (DESACTUALIZADO)
+Hoy: +0 sellados · +0 eval. (billete: +0/+0)
 
 Muestra sellada (meta +10% con 80% potencia):
 Sin ventaja sobre azar (q mín 0.629)
@@ -25,7 +26,7 @@ Billetes (meta 100):
 - Superior: 2/100 (ult 2907 · 12-18) · q=0.86
 
 Recordatorio GPU: TOCA CORRER GPU (2026-12-22 · umbral alcanzado: Chispazo)
-Ventana larga (1500, cada 90d): ⏳ ~47d (ult 2026-11-17)
+Ventana larga (1500, cada 90d): ⏳ ~46d (ult 2026-11-17)
   Chispazo     + 86/60  🔴 TOCA
   Tris         + 50/150 ~20d
   Melate       + 18/30  ~28d
