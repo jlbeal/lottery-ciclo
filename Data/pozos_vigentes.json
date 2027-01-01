@@ -6,16 +6,16 @@
   "fecha": "AAAA-MM-DD"
  },
  "Chispazo": {
-  "bolsa": 220203.57,
-  "otros_boletos": 173314,
+  "bolsa": 288201.35,
+  "otros_boletos": 253713,
   "fecha": "2026-12-31",
-  "_fuente": "loterianacional.gob.mx/Chispazo/Resultados (sorteo 12467: 1 ganadores x $220,203.57; ventas est. por 4to lugar)"
+  "_fuente": "loterianacional.gob.mx/Chispazo/Resultados (sorteo 12468: 5 ganadores x $57,640.27; ventas est. por 4to lugar)"
  },
  "Gana-Gato": {
-  "bolsa": 300000.0,
+  "bolsa": 301000.0,
   "otros_boletos": 0,
-  "fecha": "2026-12-31",
-  "_fuente": "loterianacional.gob.mx (automático, sorteo 3108)"
+  "fecha": "2027-01-02",
+  "_fuente": "loterianacional.gob.mx (automático, sorteo 3109)"
  },
  "Melate-Retro": {
   "bolsa": 5100000.0,
